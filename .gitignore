@@ -4,3 +4,5 @@ logs/*
 !logs/.gitkeep
 installer/*.dmg
 installer/*.chunklist
+EFI/*/EFI/
+acpi/original/*.aml

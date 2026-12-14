@@ -1,0 +1,77 @@
+# PROJECT_STATE — GeminiLake-Hackintosh
+
+Última atualização: 2026-12-14
+
+## Estratégia (decidida pelo usuário)
+1. Montar a **EFI base** a partir do que já funciona: EFI do Unowhy Y13 + GLKFBPatch 2.3.3.
+2. Só depois desenvolver o que falta (suspensão, mapa USB, eMMC, etc.).
+
+## Hardware (validado no Linux, ver `hardware/`)
+| Item | Valor |
+|---|---|
+| Modelo | NHJ-W11H-CE2, placa "Notebook HQ" (subsystem IP3 Tech 1e50) |
+| BIOS | AMI GN15V103 (12/06/2023), UEFI x64, Secure Boot **desligado** |
+| CPU | Celeron N4020, fam 6 / modelo 0x7A / stepping 8, µcode 0x26. Sem AVX/BMI1/BMI2. Tem SSE4.2, SHA, MOVBE |
+| GPU | UHD 600 `8086:3185` (mesmo ID do Y13). eDP 1366x768, `intel_backlight` |
+| RAM | 4 GB (3,6 GiB visíveis) |
+| eMMC | `8086:31cc` (sdhci-pci), 115 GB — Linux Mint 22.1 (LVM) |
+| Leitor SD | `8086:31d0` + leitor USB Genesys `05e3:0761` (`sda` 0 B = sem cartão) |
+| SATA | AHCI `8086:31e3` ativo, nenhum disco → verificar se existe slot M.2 SATA |
+| Wi-Fi / BT | Intel AC 9560 CNVi `8086:31dc` / BT `8087:0aaa` |
+| Áudio | HDA `8086:3198`, codec **Realtek ALC269VC** (sub 10ec:111e) + HDMI GLK |
+| Teclado | PS/2 (i8042) |
+| Touchpad | `HTIX5288` (_CID PNP0C50), `\_SB.PCI0.I2C7.TPD1`, addr 0x2C, GpioInt GPO3 pino 1 (I2C7 = `8086:31ba`) |
+| Bateria | `\_SB.PCI0.SBRG.H_EC.BAT0`, 4000 mAh, 7,7 V, já reporta em mAh |
+| Sono | `_S0 _S3 _S4 _S5` presentes; Linux: mem_sleep `[deep]` (suspensão no Linux ainda **não testada**) |
+
+## Comparação com o Unowhy Y13
+Mesmos caminhos ACPI (`PCI0.SBRG.H_EC`, `PCI0.GFX0`, `I2C7.TPD1`, `_SB.CPU0`) → provável mesma família de placa ODM.
+Diferenças: Wi-Fi (Y13: 3165), codec (Y13: ALC671), bateria (Y13 reporta em mW → precisava de SSDT-BATT; aqui não), mapa USB, painel.
+
+## Componentes da EFI (verificados)
+- OpenCore **1.0.8 DEBUG** — binários do Y13 idênticos aos oficiais (SHA256 zip DEBUG 3f5f42b8…).
+- GLKFBPatch.kext — idêntico à release oficial v2.3.3.
+- Demais kexts: versões em `upstream/mojave-unowhy-y13/EFI/LICENSES.md` (ainda não conferidos byte a byte).
+
+## Alterações em relação ao Y13 (`scripts/build-efi.py`)
+- Removidos SSDT-BATT + renames `_BIF/_BST` (firmware já fala mAh).
+- Removido UTBDefault (mapa USB do Y13); `XhciPortLimit` mantido.
+- `layout-id` 15 → **6** (ALC269-VC). Candidatos seguintes: 7, 8, 66, 24 (via `alcid=`).
+- GLKBoot substituído pelo BOOTx64.efi do OpenCore; LauncherOption Disabled.
+- Comentário não-ASCII corrigido (ocvalidate).
+- Debug: `-v debug=0x100`, Misc.Debug Target=67 (log em arquivo na ESP), picker visível.
+
+## Status por componente
+| Componente | Status |
+|---|---|
+| EFI debug/release | ocvalidate 1.0.8 OK — **nunca inicializada** |
+| Gráficos/Metal | Não testado (alta probabilidade: mesma GPU do Y13) |
+| Teclado/Touchpad | Não testado |
+| Bateria | Não testado |
+| Wi-Fi AC9560 / BT | Não testado |
+| Áudio | Não testado (layout por tentativa) |
+| USB | Não testado (sem mapa) |
+| eMMC (EmeraldSDHC alpha) | Não testado — instalar inicialmente em SSD USB externo |
+| Suspensão | Incompatível no upstream; desenvolvimento futuro |
+
+## Pendências / hipóteses
+- Patches de kernel do Y13 "crumb cave"/"crumb nullguard_interrupt": sem documentação; fazem polling da porta 0x64 (i8042) a partir de `_interrupt`. Mantidos. Investigar.
+- Perfil release ainda usa binários OC DEBUG; trocar pelos RELEASE.
+- Instalador: método do Y13 exige **10.14.0 (18A391) completo** (InstallESD + BaseSystem). Fonte oficial ainda não definida.
+- `dpkg` do Linux está com configuração interrompida (brave, samba, libgtop) — pré-existente, não mexido. Ferramentas ACPICA usadas a partir do .deb extraído no scratchpad.
+- Tabela MSDM (chave Windows) removida do dump por privacidade.
+
+## Como retomar
+```bash
+cd GeminiLake-Hackintosh
+# upstream/ não está no git: re-clonar se faltar (commits em upstream/VERSIONS.txt)
+# baixar OpenCore-1.0.8-DEBUG.zip oficial e extrair em <dir>
+python3 scripts/build-efi.py debug <dir>
+```
+SMBIOS fica em `backups/smbios.local.plist` (fora do git; não publicar).
+
+## Próximas ações
+1. Definir mídias: pendrive ≥ 8 GB e SSD USB externo (pedir autorização antes de gravar).
+2. Obter instalador 10.14.0 de fonte oficial e validar com `upstream/mojave-unowhy-y13/tools/mojave-18A391.sha256`.
+3. Adaptar `make_key_linux.sh` do Y13 (alvo: SSD externo, sem tocar no eMMC).
+4. Primeiro boot com EFI debug → coletar `opencore-*.txt` da ESP do pendrive.
