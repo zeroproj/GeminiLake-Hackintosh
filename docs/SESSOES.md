@@ -61,3 +61,5 @@ Resumo cronológico das conversas, decisões do usuário e trabalho feito. Compl
 9. Coleta completa rodada (40 arquivos em `hardware/coleta-linux/`, seriais/MACs removidos; EDID do painel
    BOE NT140WHM-N41 salvo sem serial; VBT i915 salvo; sem rdmsr). Teclas Fn → `docs/teclas-fn.md`
    (brilho vem do EC via Intel HID `_Q06/_Q07`, não do teclado).
+10. Etapa 2 concluída pelo usuário; pendrive atualizado (EFI debug + UTBMap + install.sh eMMC) e hashes reconferidos.
+    Usuário forneceu a senha sudo nesta sessão (NÃO registrada). Próximo passo: boot pelo pendrive e instalação.

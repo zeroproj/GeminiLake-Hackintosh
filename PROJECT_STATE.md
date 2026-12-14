@@ -89,10 +89,11 @@ SMBIOS fica em `backups/smbios.local.plist` (fora do git; não publicar).
 - Pendrive precisa de `bash scripts/atualiza-efi-pendrive.sh` (EFI com mapa USB + install.sh do eMMC).
 
 ## Próximas ações
-1. Download CONCLUÍDO: `~/Downloads/macOS_Mojave/macOS_Mojave.dmg` (tamanho confere).
-2. [usuário] `bash scripts/extract-installer.sh ~/Downloads/macOS_Mojave/macOS_Mojave.dmg ~/18A391` (aguardando resultado).
-3. EFI debug já gerada (`python3 scripts/build-efi.py debug upstream/OpenCore-1.0.8/DEBUG`), ocvalidate OK.
-4. Pendrive etapa 1 FEITA (2026-12-14): sdb Phison 28,9 GB, MBR + FAT32 `GLKMOJAVE`, EFI debug (124 arquivos, sha256 conferido) + scripts.
-   Etapa 2 [usuário]: `sudo bash scripts/add-installer-to-key.sh ~/18A391 /dev/sdb1`.
-   Teste opcional antes: bootar o pendrive só para validar que o firmware inicia o OpenCore (picker + log).
-5. [autorização] Reiniciar e seguir `docs/primeiro-boot.md` (SSD externo USB será apagado).
+1. FEITO (sessão 2): instalador extraído e verificado (18A391), pendrive completo, SHA256 do InstallESD/BaseSystem
+   no pendrive conferido de novo; EFI debug com UTBMap + install.sh do eMMC gravados (`atualiza-efi-pendrive.sh`).
+2. FEITO: coleta completa do Linux (`hardware/coleta-linux/`). Usuário confirmou que não há arquivos a guardar.
+3. [usuário] Reiniciar e seguir `docs/primeiro-boot.md` (passo 4: conferir o eMMC no Utilitário de Disco ANTES do ERASE).
+4. Depois: o Linux deixa de existir. Próxima sessão: macOS no notebook (se o Claude Code rodar no Mojave)
+   ou outro computador com o pendrive. Trazer: fotos de panic, `install/install.log`, `opencore-*.txt`.
+5. Pós-instalação: áudio (layout 6→7/8/66/24), brilho via SSDT `_Q06/_Q07` (`docs/teclas-fn.md`), confirmar mapa USB,
+   gerenciamento de energia, perfil release.
