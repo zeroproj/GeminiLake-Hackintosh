@@ -23,7 +23,16 @@ Resumo cronológico das conversas, decisões do usuário e trabalho feito. Compl
    `scripts/extract-installer.sh` (verificação 18A391), `scripts/add-installer-to-key.sh` (etapa 2).
 5. Pendrive etapa 1 gravado (MBR + FAT32 `GLKMOJAVE` + EFI debug + scripts).
 
+6. Projeto copiado para o pendrive (`GLKMOJAVE/GeminiLake-Hackintosh/`, via `scripts/sync-pendrive.sh push`).
+   `add-installer-to-key.sh` aceita pendrive já montado.
+
 ### Pendências ao fim da sessão
+- **Usuário vai rodar ele mesmo** (para economizar tokens):
+  `bash scripts/extract-installer.sh <dmg>` e `sudo bash scripts/add-installer-to-key.sh installer/18A391 /dev/sdb1`.
+  Próxima sessão: pedir as últimas linhas desses dois comandos e validar (esperado: "OK: ... 18A391" e "Pendrive completo.").
+  ATENÇÃO: se a sessão rodar de dentro do pendrive, `installer/18A391/` (~6 GB) deve ficar FORA dele
+  (extrair para o disco do notebook, ex.: `bash scripts/extract-installer.sh <dmg> ~/18A391`).
+- Próxima sessão começa em outro diretório: a memória automática desta sessão não é carregada; usar CLAUDE.md + PROJECT_STATE.md.
 - Usuário baixando `macOS_Mojave.dmg` via torrent do archive.org.
 - Teste opcional: bootar o pendrive só para ver o picker do OpenCore.
 - `dpkg` do Linux com configuração interrompida (pré-existente; não mexido).
