@@ -54,10 +54,10 @@ for p in cfg['ACPI']['Patch']:
     if p.get('Comment', '').startswith('_BST to XBST'):
         p['Enabled'] = True
         p['Comment'] = '_BST to XBST (SSDT-BATFIX)'
-# SSDT-PNLF desligado (sessão 3): com ele a luz de fundo apagava/voltava em ciclo na tela gráfica.
-for a in cfg['ACPI']['Add']:
-    if a['Path'] == 'SSDT-PNLF.aml':
-        a['Enabled'] = False
+# Brilho (sessão 4): SSDT-PNLF ligado + WhateverGreen BLR (-igfxblr) + max-backlight-freq = 96000.
+# Causa do pisca-pisca: o FB Kaby Lake grava BXT_BLC_PWM_FREQ1 no formato KBL (freq<<16|duty) -> PWM de ~4,7 s.
+# O BLR troca a frequência pela de max-backlight-freq (96000 = 200 Hz, a mesma do i915 no Linux) e reescala o duty.
+cfg['DeviceProperties']['Add']['PciRoot(0x0)/Pci(0x2,0x0)']['max-backlight-freq'] = (96000).to_bytes(4, 'little')
 
 # Comentário do Y13 com acento ("sélecteur") reprovado pelo ocvalidate 1.0.8 (só ASCII).
 for d in cfg['UEFI']['Drivers']:
@@ -115,10 +115,11 @@ if profile == 'debug':
     args = ['-v', 'debug=0x100'] + [a for a in args if a not in ('-v', 'debug=0x100')]
     cfg['Misc']['Debug'].update(AppleDebug=True, ApplePanic=True, DisableWatchDog=True,
                                 Target=67, DisplayLevel=2147483714)   # 67 = console+arquivo
-    cfg['Misc']['Boot'].update(ShowPicker=True, Timeout=0, HideAuxiliary=False, PollAppleHotKeys=True)
+    cfg['Misc']['Boot'].update(ShowPicker=True, Timeout=5, HideAuxiliary=False, PollAppleHotKeys=True)  # sessão 4: boot automático em 5 s
 else:
     cfg['Misc']['Debug'].update(AppleDebug=False, Target=3)
     cfg['Misc']['Boot'].update(ShowPicker=True, Timeout=5, HideAuxiliary=True)
+args += [a for a in ('-igfxblr',) if a not in args]
 nv['boot-args'] = ' '.join(args)
 cfg['Misc']['Boot'].update(LauncherOption='Disabled', LauncherPath='Default')
 

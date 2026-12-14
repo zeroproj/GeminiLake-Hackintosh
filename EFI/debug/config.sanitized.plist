@@ -26,7 +26,7 @@
 				<key>Comment</key>
 				<string>Backlight (GFX0)</string>
 				<key>Enabled</key>
-				<false/>
+				<true/>
 				<key>Path</key>
 				<string>SSDT-PNLF.aml</string>
 			</dict>
@@ -503,6 +503,10 @@
 				<key>framebuffer-stolenmem</key>
 				<data>
 				AAAwAQ==
+				</data>
+				<key>max-backlight-freq</key>
+				<data>
+				AHcBAA==
 				</data>
 			</dict>
 			<key>PciRoot(0x0)/Pci(0xE,0x0)</key>
@@ -1911,7 +1915,7 @@
 			<key>TakeoffDelay</key>
 			<integer>5000</integer>
 			<key>Timeout</key>
-			<integer>0</integer>
+			<integer>5</integer>
 		</dict>
 		<key>Debug</key>
 		<dict>
@@ -2037,7 +2041,7 @@
 			<key>7C436110-AB2A-4BBB-A880-FE41995C9F82</key>
 			<dict>
 				<key>boot-args</key>
-				<string>-v debug=0x100 keepsyms=1 npci=0x3000 PCIRootUID=0 -pmap_pcid_disable lilucpu=9 -nopsr -nodisplaysleepDC6 -glkfbaccel -glkfbwa64 -glkfbpreempt -glkfbigc -glkfbnohash batman=0</string>
+				<string>-v debug=0x100 keepsyms=1 npci=0x3000 PCIRootUID=0 -pmap_pcid_disable lilucpu=9 -nopsr -nodisplaysleepDC6 -glkfbaccel -glkfbwa64 -glkfbpreempt -glkfbigc -glkfbnohash batman=0 -igfxblr</string>
 				<key>csr-active-config</key>
 				<data>
 				AAAAAA==

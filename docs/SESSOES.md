@@ -168,3 +168,11 @@ Resumo cronológico das conversas, decisões do usuário e trabalho feito. Compl
   BXT_BLC_PWM_FREQ1/DUTY1 0xC8254/0xC8258) e F (`hwGetCRTC` lê DUTY) — "a confirmar por máquina". O diagnóstico
   (`/var/log/glkfb-*.txt`, inclui BLC ctl/freq/duty) só roda com o boot-arg `-glkfbdiag` (não estava ligado).
   Plano: boot de teste com SSDT-PNLF ligado + `-glkfbdiag` para medir FREQ/DUTY durante o pisca-pisca.
+- **Brilho resolvido** (autorizado, 3 reinícios). Com PNLF + `-glkfbdiag`, registradores (`logs/brilho/`):
+  firmware/Linux usam BXT_BLC_PWM_FREQ1 = 96000 (19,2 MHz/96000 = 200 Hz); o FB Kaby Lake gravava
+  FREQ1 = 90964590 = (1388<<16)|622 (formato KBL BLC_PWM_PCH_CTL2) → período de ~4,7 s = o pisca-pisca.
+  `-igfxblr` (WhateverGreen BLR) sozinho usou como alvo o FREQ1 já corrompido (0x07ED3400); com a propriedade
+  `max-backlight-freq` = 96000 (IGPU `PciRoot(0x0)/Pci(0x2,0x0)`, 4 bytes LE) → FREQ1 96000, DUTY 43020 (44%).
+  Usuário confirmou: sem pisca-pisca, controle de brilho funciona. `build-efi.py` atualizado (PNLF ligado, `-igfxblr`,
+  `max-backlight-freq`); config gerado gravado na ESP (backups `config.plist.antes-*` na ESP).
+- Boot automático: perfil debug passou de Timeout=0 (esperava Enter) para 5 s (pedido do usuário).

@@ -47,7 +47,8 @@ Diferenças: Wi-Fi (Y13: 3165), codec (Y13: ALC671), bateria (Y13 reporta em mW 
 | Componente | Status |
 |---|---|
 | EFI debug (pendrive e eMMC) | **Validado**: o notebook inicia sozinho pelo eMMC (sessão 4, sem pendrive), estável >6 min, sem panic |
-| Gráficos/Metal | **Validado** (sessão 4): 'Intel HD Graphics KBL CRB' 0x87c0, Metal suportado, 1366x768 eDP. Brilho/PNLF: desligado (pisca) |
+| Gráficos/Metal | **Validado** (sessão 4): 'Intel HD Graphics KBL CRB' 0x87c0, Metal suportado, 1366x768 eDP |
+| Brilho (controle no macOS) | **Validado** (sessão 4): PNLF + `-igfxblr` + `max-backlight-freq`=96000 → PWM 200 Hz, sem pisca-pisca, controle em Monitores funciona. Teclas Fn de brilho: não testadas (`_Q06/_Q07`) |
 | Teclado/Touchpad | **Parcial**: VoodooPS2Keyboard e VoodooI2CHID carregados; usuário usou o assistente inicial. Gestos/teclas Fn não testados |
 | Bateria | **Parcial** (SSDT-BATFIX em teste desde 16:32; antes: detecta carregador; sem ele, `pmset` mostra 100% "charged"/"(no estimate)" e **Battery Warning: Final**; capacidade 4000→3920→4000, valores só mudam a cada ~2 min. Amperagem -500 mA OK. Ver `logs/bateria2-*.txt`) |
 | Wi-Fi AC9560 / BT | **Wi-Fi validado** (AirportItlwm 2.3.0, conectado, usado para SSH). **BT parcial**: firmware carregado, ligado (0x8087:0x0aaa); pareamento não testado |
@@ -109,7 +110,7 @@ SMBIOS fica em `backups/smbios.local.plist` (fora do git; não publicar).
 - Trabalho agora pelo Mac M3 via SSH (Claude Code exige macOS 13+); git na cópia `~/GeminiLake-Hackintosh` do Mac,
   espelhada com rsync no pendrive (montado no notebook). Regra do usuário: tudo também no pendrive.
 - Patches "crumb": nunca aplicados (Find de outro layout de kernel); desligados no `build-efi.py` (sessão 4).
-- `scripts/build-efi.py` alinhado (PNLF, AppleALC, GLKHdaMatch desligados; roda também no macOS): config gerado é
+- `scripts/build-efi.py` alinhado (AppleALC, GLKHdaMatch desligados; PNLF ligado com BLR desde o fim da sessão 4; roda também no macOS): config gerado é
   byte a byte igual ao do pendrive. `install.sh` não instala mais o daemon de áudio (só com GLK_AUDIO_DAEMON=1).
 
 ## Próximas ações
@@ -118,7 +119,7 @@ SMBIOS fica em `backups/smbios.local.plist` (fora do git; não publicar).
 2. FEITO: patches crumb analisados e desligados.
 3. Bateria: trocar Lilu/VirtualSMC/SMCBatteryManager por DEBUG + `-vsmcdbg` para ver _BST cru (pedir autorização: mexe na EFI do eMMC).
    Testar: BT pareado, touchpad/gestos, teclas Fn, USB (mapa), suspensão (esperado: não funciona).
-4. Áudio do zero (sem recarregar AppleHDA). 5. Brilho (PNLF pisca → patches E/F GLKFBPatch; `_Q06/_Q07`).
+4. Áudio do zero (sem recarregar AppleHDA). 5. Brilho: FEITO (falta teclas Fn `_Q06/_Q07`).
 6. Fuso horário do Mojave está em PST (logs em -0800): ajustar em Preferências → Data e Hora.
 
 ## Histórico das próximas ações (sessões 1-3)
