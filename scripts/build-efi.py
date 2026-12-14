@@ -45,6 +45,15 @@ cfg['ACPI']['Add'] = [a for a in cfg['ACPI']['Add'] if a['Path'] != 'SSDT-BATT.a
 for p in cfg['ACPI']['Patch']:
     if 'SSDT-BATT' in p.get('Comment', ''):
         p['Enabled'] = False
+# SSDT-BATFIX (sessão 4, acpi/custom/): protege o _BST contra capacidade 0 transitória do EC (aviso "Final" falso).
+# Reaproveita o renome _BST -> XBST do Y13 (TableSignature DSDT, 1 ocorrência); _BIF continua o do firmware.
+shutil.copy(os.path.join(ROOT, 'acpi', 'custom', 'SSDT-BATFIX.aml'), os.path.join(out, 'OC', 'ACPI'))
+cfg['ACPI']['Add'].append({'Comment': 'Bateria: _BST sem capacidade 0 transitoria (N4020)', 'Enabled': True,
+                           'Path': 'SSDT-BATFIX.aml'})
+for p in cfg['ACPI']['Patch']:
+    if p.get('Comment', '').startswith('_BST to XBST'):
+        p['Enabled'] = True
+        p['Comment'] = '_BST to XBST (SSDT-BATFIX)'
 # SSDT-PNLF desligado (sessão 3): com ele a luz de fundo apagava/voltava em ciclo na tela gráfica.
 for a in cfg['ACPI']['Add']:
     if a['Path'] == 'SSDT-PNLF.aml':

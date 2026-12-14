@@ -150,3 +150,12 @@ Resumo cronológico das conversas, decisões do usuário e trabalho feito. Compl
 - "(no estimate)": continua sem estimativa após >2 min (PostDischargeWaitSeconds=120) com AvgTimeToEmpty=480 no ioreg;
   o powerd não recebeu novos eventos da bateria depois da troca de fonte. Gravação longa (15 min) em andamento.
 - Próximo passo provável: instrumentar o _BST/_BIF (ACPIDebug ou SSDT que guarda o último valor válido) para ver o cru.
+- Gravação longa (15 min, `logs/bateria-longa-*.txt`): estimativa aparece após ~3,5 min; % cai (100→98%);
+  CurrentCapacity cai em degraus de 40 mAh (1% de 4000) — o EC estima por porcentagem. Amperage fixo em -500 mA
+  (vem do próprio EC: o SMCBatteryManager 1.3.8 não tem constante 500; só calcula pelo delta se a taxa for 0/0xFFFFFFFF).
+  Código do SMCBatteryManager: restante 0/inválido → vira 1 mAh ("hack 1") → explica o `cap: 0` / aviso Final.
+- **SSDT-BATFIX** (`acpi/custom/`, iasl 20260408 via Homebrew no Mac M3): envolve o _BST (renome _BST→XBST no DSDT,
+  patch do Y13 reativado): restante 0 → B1DC×BPCN/100 ou último válido; B1CR com sinal; ignora bit crítico se restante
+  > B1FC/25. Testado no acpiexec (DSDT original com o renome): executa sem erro AML. `build-efi.py` inclui o SSDT.
+- `scripts/mojave-atualiza-efi-interna.sh [debug|release]`: grava EFI/<perfil> do projeto na ESP do eMMC, com backup
+  completo em `/EFI-backup-<data>/` e checagem de que o SMBIOS é o mesmo.

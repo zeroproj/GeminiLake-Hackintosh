@@ -38,6 +38,14 @@
 				<key>Path</key>
 				<string>SSDT-XOSI.aml</string>
 			</dict>
+			<dict>
+				<key>Comment</key>
+				<string>Bateria: _BST sem capacidade 0 transitoria (N4020)</string>
+				<key>Enabled</key>
+				<true/>
+				<key>Path</key>
+				<string>SSDT-BATFIX.aml</string>
+			</dict>
 		</array>
 		<key>Delete</key>
 		<array>
@@ -318,11 +326,11 @@
 				<key>BaseSkip</key>
 				<integer>0</integer>
 				<key>Comment</key>
-				<string>_BST to XBST (SSDT-BATT)</string>
+				<string>_BST to XBST (SSDT-BATFIX)</string>
 				<key>Count</key>
 				<integer>1</integer>
 				<key>Enabled</key>
-				<false/>
+				<true/>
 				<key>Find</key>
 				<data>
 				X0JTVA==
