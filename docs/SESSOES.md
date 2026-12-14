@@ -94,3 +94,11 @@ Resumo cronológico das conversas, decisões do usuário e trabalho feito. Compl
   instalado, kernel 18.0.0) — não estão sendo aplicados. Investigar depois (comparar Find com o kernel 18A391).
 - EFI do eMMC foi copiada de `install/config-internal.plist`, que ainda tem **SSDT-PNLF ativado** (o config do pendrive tem desativado).
 - Do 2º boot (pendrive) ainda não há panic salvo: o OpenCore só grava o panic no boot seguinte.
+
+### Teste 2 (autorizado pelo usuário)
+- Pendrive: `EFI/OC/config.plist` com `AppleALC.kext` e `GLKHdaMatch.kext` → Enabled=false
+  (backup `EFI/OC/config.plist.antes-sem-audio`; SSDT-PNLF continua desligado). ocvalidate 1.0.8: OK.
+- Sem esses kexts o AppleHDA não casa com o HDA; o daemon `org.y13.audio` desiste após 120 s ("AppleHDA never loaded").
+- Usuário vai: bootar pelo pendrive (OpenCore salva panic do boot anterior, se houver) → "Macintosh HD" → esperar ~10 min.
+- Se estabilizar: culpado = recarregamento do AppleHDA; remover/ajustar `org.y13.audio` no sistema instalado e
+  rever layout. Se continuar travando: ler o novo panic.

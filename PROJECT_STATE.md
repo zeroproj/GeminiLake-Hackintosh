@@ -95,6 +95,14 @@ SMBIOS fica em `backups/smbios.local.plist` (fora do git; não publicar).
   Se continuar piscando: investigar patches E/F (backlight) do GLKFBPatch.
   ATENÇÃO: `scripts/build-efi.py`/`atualiza-efi-pendrive.sh` ainda geram PNLF ativado — ajustar antes de regravar a EFI.
 
+## Sessão 4 (2026-12-14) — Mojave instalado no eMMC, mas trava
+- Instalação concluída. 1º boot (eMMC): panic `freed zone element modified` (kalloc.80) ~292 s, 11 s após o daemon
+  `org.y13.audio` descarregar/recarregar o AppleHDA (hipótese principal). 2º boot (pendrive): trava com cursor; panic ainda não lido.
+- Teste 2 em andamento: AppleALC + GLKHdaMatch desligados no config.plist do pendrive (backup `config.plist.antes-sem-audio`).
+- EFI do eMMC ainda tem PNLF ligado e áudio ligado (veio de `install/config-internal.plist`) → usar o pendrive para bootar até corrigir.
+- Patches "crumb cave"/"crumb nullguard_interrupt": Not Found em todos os boots (não aplicados) — investigar.
+- Logs desta sessão copiados em `logs/sessao4/` (fora do git).
+
 ## Próximas ações
 1. FEITO (sessão 2): instalador extraído e verificado (18A391), pendrive completo, SHA256 do InstallESD/BaseSystem
    no pendrive conferido de novo; EFI debug com UTBMap + install.sh do eMMC gravados (`atualiza-efi-pendrive.sh`).
