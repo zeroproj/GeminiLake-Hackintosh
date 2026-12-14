@@ -1,0 +1,29 @@
+# Registro de sessões
+
+Resumo cronológico das conversas, decisões do usuário e trabalho feito. Complementa `PROJECT_STATE.md`.
+
+## Sessão 1 — 2026-12-14 (Claude Code, no próprio notebook N4020, Linux Mint 22.1)
+
+### Decisões do usuário
+- Estratégia: **primeiro a EFI base com o que já funciona (Y13 + GLKFBPatch), depois desenvolver o que falta.**
+- Instalador: **opção C** — imagem do archive.org, aceita só se SHA256 bater com 10.14.0 (18A391).
+  (A Apple não distribui mais 10.14.0; só 10.14.4/.5/.6 — ver `docs/instalador-fontes.md`.)
+- Destino da instalação: **SSD externo USB** (eMMC com Linux não é tocado).
+- Pendrive Phison 28,9 GB (antes Ventoy) liberado pelo usuário para ser apagado.
+- Projeto passa a viver **também no pendrive** (`GLKMOJAVE/GeminiLake-Hackintosh/`), para trabalhar de qualquer computador.
+- O usuário autorizou o uso da senha sudo do notebook de teste para operações do projeto.
+  (A senha NÃO é registrada em nenhum arquivo do projeto.)
+
+### Feito
+1. Inventário de hardware (`hardware/`), dump e descompilação ACPI (`acpi/original/`, MSDM excluída).
+2. Clonados GLKFBPatch (v2.3.3) e mojave-unowhy-y13; análise: mesma família de placa (mesmos caminhos ACPI).
+3. `scripts/build-efi.py`: EFI debug/release derivada do Y13 (sem SSDT-BATT, sem mapa USB do Y13,
+   layout-id 6 p/ ALC269VC). ocvalidate 1.0.8: sem problemas.
+4. Instalador adaptado ao SSD externo (`installer/key/install.sh`, `scripts/make-key-linux.sh`),
+   `scripts/extract-installer.sh` (verificação 18A391), `scripts/add-installer-to-key.sh` (etapa 2).
+5. Pendrive etapa 1 gravado (MBR + FAT32 `GLKMOJAVE` + EFI debug + scripts).
+
+### Pendências ao fim da sessão
+- Usuário baixando `macOS_Mojave.dmg` via torrent do archive.org.
+- Teste opcional: bootar o pendrive só para ver o picker do OpenCore.
+- `dpkg` do Linux com configuração interrompida (pré-existente; não mexido).
