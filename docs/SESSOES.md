@@ -53,3 +53,8 @@ Resumo cronológico das conversas, decisões do usuário e trabalho feito. Compl
 ### Pendências
 - Resultado de `extract-installer.sh` e `add-installer-to-key.sh` (usuário rodando).
 - EFI do pendrive é a da sessão 1 (funcional); atualizar para a nova EFI debug só com autorização.
+5. **Mudança de plano:** usuário decidiu instalar em single boot no eMMC interno, apagando o Linux.
+   `install.sh` volta à lógica single boot do Y13 (eMMC detectado sozinho, ERASE, `bless --setBoot`).
+6. Mapa USB medido (2 portas físicas: HS02/SS05 e HS06) → `UTBMap.kext` gerada pelo `build-efi.py`.
+7. Carregador desconectado/conectado: ADP1 e BAT0 respondem.
+8. `scripts/coleta-linux.sh` (coleta completa, sudo, sanitizada) e `scripts/atualiza-efi-pendrive.sh`.

@@ -45,9 +45,9 @@ trap 'sync; umount "$K" 2>/dev/null; rmdir "$K" 2>/dev/null' EXIT
 echo "[2/4] OpenCore ($PROFILE)"
 cp -r "$EFI_SRC" "$K/EFI"
 mkdir -p "$K/install"
-# config do SSD externo = mesma do pendrive (fase de diagnóstico)
+# config do eMMC interno = mesma do pendrive (fase de diagnóstico)
 cp "$EFI_SRC/OC/config.plist" "$K/install/config-internal.plist"
-echo external > "$K/install/mode"
+echo single > "$K/install/mode"
 cp "$ROOT/installer/key/install.sh" "$ROOT/installer/key/firstboot.sh" "$ROOT/installer/key/org.y13.firstboot.plist" "$K/install/"
 cp -R "$ROOT/installer/key/audio" "$K/install/audio"
 

@@ -52,6 +52,32 @@ for d in cfg['UEFI']['Drivers']:
 # ---------- 3. Kexts ----------
 cfg['Kernel']['Add'] = [k for k in cfg['Kernel']['Add'] if k['BundlePath'] != 'UTBDefault.kext']
 
+# Mapa USB desta placa (sessão 2, testado no Linux; ver docs/mapa-usb.md). xHCI 8086:31a8.
+# Portas físicas: duas USB-A (HS02+SS05; HS06, com HS01/SS01 como possíveis pares) — incluídas todas as
+# candidatas. Internas: HS07 câmera, HS08 leitor SD, HS09 Bluetooth. HS03-05/SS02: sem uso visto, mantidas (255).
+# 12 portas, maior número 14 (<= 15): XhciPortLimit desnecessário. Teste sem o mapa: boot-arg -utbmapoff.
+USB_PORTS = {'HS01': (1, 3), 'HS02': (2, 3), 'HS03': (3, 255), 'HS04': (4, 255), 'HS05': (5, 255),
+             'HS06': (6, 3), 'HS07': (7, 255), 'HS08': (8, 255), 'HS09': (9, 255),
+             'SS01': (10, 3), 'SS02': (11, 255), 'SS05': (14, 3)}
+utbmap = {
+    'CFBundleDevelopmentRegion': 'English', 'CFBundleIdentifier': 'local.glk-n4020.UTBMap',
+    'CFBundleInfoDictionaryVersion': '6.0', 'CFBundleName': 'UTBMap', 'CFBundlePackageType': 'KEXT',
+    'CFBundleShortVersionString': '1.0', 'CFBundleSignature': '????', 'CFBundleVersion': '1.0',
+    'IOKitPersonalities': {'XHC': {
+        'CFBundleIdentifier': 'com.dhinakg.USBToolBox.kext', 'IOClass': 'USBToolBox',
+        'IOMatchCategory': 'USBToolBox', 'IOProviderClass': 'IOPCIDevice', 'IOPCIPrimaryMatch': '0x31a88086',
+        'IOProviderMergeProperties': {
+            'port-count': max(n for n, _ in USB_PORTS.values()).to_bytes(4, 'little'),
+            'ports': {k: {'port': n.to_bytes(4, 'little'), 'UsbConnector': c} for k, (n, c) in USB_PORTS.items()}},
+        'model': cfg['PlatformInfo']['Generic']['SystemProductName']}},
+    'OSBundleLibraries': {'com.dhinakg.USBToolBox.kext': '1.0.0'}, 'OSBundleRequired': 'Root'}
+os.makedirs(os.path.join(out, 'OC', 'Kexts', 'UTBMap.kext', 'Contents'))
+plistlib.dump(utbmap, open(os.path.join(out, 'OC', 'Kexts', 'UTBMap.kext', 'Contents', 'Info.plist'), 'wb'))
+i = next(n for n, k in enumerate(cfg['Kernel']['Add']) if k['BundlePath'] == 'USBToolBox.kext')
+cfg['Kernel']['Add'].insert(i + 1, dict(cfg['Kernel']['Add'][i], BundlePath='UTBMap.kext', Comment='Mapa USB N4020',
+                                        ExecutablePath='', PlistPath='Contents/Info.plist', Enabled=True))
+cfg['Kernel']['Quirks']['XhciPortLimit'] = False
+
 # ---------- 4. Áudio: ALC269VC (Y13 era ALC671, layout 15) ----------
 # Candidato inicial (AppleALC 1.9.8: 6 = 'Mirone Laptop patch ALC269-VC v1'); próximos: 7, 8, 66, 24.
 # Testar outros via boot-arg alcid=<n> sem regerar a EFI.

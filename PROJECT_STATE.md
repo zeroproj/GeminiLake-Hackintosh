@@ -81,6 +81,13 @@ SMBIOS fica em `backups/smbios.local.plist` (fora do git; não publicar).
 - Adaptações nossas (`installer/key/install.sh`, `scripts/make-key-linux.sh`): alvo = SSD externo USB escolhido
   pelo usuário, disco interno recusado; OpenCore na ESP do SSD; sem `bless --setBoot`; sem teclas F do Y13.
 
+## Mudança de plano (sessão 2, decisão do usuário)
+- Instalar em **single boot no eMMC interno** (Linux Mint será apagado). `install.sh` detecta o eMMC (Y13 single).
+- Antes: `sudo bash scripts/coleta-linux.sh` (coleta completa → `hardware/coleta-linux/`), depois trabalho só no macOS.
+- Mapa USB próprio (`UTBMap.kext`, 12 portas, `docs/mapa-usb.md`), `XhciPortLimit` desligado.
+- Carregador/bateria: eventos ACPI ADP1/BAT0 validados no Linux.
+- Pendrive precisa de `bash scripts/atualiza-efi-pendrive.sh` (EFI com mapa USB + install.sh do eMMC).
+
 ## Próximas ações
 1. Download CONCLUÍDO: `~/Downloads/macOS_Mojave/macOS_Mojave.dmg` (tamanho confere).
 2. [usuário] `bash scripts/extract-installer.sh ~/Downloads/macOS_Mojave/macOS_Mojave.dmg ~/18A391` (aguardando resultado).

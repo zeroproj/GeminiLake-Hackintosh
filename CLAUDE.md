@@ -16,7 +16,8 @@ Projeto: macOS Mojave no notebook NHJ-W11H-CE2 (Celeron N4020, UHD 600 Gemini La
 ## Regras do usuário
 - Pedir autorização antes de: formatar/particionar, gravar discos, reiniciar/desligar, mexer no bootloader do Linux,
   firmware/BIOS, operações privilegiadas significativas, publicar qualquer coisa.
-- Nunca comprometer o Linux do eMMC interno (`mmcblk0`).
+- eMMC interno (`mmcblk0`): por decisão do usuário (sessão 2) será apagado para instalar o macOS em single boot.
+  Apagar só pelo `install.sh` na Recovery, depois de `scripts/coleta-linux.sh` rodado.
 - Não inventar resultados; classificar componentes (validado / parcial / experimental / não testado / incompatível / bloqueado).
 - Não registrar senhas, seriais (SMBIOS fica só em `backups/smbios.local.plist`) ou chaves em commits.
 - Preservar créditos/licenças: GLKFBPatch e mojave-unowhy-y13 são BSD-3-Clause, © 3CatSpam.

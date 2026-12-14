@@ -1,8 +1,8 @@
 #!/bin/sh
 # Instalador Mojave para o NHJ-W11H-CE2 (N4020) — derivado do instalador do Unowhy Y13
 # (mojave-unowhy-y13, BSD-3-Clause, Copyright (c) 2026 3CatSpam; ver LICENSE.Y13).
-# Alterações: alvo = SSD EXTERNO USB escolhido pelo usuário (disco interno/eMMC nunca é tocado),
-# OpenCore instalado na ESP do próprio SSD externo, teclas de função do Y13 removidas.
+# Alterações: alvo = eMMC interno em single boot (decisão do usuário, sessão 2: o Linux é apagado),
+# textos em português, teclas de função do Y13 removidas.
 # Rodar na Recovery do pendrive:
 #     sh /Volumes/GLKMOJAVE/install/install.sh
 # Recovery has no tee, open, shasum or dirname: plain sh and the tools below only.
@@ -10,10 +10,10 @@
 #
 # What it does, in order (it stops at the first error and says why):
 #   1. checks the key, the installer image and the target disk
-#   2. apaga o SSD externo escolhido (disco inteiro)
+#   2. apaga o eMMC interno inteiro (Linux incluído)
 #   3. extracts Core.pkg (the whole system) onto it
 #   4. puts back the Core receipt, builds the kext and dyld caches, updates Preboot
-#   5. copia o OpenCore para a ESP do SSD externo (NVRAM/ordem de boot do PC não são alterados)
+#   5. copia o OpenCore para a ESP do eMMC e define o macOS como disco de inicialização
 #   6. installs the first-boot script, the function-key agents and the audio daemon, cleans up
 
 K=/Volumes/GLKMOJAVE
@@ -21,7 +21,7 @@ I=$K/install
 T=/Volumes/Mojave
 E=/Volumes/y13esd
 LOG=$I/install.log
-MODE=external
+MODE=single
 say() { echo "$@"; echo "$@" >> "$LOG"; sync; }
 die() { say "ERROR: $*"; say "Nothing after this step was done. Send install/install.log with your report."; exit 1; }
 : > "$LOG"
@@ -37,21 +37,20 @@ ls "$I"/InstallESD.part_* >/dev/null 2>&1 || die "no InstallESD parts in install
 WANT=$(cat "$I/InstallESD.size" 2>/dev/null)
 [ -n "$WANT" ] || die "install/InstallESD.size missing"
 
-# disco de destino: externo, físico, escolhido pelo usuário. Disco interno é recusado.
+# disco de destino: o eMMC interno (único disco interno, físico e não removível) — modo single boot do Y13.
+DISK=""
+for d in $(diskutil list internal physical | awk '/^\/dev\/disk/{print $1}'); do
+  diskutil info "$d" | grep -q "Removable Media: *Fixed" && DISK=$d && break
+done
+[ -n "$DISK" ] || die "nenhum disco interno encontrado (o EmeraldSDHC carregou? ver kextstat | grep -i emerald)"
 KEYDISK=$(diskutil info "$K" | awk -F': *' '/Part of Whole/{print $2}')
-say "Discos externos (o pendrive $KEYDISK não pode ser escolhido):"
-diskutil list external physical; diskutil list external physical >> "$LOG"
-printf "Identificador do SSD externo de destino (ex.: disk3): "; read DISK
-DISK=${DISK#/dev/}
-echo "$DISK" | grep -Eq '^disk[0-9]+$' || die "identificador inválido: $DISK"
-DISK=/dev/$DISK
-[ "$DISK" != "/dev/$KEYDISK" ] || die "esse é o pendrive do instalador"
-diskutil info "$DISK" | grep -Eq 'Device Location: *External' || die "$DISK não é externo, recusado"
-say "destino: $DISK ($(diskutil info "$DISK" | awk -F': *' '/Disk Size/{print $2}' | cut -d'(' -f1)) $(diskutil info "$DISK" | awk -F': *' '/Media Name/{print $2}')"
+[ "$DISK" != "/dev/$KEYDISK" ] || die "o disco detectado é o pendrive do instalador"
+diskutil list "$DISK"; diskutil list "$DISK" >> "$LOG"
+say "destino: eMMC interno $DISK ($(diskutil info "$DISK" | awk -F': *' '/Disk Size/{print $2}' | cut -d'(' -f1)) $(diskutil info "$DISK" | awk -F': *' '/Media Name/{print $2}')"
 
 # ---- 2. target ---------------------------------------------------------------------------------
 say ""
-say "TUDO em $DISK será apagado (GPT + APFS)."
+say "TUDO no eMMC interno $DISK será apagado: Linux Mint, arquivos, tudo (GPT + APFS)."
 printf "Digite ERASE para continuar: "; read A
 [ "$A" = ERASE ] || die "cancelado, nada foi alterado"
 diskutil eraseDisk APFS Mojave GPT "$DISK" >> "$LOG" 2>&1 || die "eraseDisk falhou"
@@ -131,7 +130,7 @@ done
 ls -l "$PBC" >> "$LOG" 2>&1
 
 # ---- 5. boot -----------------------------------------------------------------------------------
-say "[4/5] OpenCore na ESP do SSD externo"
+say "[4/5] OpenCore na ESP do eMMC interno"
 ESP=$(diskutil list "$DISK" | awk '/EFI EFI/{print $NF}' | head -1)
 [ -n "$ESP" ] || die "no EFI partition on $DISK"
 diskutil mount "$ESP" >> "$LOG" 2>&1
@@ -142,7 +141,7 @@ mkdir -p "$M/EFI/BOOT" && cp -R "$K/EFI/OC" "$M/EFI/OC" && cp "$K/EFI/BOOT/BOOTx
   && cp "$I/config-internal.plist" "$M/EFI/OC/config.plist" || die "copy of OpenCore failed"
 find "$M/EFI" -name '._*' -delete
 diskutil unmount "$ESP" >/dev/null 2>&1
-bless --folder "$T/System/Library/CoreServices" >> "$LOG" 2>&1; say "   bless (sem --setBoot): $?"
+bless --folder "$T/System/Library/CoreServices" --setBoot >> "$LOG" 2>&1; say "   disco de inicialização: $?"
 nvram -d install-product-url 2>/dev/null; nvram -d previous-system-uuid 2>/dev/null
 
 # ---- 6. first boot -----------------------------------------------------------------------------
@@ -176,7 +175,7 @@ hdiutil detach "$E" >/dev/null 2>&1
   echo "--- nvram boot"; nvram -p 2>&1 | grep -iE "boot|efi" 
   diskutil mount readOnly "$ESP" >/dev/null 2>&1
   M2=$(diskutil info "$ESP" | awk -F': *' '/Mount Point/{print $2}')
-  echo "--- EFI do SSD externo $M2"; ls -lR "$M2/EFI" 2>&1 | head -60; ls -l "$M2/EFI/OC/config.plist"; plutil -lint "$M2/EFI/OC/config.plist"
+  echo "--- EFI do eMMC interno $M2"; ls -lR "$M2/EFI" 2>&1 | head -60; ls -l "$M2/EFI/OC/config.plist"; plutil -lint "$M2/EFI/OC/config.plist"
   diskutil unmount "$ESP" >/dev/null 2>&1
   echo "--- first-boot will remove: '/macOS Install Data' /.y13 and the LaunchDaemon (its own log stays in /Library/Y13/firstboot.log)"
 } >> "$LOG" 2>&1
