@@ -6,6 +6,8 @@ Projeto: macOS Mojave no notebook NHJ-W11H-CE2 (Celeron N4020, UHD 600 Gemini La
 1. Ler `PROJECT_STATE.md` (estado técnico atual e próximas ações) e `docs/SESSOES.md` (decisões do usuário).
 2. Se estiver rodando a partir do pendrive GLKMOJAVE em outro computador: o hardware-alvo NÃO é esta máquina;
    não rodar inventário/ACPI aqui.
+   Se estiver no **Mojave do próprio notebook** (sessão 5 em diante): este É o hardware-alvo. Primeiro passo:
+   `sudo bash scripts/mojave-pos-instalacao.sh` (ver "Próximas ações" no PROJECT_STATE.md).
 3. Comunicação e documentação em **português brasileiro**.
 
 ## Ao encerrar (ou a cada marco)
