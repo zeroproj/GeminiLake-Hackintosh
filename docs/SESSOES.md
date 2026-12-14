@@ -132,3 +132,11 @@ Resumo cronológico das conversas, decisões do usuário e trabalho feito. Compl
 - Reinício pelo SSH (autorizado), sem pendrive: **boot pelo eMMC OK**, SSH de volta em ~150 s; log do OpenCore na ESP
   confirma `Skipping add ACPI SSDT-PNLF.aml`, sem AppleALC/GLKHdaMatch; sem panic; estável após 6 min.
   DiagnosticReports: `mds_stores` crash (Spotlight) e um `shutdown_stall` no reinício — a investigar.
+- Bateria (relato: sem carregador não sabe a % e avisa bateria fraca). Gravação 5 s/amostra (`logs/bateria2-*.txt`):
+  sem carregador → `100%; discharging; (no estimate)` e **`Battery Warning: Final`**; na maior parte do tempo `pmset` dizia
+  "charged" mesmo com ExternalConnected=No; CurrentCapacity 4000 → 3920 → 4000; valores mudam só a cada ~2 min;
+  Amperage -500 mA (codificado como uint64) e AvgTimeToEmpty 480 min coerentes. No Linux: 58%, Charging, 2320/4000 mAh.
+  Campos EC: B1ST(8) @0x8C, B1CR/B1RC/B1VT(16) em offsets ímpares 0x8D/0x8F/0x91 (ECEnabler lê byte a byte).
+  Próximo: SMCBatteryManager DEBUG + `-vsmcdbg` para ver os valores crus do _BST.
+- Tela apagada não volta (limitação documentada do GLKFBPatch; também no Y13). Contorno aplicado:
+  `pmset -a displaysleep 0 sleep 0 powernap 0 hibernatemode 0 standby 0 autopoweroff 0` (antes salvo em `logs/pmset-antes-*.txt`).
