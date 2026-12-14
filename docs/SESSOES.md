@@ -58,3 +58,6 @@ Resumo cronológico das conversas, decisões do usuário e trabalho feito. Compl
 6. Mapa USB medido (2 portas físicas: HS02/SS05 e HS06) → `UTBMap.kext` gerada pelo `build-efi.py`.
 7. Carregador desconectado/conectado: ADP1 e BAT0 respondem.
 8. `scripts/coleta-linux.sh` (coleta completa, sudo, sanitizada) e `scripts/atualiza-efi-pendrive.sh`.
+9. Coleta completa rodada (40 arquivos em `hardware/coleta-linux/`, seriais/MACs removidos; EDID do painel
+   BOE NT140WHM-N41 salvo sem serial; VBT i915 salvo; sem rdmsr). Teclas Fn → `docs/teclas-fn.md`
+   (brilho vem do EC via Intel HID `_Q06/_Q07`, não do teclado).

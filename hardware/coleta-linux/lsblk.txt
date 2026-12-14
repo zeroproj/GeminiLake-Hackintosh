@@ -1,0 +1,12 @@
+== lsblk -o NAME,SIZE,TYPE,FSTYPE,MODEL,TRAN,ROTA,PHY-SEC,LOG-SEC
+NAME                SIZE TYPE FSTYPE      MODEL            TRAN ROTA PHY-SEC LOG-SEC
+sda                   0B disk             MassStorageClass usb     1     512     512
+sdb                28,9G disk             USB DISK 2.0     usb     1     512     512
+└─sdb1             28,9G part vfat                                 1     512     512
+mmcblk0           115,3G disk                              mmc     0     512     512
+├─mmcblk0p1         512M part vfat                         mmc     0     512     512
+└─mmcblk0p2       114,7G part LVM2_member                  mmc     0     512     512
+  ├─vgmint-root   110,9G lvm  ext4                                 0     512     512
+  └─vgmint-swap_1   3,8G lvm  swap                                 0     512     512
+mmcblk0boot0          4M disk                              mmc     0     512     512
+mmcblk0boot1          4M disk                              mmc     0     512     512

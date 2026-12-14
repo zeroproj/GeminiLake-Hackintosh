@@ -1,0 +1,56 @@
+[    7.793831] iwlwifi 0000:00:0c.0: enabling device (0000 -> 0002)
+[    7.796596] iwlwifi 0000:00:0c.0: Detected crf-id 0x2816, cnv-id 0x1000100 wfpm id 0x80000000
+[    7.796621] iwlwifi 0000:00:0c.0: PCI dev 31dc/0034, rev=0x312, rfid=0x105110
+[    7.808556] iwlwifi 0000:00:0c.0: WRT: Overriding region id 0
+[    7.808569] iwlwifi 0000:00:0c.0: WRT: Overriding region id 1
+[    7.808572] iwlwifi 0000:00:0c.0: WRT: Overriding region id 2
+[    7.808574] iwlwifi 0000:00:0c.0: WRT: Overriding region id 3
+[    7.808576] iwlwifi 0000:00:0c.0: WRT: Overriding region id 4
+[    7.808578] iwlwifi 0000:00:0c.0: WRT: Overriding region id 6
+[    7.808580] iwlwifi 0000:00:0c.0: WRT: Overriding region id 8
+[    7.808582] iwlwifi 0000:00:0c.0: WRT: Overriding region id 9
+[    7.808584] iwlwifi 0000:00:0c.0: WRT: Overriding region id 10
+[    7.808586] iwlwifi 0000:00:0c.0: WRT: Overriding region id 11
+[    7.808588] iwlwifi 0000:00:0c.0: WRT: Overriding region id 15
+[    7.808590] iwlwifi 0000:00:0c.0: WRT: Overriding region id 16
+[    7.808592] iwlwifi 0000:00:0c.0: WRT: Overriding region id 18
+[    7.808594] iwlwifi 0000:00:0c.0: WRT: Overriding region id 19
+[    7.808596] iwlwifi 0000:00:0c.0: WRT: Overriding region id 20
+[    7.808597] iwlwifi 0000:00:0c.0: WRT: Overriding region id 21
+[    7.808599] iwlwifi 0000:00:0c.0: WRT: Overriding region id 28
+[    7.813603] iwlwifi 0000:00:0c.0: loaded firmware version 46.7e3e4b69.0 9000-pu-b0-jf-b0-46.ucode op_mode iwlmvm
+[    8.249861] iwlwifi 0000:00:0c.0: Detected Intel(R) Wireless-AC 9560 160MHz, REV=0x312
+[    8.304926] iwlwifi 0000:00:0c.0: base HW address: XX:XX:XX:XX:XX:XX, OTP minor version: 0x4
+[    9.305276] iwlwifi 0000:00:0c.0 wlo2: renamed from wlan0
+[    9.845643] Bluetooth: Core ver 2.22
+[    9.845708] NET: Registered PF_BLUETOOTH protocol family
+[    9.845711] Bluetooth: HCI device and connection manager initialized
+[    9.847991] Bluetooth: HCI socket layer initialized
+[    9.848020] Bluetooth: L2CAP socket layer initialized
+[    9.848034] Bluetooth: SCO socket layer initialized
+[   10.110249] Bluetooth: hci0: Bootloader revision 0.1 build 42 week 52 2015
+[   10.111246] Bluetooth: hci0: Device revision is 2
+[   10.111252] Bluetooth: hci0: Secure boot is enabled
+[   10.111254] Bluetooth: hci0: OTP lock is enabled
+[   10.111255] Bluetooth: hci0: API lock is enabled
+[   10.111256] Bluetooth: hci0: Debug lock is disabled
+[   10.111258] Bluetooth: hci0: Minimum firmware build 1 week 10 2014
+[   10.119544] Bluetooth: hci0: Found device firmware: intel/ibt-17-16-1.sfi
+[   10.119581] Bluetooth: hci0: Boot Address: 0x40800
+[   10.119583] Bluetooth: hci0: Firmware Version: 155-35.23
+[   10.368472] Bluetooth: BNEP (Ethernet Emulation) ver 1.3
+[   10.368484] Bluetooth: BNEP filters: protocol multicast
+[   10.368492] Bluetooth: BNEP socket layer initialized
+[   10.416324] iwlwifi 0000:00:0c.0: Registered PHC clock: iwlwifi-PTP, with index: 0
+[   11.656227] Bluetooth: hci0: Waiting for firmware download to complete
+[   11.657233] Bluetooth: hci0: Firmware loaded in 1501636 usecs
+[   11.657315] Bluetooth: hci0: Waiting for device to boot
+[   11.671258] Bluetooth: hci0: Device booted in 13660 usecs
+[   11.672474] Bluetooth: hci0: Found Intel DDC parameters: intel/ibt-17-16-1.ddc
+[   11.674243] Bluetooth: hci0: Applying Intel DDC parameters completed
+[   11.675584] Bluetooth: hci0: Firmware revision 0.1 build 155 week 35 2023
+[   11.677506] Bluetooth: hci0: HCI LE Coded PHY feature bit is set, but its usage is not supported.
+[   11.737476] Bluetooth: MGMT ver 1.22
+[   12.888083] Bluetooth: RFCOMM TTY layer initialized
+[   12.888102] Bluetooth: RFCOMM socket layer initialized
+[   12.888112] Bluetooth: RFCOMM ver 1.11

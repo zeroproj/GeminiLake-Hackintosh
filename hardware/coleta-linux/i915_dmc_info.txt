@@ -1,0 +1,12 @@
+DMC initialized: yes
+fw loaded: yes
+path: i915/glk_dmc_ver1_04.bin
+Pipe A fw needed: no
+Pipe A fw loaded: no
+Pipe B fw needed: no
+Pipe B fw loaded: no
+version: 1.4
+DC3 -> DC5 count: 0
+program base: 0x0a004040
+ssp base: 0x00003fc0
+htp: 0x00e00088

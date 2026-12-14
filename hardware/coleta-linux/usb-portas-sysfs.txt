@@ -1,0 +1,16 @@
+usb1-port1 connect_type=hotplug location=0x80000001 peer=usb2-port1
+usb1-port2 connect_type=hotplug location=0x80000002 peer=usb2-port5
+usb1-port3 connect_type=hardwired location=0x8000000a peer=
+usb1-port4 connect_type=hotplug location=0x80000004 peer=
+usb1-port5 connect_type=hardwired location=0x80000005 peer=usb2-port2
+usb1-port6 connect_type=hotplug location=0x80000001 peer=
+usb1-port7 connect_type=hardwired location=0x8000000b peer=
+usb1-port8 connect_type=hotplug location=0x80000008 peer=
+usb1-port9 connect_type=hardwired location=0x80000009 peer=
+usb2-port1 connect_type=hotplug location=0x80000001 peer=usb1-port1
+usb2-port2 connect_type=hotplug location=0x80000005 peer=usb1-port5
+usb2-port3 connect_type=not used location=0x80000003 peer=
+usb2-port4 connect_type=not used location=0x80000004 peer=
+usb2-port5 connect_type=hotplug location=0x80000002 peer=usb1-port2
+usb2-port6 connect_type=not used location=0x80000006 peer=
+usb2-port7 connect_type=not used location=0x80000007 peer=

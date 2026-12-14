@@ -1,0 +1,48 @@
+affected_cpus: 0
+cpuinfo_max_freq: 2800000
+cpuinfo_min_freq: 800000
+cpuinfo_transition_latency: 20000
+related_cpus: 0
+scaling_available_governors: conservative ondemand userspace powersave performance schedutil 
+scaling_cur_freq: 2747843
+scaling_driver: intel_cpufreq
+scaling_governor: schedutil
+scaling_max_freq: 2800000
+scaling_min_freq: 800000
+scaling_setspeed: <unsupported>
+state0 POLL lat=0 res=0
+state1 C1 lat=2 res=2
+state2 C1E lat=10 res=20
+state3 C6 lat=150 res=150
+state4 C7s lat=150 res=150
+state5 C8 lat=5963 res=5963
+state6 C9 lat=5963 res=5963
+state7 C10 lat=6291 res=6291
+thermal_zone0 acpitz 67000
+thermal_zone1 INT3400 Thermal 20000
+thermal_zone2 SEN4 49050
+thermal_zone3 TCPU 71000
+thermal_zone4 iwlwifi_1 57000
+thermal_zone5 x86_pkg_temp 71000
+== /sys/class/power_supply/ADP1
+POWER_SUPPLY_NAME=ADP1
+POWER_SUPPLY_TYPE=Mains
+POWER_SUPPLY_ONLINE=1
+== /sys/class/power_supply/BAT0
+POWER_SUPPLY_NAME=BAT0
+POWER_SUPPLY_TYPE=Battery
+POWER_SUPPLY_STATUS=Charging
+POWER_SUPPLY_PRESENT=1
+POWER_SUPPLY_TECHNOLOGY=Unknown
+POWER_SUPPLY_CYCLE_COUNT=0
+POWER_SUPPLY_VOLTAGE_MIN_DESIGN=7700000
+POWER_SUPPLY_VOLTAGE_NOW=8276000
+POWER_SUPPLY_CURRENT_NOW=2500000
+POWER_SUPPLY_CHARGE_FULL_DESIGN=4000000
+POWER_SUPPLY_CHARGE_FULL=4000000
+POWER_SUPPLY_CHARGE_NOW=2320000
+POWER_SUPPLY_CAPACITY=58
+POWER_SUPPLY_CAPACITY_LEVEL=Normal
+POWER_SUPPLY_MODEL_NAME=SR Real Battery
+POWER_SUPPLY_MANUFACTURER=Intel SR 1
+POWER_SUPPLY_SERIAL_NUMBER=123456789

@@ -1,0 +1,685 @@
+== lshw -sanitize
+computer
+    descrição: Notebook
+    produto: NHJ-W11H-CE2 (N/A)
+    fabricante: Fabricado na China
+    versão: Default string
+    serial: <removido>
+    largura: 64 bits
+    capacidades: smbios-3.2.0 dmi-3.2.0 smp vsyscall32
+    configuração: boot=normal chassis=notebook family=HQ sku=N/A uuid=[REMOVED]
+  *-core
+       descrição: Placa-mãe
+       produto: Notebook HQ
+       fabricante: Fabricado na China
+       ID físico: 0
+       versão: Default string
+       serial: <removido>
+       slot: Default string
+     *-firmware
+          descrição: BIOS
+          fabricante: American Megatrends Inc.
+          ID físico: 0
+          versão: GN15V103
+          date: 12/06/2023
+          tamanho: 64KiB
+          capacidade: 4416KiB
+          capacidades: pci upgrade shadowing cdboot bootselect socketedrom edd int13floppy1200 int13floppy720 int13floppy2880 int5printscreen int14serial int17printer acpi usb biosbootspecification uefi
+     *-memory
+          descrição: Memória do sistema
+          ID físico: b
+          slot: Placa do sistema ou placa-mãe
+          tamanho: 4GiB
+        *-bank:0
+             descrição: DIMM LPDDR4 Síncrono 2133 MHz (0,5 ns)
+             produto: 123456789012345678
+             fabricante: ABCD
+             ID físico: 0
+             serial: <removido>
+             slot: A1_DIMM0
+             tamanho: 2GiB
+             largura: 16 bits
+             clock: 2133MHz (0.5ns)
+        *-bank:1
+             descrição: DIMM LPDDR4 Síncrono 2133 MHz (0,5 ns)
+             produto: 123456789012345678
+             fabricante: ABCD
+             ID físico: 1
+             serial: <removido>
+             slot: A1_DIMM1
+             tamanho: 2GiB
+             largura: 16 bits
+             clock: 2133MHz (0.5ns)
+        *-bank:2
+             descrição: Project-Id-Version: lshwReport-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>PO-Revision-Date: 2013-04-07 17:30+0000Last-Translator: Neliton Pereira Jr. <nelitonpjr@gmail.com>Language-Team: Brazilian Portuguese <pt_BR@li.org>MIME-Version: 1.0Content-Type: text/plain; charset=UTF-8Content-Transfer-Encoding: 8bitX-Launchpad-Export-Date: 2025-07-24 14:02+0000X-Generator: Launchpad (build bd06841ed8708d847f33096b5527f49720e929a6)Project-Id-Version: lshwReport-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>PO-Revision-Date: 2013-04-07 17:30+0000Last-Translator: Neliton Pereira Jr. <nelitonpjr@gmail.com>Language-Team: Brazilian Portuguese <pt_BR@li.org>MIME-Version: 1.0Content-Type: text/plain; charset=UTF-8Content-Transfer-Encoding: 8bitX-Launchpad-Export-Date: 2025-07-24 14:02+0000X-Generator: Launchpad (build bd06841ed8708d847f33096b5527f49720e929a6) Síncrono [vazio]
+             produto: Array1_PartNumber2
+             fabricante: A1_Manufacturer2
+             ID físico: 2
+             serial: <removido>
+             slot: A1_DIMM2
+        *-bank:3
+             descrição: Project-Id-Version: lshwReport-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>PO-Revision-Date: 2013-04-07 17:30+0000Last-Translator: Neliton Pereira Jr. <nelitonpjr@gmail.com>Language-Team: Brazilian Portuguese <pt_BR@li.org>MIME-Version: 1.0Content-Type: text/plain; charset=UTF-8Content-Transfer-Encoding: 8bitX-Launchpad-Export-Date: 2025-07-24 14:02+0000X-Generator: Launchpad (build bd06841ed8708d847f33096b5527f49720e929a6)Project-Id-Version: lshwReport-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>PO-Revision-Date: 2013-04-07 17:30+0000Last-Translator: Neliton Pereira Jr. <nelitonpjr@gmail.com>Language-Team: Brazilian Portuguese <pt_BR@li.org>MIME-Version: 1.0Content-Type: text/plain; charset=UTF-8Content-Transfer-Encoding: 8bitX-Launchpad-Export-Date: 2025-07-24 14:02+0000X-Generator: Launchpad (build bd06841ed8708d847f33096b5527f49720e929a6) Síncrono [vazio]
+             produto: Array1_PartNumber3
+             fabricante: A1_Manufacturer3
+             ID físico: 3
+             serial: <removido>
+             slot: A1_DIMM3
+     *-cache:0
+          descrição: L1 cache
+          ID físico: 1b
+          slot: CPU Internal L1
+          tamanho: 112KiB
+          capacidade: 112KiB
+          capacidades: synchronous internal write-back
+          configuração: level=1
+     *-cache:1
+          descrição: L2 cache
+          ID físico: 1c
+          slot: CPU Internal L2
+          tamanho: 4MiB
+          capacidade: 4MiB
+          capacidades: synchronous internal write-back unified
+          configuração: level=2
+     *-cpu
+          descrição: CPU
+          produto: Intel(R) Celeron(R) N4020 CPU @ 1.10GHz
+          fabricante: Intel Corp.
+          ID físico: 1d
+          informações do barramento: cpu@0
+          versão: 6.122.8
+          slot: SOCKET 0
+          tamanho: 2167MHz
+          capacidade: 2800MHz
+          largura: 64 bits
+          clock: 100MHz
+          capacidades: lm fpu fpu_exception wp vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp x86-64 constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg cx16 xtpr pdcm sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave rdrand lahf_lm 3dnowprefetch cpuid_fault cat_l2 cdp_l2 ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust smep erms mpx rdt_a rdseed smap clflushopt intel_pt sha_ni xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts vnmi umip rdpid md_clear arch_capabilities cpufreq
+          configuração: cores=2 enabledcores=2 microcode=38 threads=2
+     *-pci
+          descrição: Host bridge
+          produto: Gemini Lake Host Bridge
+          fabricante: Intel Corporation
+          ID físico: 100
+          informações do barramento: pci@0000:00:00.0
+          versão: 06
+          largura: 32 bits
+          clock: 33MHz
+        *-generic:0
+             descrição: Signal processing controller
+             produto: Celeron/Pentium Silver Processor Dynamic Platform and Thermal Framework Processor Participant
+             fabricante: Intel Corporation
+             ID físico: 0.1
+             informações do barramento: pci@0000:00:00.1
+             versão: 06
+             largura: 64 bits
+             clock: 33MHz
+             capacidades: pm bus_master cap_list
+             configuração: driver=proc_thermal latency=0
+             recursos: irq:24 memória:80000000-80007fff
+        *-display
+             descrição: VGA compatible controller
+             produto: GeminiLake [UHD Graphics 600]
+             fabricante: Intel Corporation
+             ID físico: 2
+             informações do barramento: pci@0000:00:02.0
+             nome lógico: /dev/fb0
+             versão: 06
+             largura: 64 bits
+             clock: 33MHz
+             capacidades: pciexpress msi pm vga_controller bus_master cap_list rom fb
+             configuração: depth=32 driver=i915 latency=0 resolution=1366,768
+             recursos: irq:129 memória:a0000000-a0ffffff memória:90000000-9fffffff porta de E/S:f000(tamanho=64) memória:c0000-dffff
+        *-network
+             descrição: Interface sem fio
+             produto: Gemini Lake PCH CNVi WiFi
+             fabricante: Intel Corporation
+             ID físico: c
+             informações do barramento: pci@0000:00:0c.0
+             nome lógico: wlo2
+             versão: 06
+             serial: <removido>
+             largura: 64 bits
+             clock: 33MHz
+             capacidades: pm msi pciexpress msix bus_master cap_list ethernet physical wireless
+             configuração: broadcast=yes driver=iwlwifi driverversion=6.8.0-85-generic firmware=46.7e3e4b69.0 9000-pu-b0-jf-b0- ip=[REMOVED] latency=0 link=yes multicast=yes wireless=IEEE 802.11
+             recursos: irq:128 memória:a1114000-a1117fff
+        *-multimedia
+             descrição: Audio device
+             produto: Celeron/Pentium Silver Processor High Definition Audio
+             fabricante: Intel Corporation
+             ID físico: e
+             informações do barramento: pci@0000:00:0e.0
+             nome lógico: card0
+             nome lógico: /dev/snd/controlC0
+             nome lógico: /dev/snd/hwC0D0
+             nome lógico: /dev/snd/hwC0D2
+             nome lógico: /dev/snd/pcmC0D0c
+             nome lógico: /dev/snd/pcmC0D0p
+             nome lógico: /dev/snd/pcmC0D3p
+             nome lógico: /dev/snd/pcmC0D7p
+             nome lógico: /dev/snd/pcmC0D8p
+             versão: 06
+             largura: 64 bits
+             clock: 33MHz
+             capacidades: pm msi pciexpress bus_master cap_list
+             configuração: driver=snd_hda_intel latency=0
+             recursos: irq:130 memória:a1110000-a1113fff memória:a1000000-a10fffff
+           *-input:0
+                produto: HDA Intel PCH Mic
+                ID físico: 0
+                nome lógico: input10
+                nome lógico: /dev/input/event7
+           *-input:1
+                produto: HDA Intel PCH Front Headphone
+                ID físico: 1
+                nome lógico: input11
+                nome lógico: /dev/input/event8
+           *-input:2
+                produto: HDA Intel PCH HDMI/DP,pcm=3
+                ID físico: 2
+                nome lógico: input12
+                nome lógico: /dev/input/event9
+           *-input:3
+                produto: HDA Intel PCH HDMI/DP,pcm=7
+                ID físico: 3
+                nome lógico: input13
+                nome lógico: /dev/input/event10
+           *-input:4
+                produto: HDA Intel PCH HDMI/DP,pcm=8
+                ID físico: 4
+                nome lógico: input14
+                nome lógico: /dev/input/event11
+        *-communication
+             descrição: Communication controller
+             produto: Celeron/Pentium Silver Processor Trusted Execution Engine Interface
+             fabricante: Intel Corporation
+             ID físico: f
+             informações do barramento: pci@0000:00:0f.0
+             versão: 06
+             largura: 64 bits
+             clock: 33MHz
+             capacidades: pm msi bus_master cap_list
+             configuração: driver=mei_me latency=0
+             recursos: irq:127 memória:a113d000-a113dfff
+        *-sata
+             descrição: SATA controller
+             produto: Celeron/Pentium Silver Processor SATA Controller
+             fabricante: Intel Corporation
+             ID físico: 12
+             informações do barramento: pci@0000:00:12.0
+             versão: 06
+             largura: 32 bits
+             clock: 66MHz
+             capacidades: sata msi pm ahci_1.0 bus_master cap_list
+             configuração: driver=ahci latency=0
+             recursos: irq:125 memória:a1118000-a1119fff memória:a113c000-a113c0ff porta de E/S:f090(tamanho=8) porta de E/S:f080(tamanho=4) porta de E/S:f060(tamanho=32) memória:a113b000-a113b7ff
+        *-usb
+             descrição: USB controller
+             produto: Celeron/Pentium Silver Processor USB 3.0 xHCI Controller
+             fabricante: Intel Corporation
+             ID físico: 15
+             informações do barramento: pci@0000:00:15.0
+             versão: 06
+             largura: 64 bits
+             clock: 33MHz
+             capacidades: pm msi xhci bus_master cap_list
+             configuração: driver=xhci_hcd latency=0
+             recursos: irq:122 memória:a1100000-a110ffff
+           *-usbhost:0
+                produto: xHCI Host Controller
+                fabricante: Linux 6.8.0-85-generic xhci-hcd
+                ID físico: 0
+                informações do barramento: usb@1
+                nome lógico: usb1
+                versão: 6.08
+                capacidades: usb-2.00
+                configuração: driver=hub slots=9 speed=480Mbit/s
+              *-usb:0
+                   descrição: Teclado
+                   produto: USB Receiver
+                   fabricante: Logitech
+                   ID físico: 2
+                   informações do barramento: usb@1:2
+                   versão: 29.00
+                   capacidades: usb-2.00
+                   configuração: driver=usbhid maxpower=98mA speed=12Mbit/s
+                 *-input:0
+                      produto: Logitech Wireless Keyboard PID:4023
+                      ID físico: 0
+                      nome lógico: input31
+                      nome lógico: /dev/input/event12
+                      nome lógico: input31::capslock
+                      nome lógico: input31::compose
+                      nome lógico: input31::kana
+                      nome lógico: input31::numlock
+                      nome lógico: input31::scrolllock
+                      capacidades: usb
+                 *-input:1
+                      produto: Logitech Wireless Mouse PID:4022
+                      ID físico: 1
+                      nome lógico: input32
+                      nome lógico: /dev/input/event13
+                      nome lógico: /dev/input/mouse1
+                      capacidades: usb
+              *-usb:1
+                   descrição: Dispositivo de armazenamento em massa
+                   produto: USB DISK 2.0
+                   ID físico: 6
+                   informações do barramento: usb@1:6
+                   nome lógico: scsi3
+                   versão: 1.10
+                   serial: <removido>
+                   capacidades: usb-2.00 scsi emulated scsi-host
+                   configuração: driver=usb-storage maxpower=300mA speed=480Mbit/s
+                 *-disk
+                      descrição: SCSI Disk
+                      produto: USB DISK 2.0
+                      ID físico: 0.0.0
+                      informações do barramento: scsi@3:0.0.0
+                      nome lógico: /dev/sdb
+                      versão: PMAP
+                      serial: <removido>
+                      tamanho: 28GiB (31GB)
+                      capacidades: removable
+                      configuração: ansiversion=6 logicalsectorsize=512 sectorsize=512
+                    *-medium
+                         ID físico: 0
+                         nome lógico: /dev/sdb
+                         tamanho: 28GiB (31GB)
+                         capacidades: partitioned partitioned:dos
+                         configuração: signature=561a2641
+                       *-volume
+                            descrição: Windows FAT volume
+                            fabricante: mkfs.fat
+                            ID físico: 1
+                            nome lógico: /dev/sdb1
+                            nome lógico: /media/lucas/GLKMOJAVE
+                            versão: FAT32
+                            serial: <removido>
+                            tamanho: 28GiB
+                            capacidade: 28GiB
+                            capacidades: primary bootable fat initialized
+                            configuração: FATs=2 filesystem=fat label=GLKMOJAVE mount.fstype=vfat mount.options=rw,relatime,uid=1001,gid=1001,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro state=mounted
+              *-usb:2
+                   descrição: Vídeo
+                   produto: USB 2.0 Camera
+                   fabricante: Sonix Technology Co., Ltd.
+                   ID físico: 7
+                   informações do barramento: usb@1:7
+                   versão: 0.00
+                   capacidades: usb-2.00
+                   configuração: driver=uvcvideo maxpower=500mA speed=480Mbit/s
+              *-usb:3
+                   descrição: Dispositivo de armazenamento em massa
+                   produto: USB Storage
+                   fabricante: Genesys Logic, Inc.
+                   ID físico: 8
+                   informações do barramento: usb@1:8
+                   nome lógico: scsi2
+                   versão: 24.02
+                   serial: <removido>
+                   capacidades: usb-2.01 scsi emulated scsi-host
+                   configuração: driver=usb-storage maxpower=500mA speed=480Mbit/s
+                 *-disk
+                      descrição: SCSI Disk
+                      produto: MassStorageClass
+                      fabricante: Generic
+                      ID físico: 0.0.0
+                      informações do barramento: scsi@2:0.0.0
+                      nome lógico: /dev/sda
+                      versão: 2402
+                      serial: <removido>
+                      capacidades: removable
+                      configuração: ansiversion=6 logicalsectorsize=512 sectorsize=512
+                    *-medium
+                         ID físico: 0
+                         nome lógico: /dev/sda
+              *-usb:4
+                   descrição: Interface sem fio bluetooth
+                   produto: Bluetooth 9460/9560 Jefferson Peak (JfP)
+                   fabricante: Intel Corp.
+                   ID físico: 9
+                   informações do barramento: usb@1:9
+                   versão: 0.02
+                   capacidades: bluetooth usb-2.00
+                   configuração: driver=btusb maxpower=100mA speed=12Mbit/s
+           *-usbhost:1
+                produto: xHCI Host Controller
+                fabricante: Linux 6.8.0-85-generic xhci-hcd
+                ID físico: 1
+                informações do barramento: usb@2
+                nome lógico: usb2
+                versão: 6.08
+                capacidades: usb-3.00
+                configuração: driver=hub slots=7 speed=5000Mbit/s
+        *-generic:1
+             descrição: Signal processing controller
+             produto: Celeron/Pentium Silver Processor I2C 0
+             fabricante: Intel Corporation
+             ID físico: 16
+             informações do barramento: pci@0000:00:16.0
+             versão: 06
+             largura: 64 bits
+             clock: 33MHz
+             capacidades: pm bus_master cap_list
+             configuração: driver=intel-lpss latency=0
+             recursos: irq:27 memória:a113a000-a113afff memória:a1139000-a1139fff
+        *-generic:2
+             descrição: Signal processing controller
+             produto: Celeron/Pentium Silver Processor I2C 1
+             fabricante: Intel Corporation
+             ID físico: 16.1
+             informações do barramento: pci@0000:00:16.1
+             versão: 06
+             largura: 64 bits
+             clock: 33MHz
+             capacidades: pm bus_master cap_list
+             configuração: driver=intel-lpss latency=0
+             recursos: irq:28 memória:a1138000-a1138fff memória:a1137000-a1137fff
+        *-generic:3
+             descrição: Signal processing controller
+             produto: Celeron/Pentium Silver Processor I2C 2
+             fabricante: Intel Corporation
+             ID físico: 16.2
+             informações do barramento: pci@0000:00:16.2
+             versão: 06
+             largura: 64 bits
+             clock: 33MHz
+             capacidades: pm bus_master cap_list
+             configuração: driver=intel-lpss latency=0
+             recursos: irq:29 memória:a1136000-a1136fff memória:a1135000-a1135fff
+        *-generic:4
+             descrição: Signal processing controller
+             produto: Celeron/Pentium Silver Processor I2C 3
+             fabricante: Intel Corporation
+             ID físico: 16.3
+             informações do barramento: pci@0000:00:16.3
+             versão: 06
+             largura: 64 bits
+             clock: 33MHz
+             capacidades: pm bus_master cap_list
+             configuração: driver=intel-lpss latency=0
+             recursos: irq:30 memória:a1134000-a1134fff memória:a1133000-a1133fff
+        *-generic:5
+             descrição: Signal processing controller
+             produto: Celeron/Pentium Silver Processor I2C 4
+             fabricante: Intel Corporation
+             ID físico: 17
+             informações do barramento: pci@0000:00:17.0
+             versão: 06
+             largura: 64 bits
+             clock: 33MHz
+             capacidades: pm bus_master cap_list
+             configuração: driver=intel-lpss latency=0
+             recursos: irq:31 memória:a1132000-a1132fff memória:a1131000-a1131fff
+        *-generic:6
+             descrição: Signal processing controller
+             produto: Celeron/Pentium Silver Processor I2C 5
+             fabricante: Intel Corporation
+             ID físico: 17.1
+             informações do barramento: pci@0000:00:17.1
+             versão: 06
+             largura: 64 bits
+             clock: 33MHz
+             capacidades: pm bus_master cap_list
+             configuração: driver=intel-lpss latency=0
+             recursos: irq:32 memória:a1130000-a1130fff memória:a112f000-a112ffff
+        *-generic:7
+             descrição: Signal processing controller
+             produto: Celeron/Pentium Silver Processor I2C 6
+             fabricante: Intel Corporation
+             ID físico: 17.2
+             informações do barramento: pci@0000:00:17.2
+             versão: 06
+             largura: 64 bits
+             clock: 33MHz
+             capacidades: pm bus_master cap_list
+             configuração: driver=intel-lpss latency=0
+             recursos: irq:33 memória:a112e000-a112efff memória:a112d000-a112dfff
+        *-generic:8
+             descrição: Signal processing controller
+             produto: Celeron/Pentium Silver Processor I2C 7
+             fabricante: Intel Corporation
+             ID físico: 17.3
+             informações do barramento: pci@0000:00:17.3
+             versão: 06
+             largura: 64 bits
+             clock: 33MHz
+             capacidades: pm bus_master cap_list
+             configuração: driver=intel-lpss latency=0
+             recursos: irq:34 memória:a112c000-a112cfff memória:a112b000-a112bfff
+        *-generic:9
+             descrição: Signal processing controller
+             produto: Celeron/Pentium Silver Processor Serial IO UART Host Controller
+             fabricante: Intel Corporation
+             ID físico: 18
+             informações do barramento: pci@0000:00:18.0
+             versão: 06
+             largura: 64 bits
+             clock: 33MHz
+             capacidades: pm bus_master cap_list
+             configuração: driver=intel-lpss latency=0
+             recursos: irq:4 memória:a112a000-a112afff memória:a1129000-a1129fff
+        *-generic:10
+             descrição: Signal processing controller
+             produto: Celeron/Pentium Silver Processor Serial IO UART Host Controller
+             fabricante: Intel Corporation
+             ID físico: 18.1
+             informações do barramento: pci@0000:00:18.1
+             versão: 06
+             largura: 64 bits
+             clock: 33MHz
+             capacidades: pm bus_master cap_list
+             configuração: driver=intel-lpss latency=0
+             recursos: irq:5 memória:a1128000-a1128fff memória:a1127000-a1127fff
+        *-generic:11
+             descrição: Signal processing controller
+             produto: Celeron/Pentium Silver Processor Serial IO UART Host Controller
+             fabricante: Intel Corporation
+             ID físico: 18.2
+             informações do barramento: pci@0000:00:18.2
+             versão: 06
+             largura: 64 bits
+             clock: 33MHz
+             capacidades: pm bus_master cap_list
+             configuração: driver=intel-lpss latency=0
+             recursos: irq:6 memória:fea10000-fea10fff memória:7c001000-7c001fff
+        *-generic:12
+             descrição: Signal processing controller
+             produto: Celeron/Pentium Silver Processor Serial IO UART Host Controller
+             fabricante: Intel Corporation
+             ID físico: 18.3
+             informações do barramento: pci@0000:00:18.3
+             versão: 06
+             largura: 64 bits
+             clock: 33MHz
+             capacidades: pm bus_master cap_list
+             configuração: driver=intel-lpss latency=0
+             recursos: irq:7 memória:a1126000-a1126fff memória:a1125000-a1125fff
+        *-generic:13
+             descrição: Signal processing controller
+             produto: Celeron/Pentium Silver Processor Serial IO SPI Host Controller
+             fabricante: Intel Corporation
+             ID físico: 19
+             informações do barramento: pci@0000:00:19.0
+             versão: 06
+             largura: 64 bits
+             clock: 33MHz
+             capacidades: pm bus_master cap_list
+             configuração: driver=intel-lpss latency=0
+             recursos: irq:35 memória:a1124000-a1124fff memória:a1123000-a1123fff
+        *-generic:14
+             descrição: Signal processing controller
+             produto: Celeron/Pentium Silver Processor Serial IO SPI Host Controller
+             fabricante: Intel Corporation
+             ID físico: 19.1
+             informações do barramento: pci@0000:00:19.1
+             versão: 06
+             largura: 64 bits
+             clock: 33MHz
+             capacidades: pm bus_master cap_list
+             configuração: driver=intel-lpss latency=0
+             recursos: irq:36 memória:a1122000-a1122fff memória:a1121000-a1121fff
+        *-generic:15
+             descrição: Signal processing controller
+             produto: Celeron/Pentium Silver Processor Serial IO SPI Host Controller
+             fabricante: Intel Corporation
+             ID físico: 19.2
+             informações do barramento: pci@0000:00:19.2
+             versão: 06
+             largura: 64 bits
+             clock: 33MHz
+             capacidades: pm bus_master cap_list
+             configuração: driver=intel-lpss latency=0
+             recursos: irq:37 memória:a1120000-a1120fff memória:a111f000-a111ffff
+        *-generic:16
+             descrição: MMC Host
+             produto: Celeron/Pentium Silver Processor SDA Standard Compliant SD Host Controller
+             fabricante: Intel Corporation
+             ID físico: 1c
+             informações do barramento: pci@0000:00:1c.0
+             nome lógico: mmc0
+             versão: 06
+             largura: 64 bits
+             clock: 33MHz
+             capacidades: pm bus_master cap_list
+             configuração: driver=sdhci-pci latency=0
+             recursos: irq:39 memória:a111e000-a111efff memória:a111d000-a111dfff
+           *-device
+                descrição: SD/MMC Device
+                produto: AKJ21X
+                fabricante: Unknown (244)
+                ID físico: 1
+                informações do barramento: mmc@0:0001
+                date: 10/2023
+                serial: <removido>
+                capacidades: mmc
+              *-interface:0
+                   ID físico: 1
+                   nome lógico: /dev/mmcblk0rpmb
+              *-interface:1
+                   ID físico: 2
+                   nome lógico: /dev/mmcblk0
+                   tamanho: 123748745216
+                   capacidades: gpt-1.00 partitioned partitioned:gpt
+                   configuração: guid=2f648a81-bae2-4537-9987-4c274fb9cf12 logicalsectorsize=512 sectorsize=512
+                 *-volume:0
+                      descrição: Windows FAT volume
+                      fabricante: mkfs.fat
+                      ID físico: 1
+                      nome lógico: /dev/mmcblk0p1
+                      nome lógico: /boot/efi
+                      versão: FAT32
+                      serial: <removido>
+                      tamanho: 510MiB
+                      capacidade: 511MiB
+                      capacidades: boot fat initialized
+                      configuração: FATs=2 filesystem=fat mount.fstype=vfat mount.options=rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro name=EFI System Partition state=mounted
+                 *-volume:1
+                      descrição: LVM Physical Volume
+                      fabricante: Linux
+                      ID físico: 2
+                      nome lógico: /dev/mmcblk0p2
+                      serial: <removido>
+                      tamanho: 114GiB
+                      capacidades: multi lvm2
+        *-generic:17
+             descrição: MMC Host
+             produto: Intel Corporation
+             fabricante: Intel Corporation
+             ID físico: 1e
+             informações do barramento: pci@0000:00:1e.0
+             nome lógico: mmc1
+             versão: 06
+             largura: 64 bits
+             clock: 33MHz
+             capacidades: pm bus_master cap_list
+             configuração: driver=sdhci-pci latency=0
+             recursos: irq:42 memória:a111c000-a111cfff memória:a111b000-a111bfff
+        *-isa
+             descrição: ISA bridge
+             produto: Celeron/Pentium Silver Processor LPC Controller
+             fabricante: Intel Corporation
+             ID físico: 1f
+             informações do barramento: pci@0000:00:1f.0
+             versão: 06
+             largura: 32 bits
+             clock: 33MHz
+             capacidades: isa bus_master
+             configuração: latency=0
+           *-pnp00:00
+                produto: PnP device PNP0c02
+                ID físico: 0
+                capacidades: pnp
+                configuração: driver=system
+           *-pnp00:01
+                produto: PnP device PNP0c02
+                ID físico: 1
+                capacidades: pnp
+                configuração: driver=system
+           *-pnp00:02
+                produto: PnP device PNP0303
+                ID físico: 2
+                capacidades: pnp
+                configuração: driver=i8042 kbd
+           *-pnp00:03
+                produto: PnP device PNP0b00
+                ID físico: 3
+                capacidades: pnp
+                configuração: driver=rtc_cmos
+        *-serial
+             descrição: SMBus
+             produto: Celeron/Pentium Silver Processor Gaussian Mixture Model
+             fabricante: Intel Corporation
+             ID físico: 1f.1
+             informações do barramento: pci@0000:00:1f.1
+             versão: 06
+             largura: 64 bits
+             clock: 33MHz
+             configuração: driver=i801_smbus latency=0
+             recursos: irq:20 memória:a111a000-a111a0ff porta de E/S:f040(tamanho=32)
+  *-input:0
+       produto: Lid Switch
+       ID físico: 1
+       nome lógico: input0
+       nome lógico: /dev/input/event0
+       capacidades: platform
+  *-input:1
+       produto: Power Button
+       ID físico: 2
+       nome lógico: input1
+       nome lógico: /dev/input/event1
+       capacidades: platform
+  *-input:2
+       produto: AT Translated Set 2 keyboard
+       ID físico: 3
+       nome lógico: input2
+       nome lógico: /dev/input/event2
+       nome lógico: input2::capslock
+       nome lógico: input2::numlock
+       nome lógico: input2::scrolllock
+       capacidades: i8042
+  *-input:3
+       produto: HTIX5288:01 0911:5288 Touchpad
+       ID físico: 4
+       nome lógico: input6
+       nome lógico: /dev/input/event3
+       nome lógico: /dev/input/mouse0
+       capacidades: i2c
+  *-input:4
+       produto: Intel HID events
+       ID físico: 5
+       nome lógico: input7
+       nome lógico: /dev/input/event4
+       capacidades: platform
+  *-input:5
+       produto: Intel HID 5 button array
+       ID físico: 6
+       nome lógico: input8
+       nome lógico: /dev/input/event5
+       capacidades: platform
+  *-input:6
+       produto: Video Bus
+       ID físico: 7
+       nome lógico: input9
+       nome lógico: /dev/input/event6
+       capacidades: platform

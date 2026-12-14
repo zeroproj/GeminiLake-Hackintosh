@@ -1,0 +1,80 @@
+CRTC info
+---------
+[CRTC:68:pipe A]:
+	uapi: enable=yes, active=yes, mode="": 60 76300 1366 1404 1426 1592 768 771 777 798 0x0 0x9
+	hw: enable=yes, active=yes
+	adjusted_mode="1366x768": 60 76300 1366 1404 1426 1592 768 771 777 798 0x48 0x9
+	pipe__mode="1366x768": 60 76300 1366 1404 1426 1592 768 771 777 798 0x40 0x9
+	pipe src=1366x768+0+0, dither=yes, bpp=18
+	num_scalers=2, scaler_users=0 scaler_id=-1 scaling_filter=0, scalers[0]: use=no, mode=0, scalers[1]: use=no, mode=0
+	[ENCODER:143:DDI A/PHY A]: connectors:
+		[CONNECTOR:144:eDP-1]
+	[PLANE:32:plane 1A]: type=PRI
+		uapi: [FB:171] XR24 little-endian (0x34325258),0x100000000000001,1366x768, visible=visible, src=1366.000000x768.000000+0.000000+0.000000, dst=1366x768+0+0, rotation=0 (0x00000001)
+		hw: [FB:171] XR24 little-endian (0x34325258),0x100000000000001,1366x768, visible=yes, src=1366.000000x768.000000+0.000000+0.000000, dst=1366x768+0+0, rotation=0 (0x00000001)
+	[PLANE:40:plane 2A]: type=OVL
+		uapi: [FB:0] n/a,0x0,0x0,, visible=hidden, src=0.000000x0.000000+0.000000+0.000000, dst=0x0+0+0, rotation=0 (0x00000001)
+	[PLANE:48:plane 3A]: type=OVL
+		uapi: [FB:0] n/a,0x0,0x0,, visible=hidden, src=0.000000x0.000000+0.000000+0.000000, dst=0x0+0+0, rotation=0 (0x00000001)
+	[PLANE:56:plane 4A]: type=OVL
+		uapi: [FB:0] n/a,0x0,0x0,, visible=hidden, src=0.000000x0.000000+0.000000+0.000000, dst=0x0+0+0, rotation=0 (0x00000001)
+	[PLANE:64:cursor A]: type=CUR
+		uapi: [FB:168] AR24 little-endian (0x34325241),0x0,256x256, visible=visible, src=256.000000x256.000000+0.000000+0.000000, dst=256x256+512+88, rotation=0 (0x00000001)
+		hw: [FB:168] AR24 little-endian (0x34325241),0x0,256x256, visible=yes, src=256.000000x256.000000+0.000000+0.000000, dst=256x256+512+88, rotation=0 (0x00000001)
+	underrun reporting: cpu=yes pch=yes
+[CRTC:105:pipe B]:
+	uapi: enable=no, active=no, mode="": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+	hw: enable=no, active=no
+	adjusted_mode="": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+	pipe__mode="": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+	pipe src=0x0+0+0, dither=no, bpp=0
+	num_scalers=2, scaler_users=0 scaler_id=-1 scaling_filter=0, scalers[0]: use=no, mode=0, scalers[1]: use=no, mode=0
+	[PLANE:69:plane 1B]: type=PRI
+		uapi: [FB:0] n/a,0x0,0x0,, visible=hidden, src=0.000000x0.000000+0.000000+0.000000, dst=0x0+0+0, rotation=0 (0x00000001)
+	[PLANE:77:plane 2B]: type=OVL
+		uapi: [FB:0] n/a,0x0,0x0,, visible=hidden, src=0.000000x0.000000+0.000000+0.000000, dst=0x0+0+0, rotation=0 (0x00000001)
+	[PLANE:85:plane 3B]: type=OVL
+		uapi: [FB:0] n/a,0x0,0x0,, visible=hidden, src=0.000000x0.000000+0.000000+0.000000, dst=0x0+0+0, rotation=0 (0x00000001)
+	[PLANE:93:plane 4B]: type=OVL
+		uapi: [FB:0] n/a,0x0,0x0,, visible=hidden, src=0.000000x0.000000+0.000000+0.000000, dst=0x0+0+0, rotation=0 (0x00000001)
+	[PLANE:101:cursor B]: type=CUR
+		uapi: [FB:0] n/a,0x0,0x0,, visible=hidden, src=0.000000x0.000000+0.000000+0.000000, dst=0x0+0+0, rotation=0 (0x00000001)
+	underrun reporting: cpu=yes pch=yes
+[CRTC:142:pipe C]:
+	uapi: enable=no, active=no, mode="": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+	hw: enable=no, active=no
+	adjusted_mode="": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+	pipe__mode="": 0 0 0 0 0 0 0 0 0 0 0x0 0x0
+	pipe src=0x0+0+0, dither=no, bpp=0
+	num_scalers=1, scaler_users=0 scaler_id=-1 scaling_filter=0, scalers[0]: use=no, mode=0
+	[PLANE:106:plane 1C]: type=PRI
+		uapi: [FB:0] n/a,0x0,0x0,, visible=hidden, src=0.000000x0.000000+0.000000+0.000000, dst=0x0+0+0, rotation=0 (0x00000001)
+	[PLANE:114:plane 2C]: type=OVL
+		uapi: [FB:0] n/a,0x0,0x0,, visible=hidden, src=0.000000x0.000000+0.000000+0.000000, dst=0x0+0+0, rotation=0 (0x00000001)
+	[PLANE:122:plane 3C]: type=OVL
+		uapi: [FB:0] n/a,0x0,0x0,, visible=hidden, src=0.000000x0.000000+0.000000+0.000000, dst=0x0+0+0, rotation=0 (0x00000001)
+	[PLANE:130:plane 4C]: type=OVL
+		uapi: [FB:0] n/a,0x0,0x0,, visible=hidden, src=0.000000x0.000000+0.000000+0.000000, dst=0x0+0+0, rotation=0 (0x00000001)
+	[PLANE:138:cursor C]: type=CUR
+		uapi: [FB:0] n/a,0x0,0x0,, visible=hidden, src=0.000000x0.000000+0.000000+0.000000, dst=0x0+0+0, rotation=0 (0x00000001)
+	underrun reporting: cpu=yes pch=yes
+
+Connector info
+--------------
+[CONNECTOR:144:eDP-1]: status: connected
+	physical dimensions: 310x170mm
+	subpixel order: Unknown
+	CEA rev: 0
+	DPCD rev: 11
+	audio support: no
+	DP branch device present: no
+	HDCP version: No Connector Support
+	max bpc: 6
+	fixed modes:
+		"1366x768": 60 76300 1366 1404 1426 1592 768 771 777 798 0x48 0x9
+		"1366x768": 48 60970 1366 1404 1426 1592 768 771 777 798 0x40 0x9
+	modes:
+		"1366x768": 60 76300 1366 1404 1426 1592 768 771 777 798 0x48 0x9
+		"1366x768": 48 60970 1366 1404 1426 1592 768 771 777 798 0x40 0x9
+[CONNECTOR:152:HDMI-A-1]: status: disconnected
+[CONNECTOR:161:DP-1]: status: disconnected

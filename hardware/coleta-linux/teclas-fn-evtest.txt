@@ -1,0 +1,1210 @@
+Input driver version is 1.0.1
+Input device ID: bus 0x11 vendor 0x1 product 0x1 version 0xab83
+Input device name: "AT Translated Set 2 keyboard"
+Supported events:
+  Event type 0 (EV_SYN)
+  Event type 1 (EV_KEY)
+    Event code 1 (KEY_ESC)
+    Event code 2 (KEY_1)
+    Event code 3 (KEY_2)
+    Event code 4 (KEY_3)
+    Event code 5 (KEY_4)
+    Event code 6 (KEY_5)
+    Event code 7 (KEY_6)
+    Event code 8 (KEY_7)
+    Event code 9 (KEY_8)
+    Event code 10 (KEY_9)
+    Event code 11 (KEY_0)
+    Event code 12 (KEY_MINUS)
+    Event code 13 (KEY_EQUAL)
+    Event code 14 (KEY_BACKSPACE)
+    Event code 15 (KEY_TAB)
+    Event code 16 (KEY_Q)
+    Event code 17 (KEY_W)
+    Event code 18 (KEY_E)
+    Event code 19 (KEY_R)
+    Event code 20 (KEY_T)
+    Event code 21 (KEY_Y)
+    Event code 22 (KEY_U)
+    Event code 23 (KEY_I)
+    Event code 24 (KEY_O)
+    Event code 25 (KEY_P)
+    Event code 26 (KEY_LEFTBRACE)
+    Event code 27 (KEY_RIGHTBRACE)
+    Event code 28 (KEY_ENTER)
+    Event code 29 (KEY_LEFTCTRL)
+    Event code 30 (KEY_A)
+    Event code 31 (KEY_S)
+    Event code 32 (KEY_D)
+    Event code 33 (KEY_F)
+    Event code 34 (KEY_G)
+    Event code 35 (KEY_H)
+    Event code 36 (KEY_J)
+    Event code 37 (KEY_K)
+    Event code 38 (KEY_L)
+    Event code 39 (KEY_SEMICOLON)
+    Event code 40 (KEY_APOSTROPHE)
+    Event code 41 (KEY_GRAVE)
+    Event code 42 (KEY_LEFTSHIFT)
+    Event code 43 (KEY_BACKSLASH)
+    Event code 44 (KEY_Z)
+    Event code 45 (KEY_X)
+    Event code 46 (KEY_C)
+    Event code 47 (KEY_V)
+    Event code 48 (KEY_B)
+    Event code 49 (KEY_N)
+    Event code 50 (KEY_M)
+    Event code 51 (KEY_COMMA)
+    Event code 52 (KEY_DOT)
+    Event code 53 (KEY_SLASH)
+    Event code 54 (KEY_RIGHTSHIFT)
+    Event code 55 (KEY_KPASTERISK)
+    Event code 56 (KEY_LEFTALT)
+    Event code 57 (KEY_SPACE)
+    Event code 58 (KEY_CAPSLOCK)
+    Event code 59 (KEY_F1)
+    Event code 60 (KEY_F2)
+    Event code 61 (KEY_F3)
+    Event code 62 (KEY_F4)
+    Event code 63 (KEY_F5)
+    Event code 64 (KEY_F6)
+    Event code 65 (KEY_F7)
+    Event code 66 (KEY_F8)
+    Event code 67 (KEY_F9)
+    Event code 68 (KEY_F10)
+    Event code 69 (KEY_NUMLOCK)
+    Event code 70 (KEY_SCROLLLOCK)
+    Event code 71 (KEY_KP7)
+    Event code 72 (KEY_KP8)
+    Event code 73 (KEY_KP9)
+    Event code 74 (KEY_KPMINUS)
+    Event code 75 (KEY_KP4)
+    Event code 76 (KEY_KP5)
+    Event code 77 (KEY_KP6)
+    Event code 78 (KEY_KPPLUS)
+    Event code 79 (KEY_KP1)
+    Event code 80 (KEY_KP2)
+    Event code 81 (KEY_KP3)
+    Event code 82 (KEY_KP0)
+    Event code 83 (KEY_KPDOT)
+    Event code 85 (KEY_ZENKAKUHANKAKU)
+    Event code 86 (KEY_102ND)
+    Event code 87 (KEY_F11)
+    Event code 88 (KEY_F12)
+    Event code 89 (KEY_RO)
+    Event code 90 (KEY_KATAKANA)
+    Event code 91 (KEY_HIRAGANA)
+    Event code 92 (KEY_HENKAN)
+    Event code 93 (KEY_KATAKANAHIRAGANA)
+    Event code 94 (KEY_MUHENKAN)
+    Event code 95 (KEY_KPJPCOMMA)
+    Event code 96 (KEY_KPENTER)
+    Event code 97 (KEY_RIGHTCTRL)
+    Event code 98 (KEY_KPSLASH)
+    Event code 99 (KEY_SYSRQ)
+    Event code 100 (KEY_RIGHTALT)
+    Event code 102 (KEY_HOME)
+    Event code 103 (KEY_UP)
+    Event code 104 (KEY_PAGEUP)
+    Event code 105 (KEY_LEFT)
+    Event code 106 (KEY_RIGHT)
+    Event code 107 (KEY_END)
+    Event code 108 (KEY_DOWN)
+    Event code 109 (KEY_PAGEDOWN)
+    Event code 110 (KEY_INSERT)
+    Event code 111 (KEY_DELETE)
+    Event code 112 (KEY_MACRO)
+    Event code 113 (KEY_MUTE)
+    Event code 114 (KEY_VOLUMEDOWN)
+    Event code 115 (KEY_VOLUMEUP)
+    Event code 116 (KEY_POWER)
+    Event code 117 (KEY_KPEQUAL)
+    Event code 118 (KEY_KPPLUSMINUS)
+    Event code 119 (KEY_PAUSE)
+    Event code 121 (KEY_KPCOMMA)
+    Event code 122 (KEY_HANGUEL)
+    Event code 123 (KEY_HANJA)
+    Event code 124 (KEY_YEN)
+    Event code 125 (KEY_LEFTMETA)
+    Event code 126 (KEY_RIGHTMETA)
+    Event code 127 (KEY_COMPOSE)
+    Event code 128 (KEY_STOP)
+    Event code 140 (KEY_CALC)
+    Event code 142 (KEY_SLEEP)
+    Event code 143 (KEY_WAKEUP)
+    Event code 155 (KEY_MAIL)
+    Event code 156 (KEY_BOOKMARKS)
+    Event code 157 (KEY_COMPUTER)
+    Event code 158 (KEY_BACK)
+    Event code 159 (KEY_FORWARD)
+    Event code 163 (KEY_NEXTSONG)
+    Event code 164 (KEY_PLAYPAUSE)
+    Event code 165 (KEY_PREVIOUSSONG)
+    Event code 166 (KEY_STOPCD)
+    Event code 172 (KEY_HOMEPAGE)
+    Event code 173 (KEY_REFRESH)
+    Event code 183 (KEY_F13)
+    Event code 184 (KEY_F14)
+    Event code 185 (KEY_F15)
+    Event code 193 (KEY_F23)
+    Event code 217 (KEY_SEARCH)
+    Event code 226 (KEY_MEDIA)
+  Event type 4 (EV_MSC)
+    Event code 4 (MSC_SCAN)
+  Event type 17 (EV_LED)
+    Event code 0 (LED_NUML) state 0
+    Event code 1 (LED_CAPSL) state 0
+    Event code 2 (LED_SCROLLL) state 0
+Key repeat handling:
+  Repeat type 20 (EV_REP)
+    Repeat code 0 (REP_DELAY)
+      Value    250
+    Repeat code 1 (REP_PERIOD)
+      Value     33
+Properties:
+Testing ... (interrupt to exit)
+Event: time 1797256486.983963, type 4 (EV_MSC), code 4 (MSC_SCAN), value b2
+Event: time 1797256486.983963, type 1 (EV_KEY), code 172 (KEY_HOMEPAGE), value 1
+Event: time 1797256486.983963, -------------- SYN_REPORT ------------
+Event: time 1797256487.205428, type 4 (EV_MSC), code 4 (MSC_SCAN), value b2
+Event: time 1797256487.205428, type 1 (EV_KEY), code 172 (KEY_HOMEPAGE), value 0
+Event: time 1797256487.205428, -------------- SYN_REPORT ------------
+Event: time 1797256488.855387, type 4 (EV_MSC), code 4 (MSC_SCAN), value 1d
+Event: time 1797256488.855387, type 1 (EV_KEY), code 29 (KEY_LEFTCTRL), value 1
+Event: time 1797256488.855387, -------------- SYN_REPORT ------------
+Event: time 1797256488.869126, type 4 (EV_MSC), code 4 (MSC_SCAN), value db
+Event: time 1797256488.869126, type 1 (EV_KEY), code 125 (KEY_LEFTMETA), value 1
+Event: time 1797256488.869126, -------------- SYN_REPORT ------------
+Event: time 1797256488.874886, type 4 (EV_MSC), code 4 (MSC_SCAN), value 76
+Event: time 1797256488.874886, type 1 (EV_KEY), code 85 (KEY_ZENKAKUHANKAKU), value 1
+Event: time 1797256488.874886, -------------- SYN_REPORT ------------
+Event: time 1797256489.084675, type 4 (EV_MSC), code 4 (MSC_SCAN), value 76
+Event: time 1797256489.084675, type 1 (EV_KEY), code 85 (KEY_ZENKAKUHANKAKU), value 0
+Event: time 1797256489.084675, -------------- SYN_REPORT ------------
+Event: time 1797256489.144753, type 4 (EV_MSC), code 4 (MSC_SCAN), value db
+Event: time 1797256489.144753, type 1 (EV_KEY), code 125 (KEY_LEFTMETA), value 0
+Event: time 1797256489.144753, -------------- SYN_REPORT ------------
+Event: time 1797256489.169055, type 4 (EV_MSC), code 4 (MSC_SCAN), value 1d
+Event: time 1797256489.169055, type 1 (EV_KEY), code 29 (KEY_LEFTCTRL), value 0
+Event: time 1797256489.169055, -------------- SYN_REPORT ------------
+Event: time 1797256491.314736, type 4 (EV_MSC), code 4 (MSC_SCAN), value ae
+Event: time 1797256491.314736, type 1 (EV_KEY), code 114 (KEY_VOLUMEDOWN), value 1
+Event: time 1797256491.314736, -------------- SYN_REPORT ------------
+Event: time 1797256491.583594, type 4 (EV_MSC), code 4 (MSC_SCAN), value ae
+Event: time 1797256491.583594, type 1 (EV_KEY), code 114 (KEY_VOLUMEDOWN), value 0
+Event: time 1797256491.583594, -------------- SYN_REPORT ------------
+Event: time 1797256493.115639, type 4 (EV_MSC), code 4 (MSC_SCAN), value b0
+Event: time 1797256493.115639, type 1 (EV_KEY), code 115 (KEY_VOLUMEUP), value 1
+Event: time 1797256493.115639, -------------- SYN_REPORT ------------
+Event: time 1797256493.308292, type 4 (EV_MSC), code 4 (MSC_SCAN), value b0
+Event: time 1797256493.308292, type 1 (EV_KEY), code 115 (KEY_VOLUMEUP), value 0
+Event: time 1797256493.308292, -------------- SYN_REPORT ------------
+Event: time 1797256494.641270, type 4 (EV_MSC), code 4 (MSC_SCAN), value a0
+Event: time 1797256494.641270, type 1 (EV_KEY), code 113 (KEY_MUTE), value 1
+Event: time 1797256494.641270, -------------- SYN_REPORT ------------
+Event: time 1797256494.806839, type 4 (EV_MSC), code 4 (MSC_SCAN), value a0
+Event: time 1797256494.806839, type 1 (EV_KEY), code 113 (KEY_MUTE), value 0
+Event: time 1797256494.806839, -------------- SYN_REPORT ------------
+Event: time 1797256496.033552, type 4 (EV_MSC), code 4 (MSC_SCAN), value a2
+Event: time 1797256496.033552, type 1 (EV_KEY), code 164 (KEY_PLAYPAUSE), value 1
+Event: time 1797256496.033552, -------------- SYN_REPORT ------------
+Event: time 1797256496.191076, type 4 (EV_MSC), code 4 (MSC_SCAN), value a2
+Event: time 1797256496.191076, type 1 (EV_KEY), code 164 (KEY_PLAYPAUSE), value 0
+Event: time 1797256496.191076, -------------- SYN_REPORT ------------
+Event: time 1797256496.947489, type 4 (EV_MSC), code 4 (MSC_SCAN), value 90
+Event: time 1797256496.947489, type 1 (EV_KEY), code 165 (KEY_PREVIOUSSONG), value 1
+Event: time 1797256496.947489, -------------- SYN_REPORT ------------
+Event: time 1797256497.131250, type 4 (EV_MSC), code 4 (MSC_SCAN), value 90
+Event: time 1797256497.131250, type 1 (EV_KEY), code 165 (KEY_PREVIOUSSONG), value 0
+Event: time 1797256497.131250, -------------- SYN_REPORT ------------
+Event: time 1797256497.793367, type 4 (EV_MSC), code 4 (MSC_SCAN), value 99
+Event: time 1797256497.793367, type 1 (EV_KEY), code 163 (KEY_NEXTSONG), value 1
+Event: time 1797256497.793367, -------------- SYN_REPORT ------------
+Event: time 1797256497.935764, type 4 (EV_MSC), code 4 (MSC_SCAN), value 99
+Event: time 1797256497.935764, type 1 (EV_KEY), code 163 (KEY_NEXTSONG), value 0
+Event: time 1797256497.935764, -------------- SYN_REPORT ------------
+Event: time 1797256498.613899, type 4 (EV_MSC), code 4 (MSC_SCAN), value c5
+Event: time 1797256498.613899, type 1 (EV_KEY), code 119 (KEY_PAUSE), value 1
+Event: time 1797256498.613899, -------------- SYN_REPORT ------------
+Event: time 1797256498.643799, type 4 (EV_MSC), code 4 (MSC_SCAN), value c5
+Event: time 1797256498.643799, type 1 (EV_KEY), code 119 (KEY_PAUSE), value 0
+Event: time 1797256498.643799, -------------- SYN_REPORT ------------
+Event: time 1797256499.454444, type 4 (EV_MSC), code 4 (MSC_SCAN), value d2
+Event: time 1797256499.454444, type 1 (EV_KEY), code 110 (KEY_INSERT), value 1
+Event: time 1797256499.454444, -------------- SYN_REPORT ------------
+Event: time 1797256499.609268, type 4 (EV_MSC), code 4 (MSC_SCAN), value d2
+Event: time 1797256499.609268, type 1 (EV_KEY), code 110 (KEY_INSERT), value 0
+Event: time 1797256499.609268, -------------- SYN_REPORT ------------
+Event: time 1797256500.312211, type 4 (EV_MSC), code 4 (MSC_SCAN), value b7
+Event: time 1797256500.312211, type 1 (EV_KEY), code 99 (KEY_SYSRQ), value 1
+Event: time 1797256500.312211, -------------- SYN_REPORT ------------
+Event: time 1797256500.479473, type 4 (EV_MSC), code 4 (MSC_SCAN), value b7
+Event: time 1797256500.479473, type 1 (EV_KEY), code 99 (KEY_SYSRQ), value 0
+Event: time 1797256500.479473, -------------- SYN_REPORT ------------
+Event: time 1797256502.711781, type 4 (EV_MSC), code 4 (MSC_SCAN), value 45
+Event: time 1797256502.711781, type 1 (EV_KEY), code 69 (KEY_NUMLOCK), value 1
+Event: time 1797256502.711781, -------------- SYN_REPORT ------------
+Event: time 1797256502.712473, type 17 (EV_LED), code 0 (LED_NUML), value 1
+Event: time 1797256502.712473, -------------- SYN_REPORT ------------
+Event: time 1797256502.817242, type 4 (EV_MSC), code 4 (MSC_SCAN), value 45
+Event: time 1797256502.817242, type 1 (EV_KEY), code 69 (KEY_NUMLOCK), value 0
+Event: time 1797256502.817242, -------------- SYN_REPORT ------------
+Event: time 1797256513.839649, type 4 (EV_MSC), code 4 (MSC_SCAN), value 56
+Event: time 1797256513.839649, type 1 (EV_KEY), code 86 (KEY_102ND), value 1
+Event: time 1797256513.839649, -------------- SYN_REPORT ------------
+Event: time 1797256513.981008, type 4 (EV_MSC), code 4 (MSC_SCAN), value 56
+Event: time 1797256513.981008, type 1 (EV_KEY), code 86 (KEY_102ND), value 0
+Event: time 1797256513.981008, -------------- SYN_REPORT ------------
+Event: time 1797256514.712320, type 4 (EV_MSC), code 4 (MSC_SCAN), value 2a
+Event: time 1797256514.712320, type 1 (EV_KEY), code 42 (KEY_LEFTSHIFT), value 1
+Event: time 1797256514.712320, -------------- SYN_REPORT ------------
+Event: time 1797256514.717880, type 4 (EV_MSC), code 4 (MSC_SCAN), value 56
+Event: time 1797256514.717880, type 1 (EV_KEY), code 86 (KEY_102ND), value 1
+Event: time 1797256514.717880, -------------- SYN_REPORT ------------
+Event: time 1797256514.835437, type 4 (EV_MSC), code 4 (MSC_SCAN), value 56
+Event: time 1797256514.835437, type 1 (EV_KEY), code 86 (KEY_102ND), value 0
+Event: time 1797256514.835437, -------------- SYN_REPORT ------------
+Event: time 1797256514.854793, type 4 (EV_MSC), code 4 (MSC_SCAN), value 2a
+Event: time 1797256514.854793, type 1 (EV_KEY), code 42 (KEY_LEFTSHIFT), value 0
+Event: time 1797256514.854793, -------------- SYN_REPORT ------------
+Event: time 1797256515.740305, type 4 (EV_MSC), code 4 (MSC_SCAN), value 4e
+Event: time 1797256515.740305, type 1 (EV_KEY), code 78 (KEY_KPPLUS), value 1
+Event: time 1797256515.740305, -------------- SYN_REPORT ------------
+Event: time 1797256515.869445, type 4 (EV_MSC), code 4 (MSC_SCAN), value 4e
+Event: time 1797256515.869445, type 1 (EV_KEY), code 78 (KEY_KPPLUS), value 0
+Event: time 1797256515.869445, -------------- SYN_REPORT ------------
+Event: time 1797256516.199064, type 4 (EV_MSC), code 4 (MSC_SCAN), value 37
+Event: time 1797256516.199064, type 1 (EV_KEY), code 55 (KEY_KPASTERISK), value 1
+Event: time 1797256516.199064, -------------- SYN_REPORT ------------
+Event: time 1797256516.298176, type 4 (EV_MSC), code 4 (MSC_SCAN), value 37
+Event: time 1797256516.298176, type 1 (EV_KEY), code 55 (KEY_KPASTERISK), value 0
+Event: time 1797256516.298176, -------------- SYN_REPORT ------------
+Event: time 1797256519.981012, type 4 (EV_MSC), code 4 (MSC_SCAN), value 1e
+Event: time 1797256519.981012, type 1 (EV_KEY), code 30 (KEY_A), value 1
+Event: time 1797256519.981012, -------------- SYN_REPORT ------------
+Event: time 1797256520.086164, type 4 (EV_MSC), code 4 (MSC_SCAN), value 1e
+Event: time 1797256520.086164, type 1 (EV_KEY), code 30 (KEY_A), value 0
+Event: time 1797256520.086164, -------------- SYN_REPORT ------------
+Event: time 1797256520.206688, type 4 (EV_MSC), code 4 (MSC_SCAN), value 37
+Event: time 1797256520.206688, type 1 (EV_KEY), code 55 (KEY_KPASTERISK), value 1
+Event: time 1797256520.206688, -------------- SYN_REPORT ------------
+Event: time 1797256520.298081, type 4 (EV_MSC), code 4 (MSC_SCAN), value 37
+Event: time 1797256520.298081, type 1 (EV_KEY), code 55 (KEY_KPASTERISK), value 0
+Event: time 1797256520.298081, -------------- SYN_REPORT ------------
+Event: time 1797256520.483324, type 4 (EV_MSC), code 4 (MSC_SCAN), value 12
+Event: time 1797256520.483324, type 1 (EV_KEY), code 18 (KEY_E), value 1
+Event: time 1797256520.483324, -------------- SYN_REPORT ------------
+Event: time 1797256520.568111, type 4 (EV_MSC), code 4 (MSC_SCAN), value 12
+Event: time 1797256520.568111, type 1 (EV_KEY), code 18 (KEY_E), value 0
+Event: time 1797256520.568111, -------------- SYN_REPORT ------------
+Event: time 1797256520.653116, type 4 (EV_MSC), code 4 (MSC_SCAN), value 13
+Event: time 1797256520.653116, type 1 (EV_KEY), code 19 (KEY_R), value 1
+Event: time 1797256520.653116, -------------- SYN_REPORT ------------
+Event: time 1797256520.752756, type 4 (EV_MSC), code 4 (MSC_SCAN), value 13
+Event: time 1797256520.752756, type 1 (EV_KEY), code 19 (KEY_R), value 0
+Event: time 1797256520.752756, -------------- SYN_REPORT ------------
+Event: time 1797256520.877886, type 4 (EV_MSC), code 4 (MSC_SCAN), value 14
+Event: time 1797256520.877886, type 1 (EV_KEY), code 20 (KEY_T), value 1
+Event: time 1797256520.877886, -------------- SYN_REPORT ------------
+Event: time 1797256521.040069, type 4 (EV_MSC), code 4 (MSC_SCAN), value 14
+Event: time 1797256521.040069, type 1 (EV_KEY), code 20 (KEY_T), value 0
+Event: time 1797256521.040069, -------------- SYN_REPORT ------------
+Event: time 1797256521.044640, type 4 (EV_MSC), code 4 (MSC_SCAN), value 12
+Event: time 1797256521.044640, type 1 (EV_KEY), code 18 (KEY_E), value 1
+Event: time 1797256521.044640, -------------- SYN_REPORT ------------
+Event: time 1797256521.162152, type 4 (EV_MSC), code 4 (MSC_SCAN), value 12
+Event: time 1797256521.162152, type 1 (EV_KEY), code 18 (KEY_E), value 0
+Event: time 1797256521.162152, -------------- SYN_REPORT ------------
+Event: time 1797256521.220248, type 4 (EV_MSC), code 4 (MSC_SCAN), value 4c
+Event: time 1797256521.220248, type 1 (EV_KEY), code 76 (KEY_KP5), value 1
+Event: time 1797256521.220248, -------------- SYN_REPORT ------------
+Event: time 1797256521.311443, type 4 (EV_MSC), code 4 (MSC_SCAN), value 39
+Event: time 1797256521.311443, type 1 (EV_KEY), code 57 (KEY_SPACE), value 1
+Event: time 1797256521.311443, -------------- SYN_REPORT ------------
+Event: time 1797256521.354538, type 4 (EV_MSC), code 4 (MSC_SCAN), value 4c
+Event: time 1797256521.354538, type 1 (EV_KEY), code 76 (KEY_KP5), value 0
+Event: time 1797256521.354538, -------------- SYN_REPORT ------------
+Event: time 1797256521.452070, type 4 (EV_MSC), code 4 (MSC_SCAN), value 39
+Event: time 1797256521.452070, type 1 (EV_KEY), code 57 (KEY_SPACE), value 0
+Event: time 1797256521.452070, -------------- SYN_REPORT ------------
+Event: time 1797256521.986846, type 4 (EV_MSC), code 4 (MSC_SCAN), value 14
+Event: time 1797256521.986846, type 1 (EV_KEY), code 20 (KEY_T), value 1
+Event: time 1797256521.986846, -------------- SYN_REPORT ------------
+Event: time 1797256522.090380, type 4 (EV_MSC), code 4 (MSC_SCAN), value 14
+Event: time 1797256522.090380, type 1 (EV_KEY), code 20 (KEY_T), value 0
+Event: time 1797256522.090380, -------------- SYN_REPORT ------------
+Event: time 1797256522.133416, type 4 (EV_MSC), code 4 (MSC_SCAN), value 4b
+Event: time 1797256522.133416, type 1 (EV_KEY), code 75 (KEY_KP4), value 1
+Event: time 1797256522.133416, -------------- SYN_REPORT ------------
+Event: time 1797256522.233427, type 4 (EV_MSC), code 4 (MSC_SCAN), value 4b
+Event: time 1797256522.233427, type 1 (EV_KEY), code 75 (KEY_KP4), value 0
+Event: time 1797256522.233427, -------------- SYN_REPORT ------------
+Event: time 1797256522.238529, type 4 (EV_MSC), code 4 (MSC_SCAN), value 20
+Event: time 1797256522.238529, type 1 (EV_KEY), code 32 (KEY_D), value 1
+Event: time 1797256522.238529, -------------- SYN_REPORT ------------
+Event: time 1797256522.344655, type 4 (EV_MSC), code 4 (MSC_SCAN), value 4d
+Event: time 1797256522.344655, type 1 (EV_KEY), code 77 (KEY_KP6), value 1
+Event: time 1797256522.344655, -------------- SYN_REPORT ------------
+Event: time 1797256522.360926, type 4 (EV_MSC), code 4 (MSC_SCAN), value 20
+Event: time 1797256522.360926, type 1 (EV_KEY), code 32 (KEY_D), value 0
+Event: time 1797256522.360926, -------------- SYN_REPORT ------------
+Event: time 1797256522.452642, type 4 (EV_MSC), code 4 (MSC_SCAN), value 39
+Event: time 1797256522.452642, type 1 (EV_KEY), code 57 (KEY_SPACE), value 1
+Event: time 1797256522.452642, -------------- SYN_REPORT ------------
+Event: time 1797256522.489437, type 4 (EV_MSC), code 4 (MSC_SCAN), value 4d
+Event: time 1797256522.489437, type 1 (EV_KEY), code 77 (KEY_KP6), value 0
+Event: time 1797256522.489437, -------------- SYN_REPORT ------------
+Event: time 1797256522.500667, type 4 (EV_MSC), code 4 (MSC_SCAN), value 10
+Event: time 1797256522.500667, type 1 (EV_KEY), code 16 (KEY_Q), value 1
+Event: time 1797256522.500667, -------------- SYN_REPORT ------------
+Event: time 1797256522.525732, type 4 (EV_MSC), code 4 (MSC_SCAN), value 39
+Event: time 1797256522.525732, type 1 (EV_KEY), code 57 (KEY_SPACE), value 0
+Event: time 1797256522.525732, -------------- SYN_REPORT ------------
+Event: time 1797256522.623299, type 4 (EV_MSC), code 4 (MSC_SCAN), value 10
+Event: time 1797256522.623299, type 1 (EV_KEY), code 16 (KEY_Q), value 0
+Event: time 1797256522.623299, -------------- SYN_REPORT ------------
+Event: time 1797256522.627992, type 4 (EV_MSC), code 4 (MSC_SCAN), value 4b
+Event: time 1797256522.627992, type 1 (EV_KEY), code 75 (KEY_KP4), value 1
+Event: time 1797256522.627992, -------------- SYN_REPORT ------------
+Event: time 1797256522.727420, type 4 (EV_MSC), code 4 (MSC_SCAN), value 12
+Event: time 1797256522.727420, type 1 (EV_KEY), code 18 (KEY_E), value 1
+Event: time 1797256522.727420, -------------- SYN_REPORT ------------
+Event: time 1797256522.744199, type 4 (EV_MSC), code 4 (MSC_SCAN), value 4b
+Event: time 1797256522.744199, type 1 (EV_KEY), code 75 (KEY_KP4), value 0
+Event: time 1797256522.744199, -------------- SYN_REPORT ------------
+Event: time 1797256522.817647, type 4 (EV_MSC), code 4 (MSC_SCAN), value 12
+Event: time 1797256522.817647, type 1 (EV_KEY), code 18 (KEY_E), value 0
+Event: time 1797256522.817647, -------------- SYN_REPORT ------------
+Event: time 1797256522.860827, type 4 (EV_MSC), code 4 (MSC_SCAN), value 39
+Event: time 1797256522.860827, type 1 (EV_KEY), code 57 (KEY_SPACE), value 1
+Event: time 1797256522.860827, -------------- SYN_REPORT ------------
+Event: time 1797256522.954143, type 4 (EV_MSC), code 4 (MSC_SCAN), value 39
+Event: time 1797256522.954143, type 1 (EV_KEY), code 57 (KEY_SPACE), value 0
+Event: time 1797256522.954143, -------------- SYN_REPORT ------------
+Event: time 1797256523.089604, type 4 (EV_MSC), code 4 (MSC_SCAN), value 14
+Event: time 1797256523.089604, type 1 (EV_KEY), code 20 (KEY_T), value 1
+Event: time 1797256523.089604, -------------- SYN_REPORT ------------
+Event: time 1797256523.182725, type 4 (EV_MSC), code 4 (MSC_SCAN), value 14
+Event: time 1797256523.182725, type 1 (EV_KEY), code 20 (KEY_T), value 0
+Event: time 1797256523.182725, -------------- SYN_REPORT ------------
+Event: time 1797256523.251157, type 4 (EV_MSC), code 4 (MSC_SCAN), value 4c
+Event: time 1797256523.251157, type 1 (EV_KEY), code 76 (KEY_KP5), value 1
+Event: time 1797256523.251157, -------------- SYN_REPORT ------------
+Event: time 1797256523.336270, type 4 (EV_MSC), code 4 (MSC_SCAN), value 4c
+Event: time 1797256523.336270, type 1 (EV_KEY), code 76 (KEY_KP5), value 0
+Event: time 1797256523.336270, -------------- SYN_REPORT ------------
+Event: time 1797256523.436700, type 4 (EV_MSC), code 4 (MSC_SCAN), value 31
+Event: time 1797256523.436700, type 1 (EV_KEY), code 49 (KEY_N), value 1
+Event: time 1797256523.436700, -------------- SYN_REPORT ------------
+Event: time 1797256523.523942, type 4 (EV_MSC), code 4 (MSC_SCAN), value 31
+Event: time 1797256523.523942, type 1 (EV_KEY), code 49 (KEY_N), value 0
+Event: time 1797256523.523942, -------------- SYN_REPORT ------------
+Event: time 1797256523.592140, type 4 (EV_MSC), code 4 (MSC_SCAN), value 23
+Event: time 1797256523.592140, type 1 (EV_KEY), code 35 (KEY_H), value 1
+Event: time 1797256523.592140, -------------- SYN_REPORT ------------
+Event: time 1797256523.659420, type 4 (EV_MSC), code 4 (MSC_SCAN), value 1e
+Event: time 1797256523.659420, type 1 (EV_KEY), code 30 (KEY_A), value 1
+Event: time 1797256523.659420, -------------- SYN_REPORT ------------
+Event: time 1797256523.690453, type 4 (EV_MSC), code 4 (MSC_SCAN), value 23
+Event: time 1797256523.690453, type 1 (EV_KEY), code 35 (KEY_H), value 0
+Event: time 1797256523.690453, -------------- SYN_REPORT ------------
+Event: time 1797256523.725654, type 4 (EV_MSC), code 4 (MSC_SCAN), value 39
+Event: time 1797256523.725654, type 1 (EV_KEY), code 57 (KEY_SPACE), value 1
+Event: time 1797256523.725654, -------------- SYN_REPORT ------------
+Event: time 1797256523.768914, type 4 (EV_MSC), code 4 (MSC_SCAN), value 1e
+Event: time 1797256523.768914, type 1 (EV_KEY), code 30 (KEY_A), value 0
+Event: time 1797256523.768914, -------------- SYN_REPORT ------------
+Event: time 1797256523.836018, type 4 (EV_MSC), code 4 (MSC_SCAN), value 39
+Event: time 1797256523.836018, type 1 (EV_KEY), code 57 (KEY_SPACE), value 0
+Event: time 1797256523.836018, -------------- SYN_REPORT ------------
+Event: time 1797256524.207320, type 4 (EV_MSC), code 4 (MSC_SCAN), value 21
+Event: time 1797256524.207320, type 1 (EV_KEY), code 33 (KEY_F), value 1
+Event: time 1797256524.207320, -------------- SYN_REPORT ------------
+Event: time 1797256524.324916, type 4 (EV_MSC), code 4 (MSC_SCAN), value 21
+Event: time 1797256524.324916, type 1 (EV_KEY), code 33 (KEY_F), value 0
+Event: time 1797256524.324916, -------------- SYN_REPORT ------------
+Event: time 1797256524.410181, type 4 (EV_MSC), code 4 (MSC_SCAN), value 31
+Event: time 1797256524.410181, type 1 (EV_KEY), code 49 (KEY_N), value 1
+Event: time 1797256524.410181, -------------- SYN_REPORT ------------
+Event: time 1797256524.507305, type 4 (EV_MSC), code 4 (MSC_SCAN), value 31
+Event: time 1797256524.507305, type 1 (EV_KEY), code 49 (KEY_N), value 0
+Event: time 1797256524.507305, -------------- SYN_REPORT ------------
+Event: time 1797256524.708811, type 4 (EV_MSC), code 4 (MSC_SCAN), value 39
+Event: time 1797256524.708811, type 1 (EV_KEY), code 57 (KEY_SPACE), value 1
+Event: time 1797256524.708811, -------------- SYN_REPORT ------------
+Event: time 1797256524.812452, type 4 (EV_MSC), code 4 (MSC_SCAN), value 39
+Event: time 1797256524.812452, type 1 (EV_KEY), code 57 (KEY_SPACE), value 0
+Event: time 1797256524.812452, -------------- SYN_REPORT ------------
+Event: time 1797256526.212681, type 4 (EV_MSC), code 4 (MSC_SCAN), value 1c
+Event: time 1797256526.212681, type 1 (EV_KEY), code 28 (KEY_ENTER), value 1
+Event: time 1797256526.212681, -------------- SYN_REPORT ------------
+Event: time 1797256526.285430, type 4 (EV_MSC), code 4 (MSC_SCAN), value 1c
+Event: time 1797256526.285430, type 1 (EV_KEY), code 28 (KEY_ENTER), value 0
+Event: time 1797256526.285430, -------------- SYN_REPORT ------------
+Event: time 1797256530.195387, type 4 (EV_MSC), code 4 (MSC_SCAN), value 2f
+Event: time 1797256530.195387, type 1 (EV_KEY), code 47 (KEY_V), value 1
+Event: time 1797256530.195387, -------------- SYN_REPORT ------------
+Event: time 1797256530.280328, type 4 (EV_MSC), code 4 (MSC_SCAN), value 2f
+Event: time 1797256530.280328, type 1 (EV_KEY), code 47 (KEY_V), value 0
+Event: time 1797256530.280328, -------------- SYN_REPORT ------------
+Event: time 1797256530.296495, type 4 (EV_MSC), code 4 (MSC_SCAN), value 20
+Event: time 1797256530.296495, type 1 (EV_KEY), code 32 (KEY_D), value 1
+Event: time 1797256530.296495, -------------- SYN_REPORT ------------
+Event: time 1797256530.488143, type 4 (EV_MSC), code 4 (MSC_SCAN), value 20
+Event: time 1797256530.488143, type 1 (EV_KEY), code 32 (KEY_D), value 0
+Event: time 1797256530.488143, -------------- SYN_REPORT ------------
+Event: time 1797256530.495366, type 4 (EV_MSC), code 4 (MSC_SCAN), value 22
+Event: time 1797256530.495366, type 1 (EV_KEY), code 34 (KEY_G), value 1
+Event: time 1797256530.495366, -------------- SYN_REPORT ------------
+Event: time 1797256530.619085, type 4 (EV_MSC), code 4 (MSC_SCAN), value 22
+Event: time 1797256530.619085, type 1 (EV_KEY), code 34 (KEY_G), value 0
+Event: time 1797256530.619085, -------------- SYN_REPORT ------------
+Event: time 1797256530.623486, type 4 (EV_MSC), code 4 (MSC_SCAN), value 11
+Event: time 1797256530.623486, type 1 (EV_KEY), code 17 (KEY_W), value 1
+Event: time 1797256530.623486, -------------- SYN_REPORT ------------
+Event: time 1797256530.702847, type 4 (EV_MSC), code 4 (MSC_SCAN), value 12
+Event: time 1797256530.702847, type 1 (EV_KEY), code 18 (KEY_E), value 1
+Event: time 1797256530.702847, -------------- SYN_REPORT ------------
+Event: time 1797256530.787987, type 4 (EV_MSC), code 4 (MSC_SCAN), value 11
+Event: time 1797256530.787987, type 1 (EV_KEY), code 17 (KEY_W), value 0
+Event: time 1797256530.787987, -------------- SYN_REPORT ------------
+Event: time 1797256530.813243, type 4 (EV_MSC), code 4 (MSC_SCAN), value 13
+Event: time 1797256530.813243, type 1 (EV_KEY), code 19 (KEY_R), value 1
+Event: time 1797256530.813243, -------------- SYN_REPORT ------------
+Event: time 1797256530.916418, type 4 (EV_MSC), code 4 (MSC_SCAN), value 12
+Event: time 1797256530.916418, type 1 (EV_KEY), code 18 (KEY_E), value 0
+Event: time 1797256530.916418, -------------- SYN_REPORT ------------
+Event: time 1797256530.935432, type 4 (EV_MSC), code 4 (MSC_SCAN), value 13
+Event: time 1797256530.935432, type 1 (EV_KEY), code 19 (KEY_R), value 0
+Event: time 1797256530.935432, -------------- SYN_REPORT ------------
+Event: time 1797256532.089565, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256532.089565, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 1
+Event: time 1797256532.089565, -------------- SYN_REPORT ------------
+Event: time 1797256532.399780, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256532.399780, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256532.399780, -------------- SYN_REPORT ------------
+Event: time 1797256532.435920, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256532.435920, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256532.435920, -------------- SYN_REPORT ------------
+Event: time 1797256532.473865, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256532.473865, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256532.473865, -------------- SYN_REPORT ------------
+Event: time 1797256532.511964, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256532.511964, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256532.511964, -------------- SYN_REPORT ------------
+Event: time 1797256532.548300, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256532.548300, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256532.548300, -------------- SYN_REPORT ------------
+Event: time 1797256532.586436, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256532.586436, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256532.586436, -------------- SYN_REPORT ------------
+Event: time 1797256532.622425, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256532.622425, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256532.622425, -------------- SYN_REPORT ------------
+Event: time 1797256532.660486, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256532.660486, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256532.660486, -------------- SYN_REPORT ------------
+Event: time 1797256532.698581, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256532.698581, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256532.698581, -------------- SYN_REPORT ------------
+Event: time 1797256532.734909, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256532.734909, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256532.734909, -------------- SYN_REPORT ------------
+Event: time 1797256532.772892, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256532.772892, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256532.772892, -------------- SYN_REPORT ------------
+Event: time 1797256532.809033, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256532.809033, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256532.809033, -------------- SYN_REPORT ------------
+Event: time 1797256532.847134, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256532.847134, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256532.847134, -------------- SYN_REPORT ------------
+Event: time 1797256532.885449, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256532.885449, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256532.885449, -------------- SYN_REPORT ------------
+Event: time 1797256532.921618, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256532.921618, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256532.921618, -------------- SYN_REPORT ------------
+Event: time 1797256532.959755, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256532.959755, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256532.959755, -------------- SYN_REPORT ------------
+Event: time 1797256532.995652, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256532.995652, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256532.995652, -------------- SYN_REPORT ------------
+Event: time 1797256533.043124, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256533.043124, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256533.043124, -------------- SYN_REPORT ------------
+Event: time 1797256533.075622, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256533.075622, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256533.075622, -------------- SYN_REPORT ------------
+Event: time 1797256533.111521, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256533.111521, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256533.111521, -------------- SYN_REPORT ------------
+Event: time 1797256533.149667, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256533.149667, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256533.149667, -------------- SYN_REPORT ------------
+Event: time 1797256533.185999, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256533.185999, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256533.185999, -------------- SYN_REPORT ------------
+Event: time 1797256533.224117, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256533.224117, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256533.224117, -------------- SYN_REPORT ------------
+Event: time 1797256533.262285, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256533.262285, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256533.262285, -------------- SYN_REPORT ------------
+Event: time 1797256533.298445, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256533.298445, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256533.298445, -------------- SYN_REPORT ------------
+Event: time 1797256533.329326, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256533.329326, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 0
+Event: time 1797256533.329326, -------------- SYN_REPORT ------------
+Event: time 1797256533.591830, type 4 (EV_MSC), code 4 (MSC_SCAN), value 1e
+Event: time 1797256533.591830, type 1 (EV_KEY), code 30 (KEY_A), value 1
+Event: time 1797256533.591830, -------------- SYN_REPORT ------------
+Event: time 1797256533.714876, type 4 (EV_MSC), code 4 (MSC_SCAN), value 1e
+Event: time 1797256533.714876, type 1 (EV_KEY), code 30 (KEY_A), value 0
+Event: time 1797256533.714876, -------------- SYN_REPORT ------------
+Event: time 1797256533.719598, type 4 (EV_MSC), code 4 (MSC_SCAN), value 37
+Event: time 1797256533.719598, type 1 (EV_KEY), code 55 (KEY_KPASTERISK), value 1
+Event: time 1797256533.719598, -------------- SYN_REPORT ------------
+Event: time 1797256533.831104, type 4 (EV_MSC), code 4 (MSC_SCAN), value 37
+Event: time 1797256533.831104, type 1 (EV_KEY), code 55 (KEY_KPASTERISK), value 0
+Event: time 1797256533.831104, -------------- SYN_REPORT ------------
+Event: time 1797256533.983850, type 4 (EV_MSC), code 4 (MSC_SCAN), value 12
+Event: time 1797256533.983850, type 1 (EV_KEY), code 18 (KEY_E), value 1
+Event: time 1797256533.983850, -------------- SYN_REPORT ------------
+Event: time 1797256534.068810, type 4 (EV_MSC), code 4 (MSC_SCAN), value 12
+Event: time 1797256534.068810, type 1 (EV_KEY), code 18 (KEY_E), value 0
+Event: time 1797256534.068810, -------------- SYN_REPORT ------------
+Event: time 1797256534.127060, type 4 (EV_MSC), code 4 (MSC_SCAN), value 13
+Event: time 1797256534.127060, type 1 (EV_KEY), code 19 (KEY_R), value 1
+Event: time 1797256534.127060, -------------- SYN_REPORT ------------
+Event: time 1797256534.238436, type 4 (EV_MSC), code 4 (MSC_SCAN), value 13
+Event: time 1797256534.238436, type 1 (EV_KEY), code 19 (KEY_R), value 0
+Event: time 1797256534.238436, -------------- SYN_REPORT ------------
+Event: time 1797256534.348787, type 4 (EV_MSC), code 4 (MSC_SCAN), value 14
+Event: time 1797256534.348787, type 1 (EV_KEY), code 20 (KEY_T), value 1
+Event: time 1797256534.348787, -------------- SYN_REPORT ------------
+Event: time 1797256534.421905, type 4 (EV_MSC), code 4 (MSC_SCAN), value 12
+Event: time 1797256534.421905, type 1 (EV_KEY), code 18 (KEY_E), value 1
+Event: time 1797256534.421905, -------------- SYN_REPORT ------------
+Event: time 1797256534.447173, type 4 (EV_MSC), code 4 (MSC_SCAN), value 14
+Event: time 1797256534.447173, type 1 (EV_KEY), code 20 (KEY_T), value 0
+Event: time 1797256534.447173, -------------- SYN_REPORT ------------
+Event: time 1797256534.482283, type 4 (EV_MSC), code 4 (MSC_SCAN), value 4c
+Event: time 1797256534.482283, type 1 (EV_KEY), code 76 (KEY_KP5), value 1
+Event: time 1797256534.482283, -------------- SYN_REPORT ------------
+Event: time 1797256534.519115, type 4 (EV_MSC), code 4 (MSC_SCAN), value 12
+Event: time 1797256534.519115, type 1 (EV_KEY), code 18 (KEY_E), value 0
+Event: time 1797256534.519115, -------------- SYN_REPORT ------------
+Event: time 1797256534.586444, type 4 (EV_MSC), code 4 (MSC_SCAN), value 39
+Event: time 1797256534.586444, type 1 (EV_KEY), code 57 (KEY_SPACE), value 1
+Event: time 1797256534.586444, -------------- SYN_REPORT ------------
+Event: time 1797256534.603407, type 4 (EV_MSC), code 4 (MSC_SCAN), value 4c
+Event: time 1797256534.603407, type 1 (EV_KEY), code 76 (KEY_KP5), value 0
+Event: time 1797256534.603407, -------------- SYN_REPORT ------------
+Event: time 1797256534.711555, type 4 (EV_MSC), code 4 (MSC_SCAN), value 39
+Event: time 1797256534.711555, type 1 (EV_KEY), code 57 (KEY_SPACE), value 0
+Event: time 1797256534.711555, -------------- SYN_REPORT ------------
+Event: time 1797256534.759864, type 4 (EV_MSC), code 4 (MSC_SCAN), value 14
+Event: time 1797256534.759864, type 1 (EV_KEY), code 20 (KEY_T), value 1
+Event: time 1797256534.759864, -------------- SYN_REPORT ------------
+Event: time 1797256534.871370, type 4 (EV_MSC), code 4 (MSC_SCAN), value 14
+Event: time 1797256534.871370, type 1 (EV_KEY), code 20 (KEY_T), value 0
+Event: time 1797256534.871370, -------------- SYN_REPORT ------------
+Event: time 1797256534.897303, type 4 (EV_MSC), code 4 (MSC_SCAN), value 4b
+Event: time 1797256534.897303, type 1 (EV_KEY), code 75 (KEY_KP4), value 1
+Event: time 1797256534.897303, -------------- SYN_REPORT ------------
+Event: time 1797256534.982463, type 4 (EV_MSC), code 4 (MSC_SCAN), value 4b
+Event: time 1797256534.982463, type 1 (EV_KEY), code 75 (KEY_KP4), value 0
+Event: time 1797256534.982463, -------------- SYN_REPORT ------------
+Event: time 1797256536.404276, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256536.404276, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 1
+Event: time 1797256536.404276, -------------- SYN_REPORT ------------
+Event: time 1797256536.715511, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256536.715511, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256536.715511, -------------- SYN_REPORT ------------
+Event: time 1797256536.751609, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256536.751609, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256536.751609, -------------- SYN_REPORT ------------
+Event: time 1797256536.789757, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256536.789757, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256536.789757, -------------- SYN_REPORT ------------
+Event: time 1797256536.825873, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256536.825873, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256536.825873, -------------- SYN_REPORT ------------
+Event: time 1797256536.864037, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256536.864037, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256536.864037, -------------- SYN_REPORT ------------
+Event: time 1797256536.902340, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256536.902340, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256536.902340, -------------- SYN_REPORT ------------
+Event: time 1797256536.938263, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256536.938263, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256536.938263, -------------- SYN_REPORT ------------
+Event: time 1797256536.976394, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256536.976394, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256536.976394, -------------- SYN_REPORT ------------
+Event: time 1797256537.012517, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256537.012517, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256537.012517, -------------- SYN_REPORT ------------
+Event: time 1797256537.050660, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256537.050660, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256537.050660, -------------- SYN_REPORT ------------
+Event: time 1797256537.088782, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256537.088782, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256537.088782, -------------- SYN_REPORT ------------
+Event: time 1797256537.124967, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256537.124967, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256537.124967, -------------- SYN_REPORT ------------
+Event: time 1797256537.163038, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256537.163038, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256537.163038, -------------- SYN_REPORT ------------
+Event: time 1797256537.199244, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256537.199244, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256537.199244, -------------- SYN_REPORT ------------
+Event: time 1797256537.237300, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256537.237300, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256537.237300, -------------- SYN_REPORT ------------
+Event: time 1797256537.275427, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256537.275427, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256537.275427, -------------- SYN_REPORT ------------
+Event: time 1797256537.311554, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256537.311554, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256537.311554, -------------- SYN_REPORT ------------
+Event: time 1797256537.349688, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256537.349688, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256537.349688, -------------- SYN_REPORT ------------
+Event: time 1797256537.385879, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256537.385879, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256537.385879, -------------- SYN_REPORT ------------
+Event: time 1797256537.423935, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256537.423935, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256537.423935, -------------- SYN_REPORT ------------
+Event: time 1797256537.462056, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256537.462056, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256537.462056, -------------- SYN_REPORT ------------
+Event: time 1797256537.498200, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256537.498200, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256537.498200, -------------- SYN_REPORT ------------
+Event: time 1797256537.536323, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256537.536323, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256537.536323, -------------- SYN_REPORT ------------
+Event: time 1797256537.572445, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256537.572445, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256537.572445, -------------- SYN_REPORT ------------
+Event: time 1797256537.610585, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256537.610585, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256537.610585, -------------- SYN_REPORT ------------
+Event: time 1797256537.648707, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256537.648707, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256537.648707, -------------- SYN_REPORT ------------
+Event: time 1797256537.684865, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256537.684865, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256537.684865, -------------- SYN_REPORT ------------
+Event: time 1797256537.722965, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256537.722965, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256537.722965, -------------- SYN_REPORT ------------
+Event: time 1797256537.759085, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256537.759085, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256537.759085, -------------- SYN_REPORT ------------
+Event: time 1797256537.797225, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256537.797225, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256537.797225, -------------- SYN_REPORT ------------
+Event: time 1797256537.835347, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256537.835347, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256537.835347, -------------- SYN_REPORT ------------
+Event: time 1797256537.870612, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256537.870612, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256537.870612, -------------- SYN_REPORT ------------
+Event: time 1797256537.880488, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256537.880488, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 0
+Event: time 1797256537.880488, -------------- SYN_REPORT ------------
+Event: time 1797256539.223125, type 4 (EV_MSC), code 4 (MSC_SCAN), value 45
+Event: time 1797256539.223125, type 1 (EV_KEY), code 69 (KEY_NUMLOCK), value 1
+Event: time 1797256539.223125, -------------- SYN_REPORT ------------
+Event: time 1797256539.366803, type 4 (EV_MSC), code 4 (MSC_SCAN), value 45
+Event: time 1797256539.366803, type 1 (EV_KEY), code 69 (KEY_NUMLOCK), value 0
+Event: time 1797256539.366803, -------------- SYN_REPORT ------------
+Event: time 1797256539.367011, type 17 (EV_LED), code 0 (LED_NUML), value 0
+Event: time 1797256539.367011, -------------- SYN_REPORT ------------
+Event: time 1797256539.602577, type 4 (EV_MSC), code 4 (MSC_SCAN), value 20
+Event: time 1797256539.602577, type 1 (EV_KEY), code 32 (KEY_D), value 1
+Event: time 1797256539.602577, -------------- SYN_REPORT ------------
+Event: time 1797256539.725807, type 4 (EV_MSC), code 4 (MSC_SCAN), value 11
+Event: time 1797256539.725807, type 1 (EV_KEY), code 17 (KEY_W), value 1
+Event: time 1797256539.725807, -------------- SYN_REPORT ------------
+Event: time 1797256539.749066, type 4 (EV_MSC), code 4 (MSC_SCAN), value 20
+Event: time 1797256539.749066, type 1 (EV_KEY), code 32 (KEY_D), value 0
+Event: time 1797256539.749066, -------------- SYN_REPORT ------------
+Event: time 1797256539.756184, type 4 (EV_MSC), code 4 (MSC_SCAN), value 10
+Event: time 1797256539.756184, type 1 (EV_KEY), code 16 (KEY_Q), value 1
+Event: time 1797256539.756184, -------------- SYN_REPORT ------------
+Event: time 1797256539.835099, type 4 (EV_MSC), code 4 (MSC_SCAN), value 10
+Event: time 1797256539.835099, type 1 (EV_KEY), code 16 (KEY_Q), value 0
+Event: time 1797256539.835099, -------------- SYN_REPORT ------------
+Event: time 1797256539.885977, type 4 (EV_MSC), code 4 (MSC_SCAN), value 11
+Event: time 1797256539.885977, type 1 (EV_KEY), code 17 (KEY_W), value 0
+Event: time 1797256539.885977, -------------- SYN_REPORT ------------
+Event: time 1797256539.892709, type 4 (EV_MSC), code 4 (MSC_SCAN), value 13
+Event: time 1797256539.892709, type 1 (EV_KEY), code 19 (KEY_R), value 1
+Event: time 1797256539.892709, -------------- SYN_REPORT ------------
+Event: time 1797256540.096029, type 4 (EV_MSC), code 4 (MSC_SCAN), value 11
+Event: time 1797256540.096029, type 1 (EV_KEY), code 17 (KEY_W), value 1
+Event: time 1797256540.096029, -------------- SYN_REPORT ------------
+Event: time 1797256540.113030, type 4 (EV_MSC), code 4 (MSC_SCAN), value 13
+Event: time 1797256540.113030, type 1 (EV_KEY), code 19 (KEY_R), value 0
+Event: time 1797256540.113030, -------------- SYN_REPORT ------------
+Event: time 1797256540.212412, type 4 (EV_MSC), code 4 (MSC_SCAN), value 13
+Event: time 1797256540.212412, type 1 (EV_KEY), code 19 (KEY_R), value 1
+Event: time 1797256540.212412, -------------- SYN_REPORT ------------
+Event: time 1797256540.305879, type 4 (EV_MSC), code 4 (MSC_SCAN), value 13
+Event: time 1797256540.305879, type 1 (EV_KEY), code 19 (KEY_R), value 0
+Event: time 1797256540.305879, -------------- SYN_REPORT ------------
+Event: time 1797256540.595556, type 4 (EV_MSC), code 4 (MSC_SCAN), value 11
+Event: time 1797256540.595556, type 1 (EV_KEY), code 17 (KEY_W), value 0
+Event: time 1797256540.595556, -------------- SYN_REPORT ------------
+Event: time 1797256540.999610, type 4 (EV_MSC), code 4 (MSC_SCAN), value 2d
+Event: time 1797256540.999610, type 1 (EV_KEY), code 45 (KEY_X), value 1
+Event: time 1797256540.999610, -------------- SYN_REPORT ------------
+Event: time 1797256541.141583, type 4 (EV_MSC), code 4 (MSC_SCAN), value 2e
+Event: time 1797256541.141583, type 1 (EV_KEY), code 46 (KEY_C), value 1
+Event: time 1797256541.141583, -------------- SYN_REPORT ------------
+Event: time 1797256541.289049, type 4 (EV_MSC), code 4 (MSC_SCAN), value 2d
+Event: time 1797256541.289049, type 1 (EV_KEY), code 45 (KEY_X), value 0
+Event: time 1797256541.289049, -------------- SYN_REPORT ------------
+Event: time 1797256541.320095, type 4 (EV_MSC), code 4 (MSC_SCAN), value 2e
+Event: time 1797256541.320095, type 1 (EV_KEY), code 46 (KEY_C), value 0
+Event: time 1797256541.320095, -------------- SYN_REPORT ------------
+Event: time 1797256541.368261, type 4 (EV_MSC), code 4 (MSC_SCAN), value 1f
+Event: time 1797256541.368261, type 1 (EV_KEY), code 31 (KEY_S), value 1
+Event: time 1797256541.368261, -------------- SYN_REPORT ------------
+Event: time 1797256541.441542, type 4 (EV_MSC), code 4 (MSC_SCAN), value 20
+Event: time 1797256541.441542, type 1 (EV_KEY), code 32 (KEY_D), value 1
+Event: time 1797256541.441542, -------------- SYN_REPORT ------------
+Event: time 1797256541.464591, type 4 (EV_MSC), code 4 (MSC_SCAN), value 1f
+Event: time 1797256541.464591, type 1 (EV_KEY), code 31 (KEY_S), value 0
+Event: time 1797256541.464591, -------------- SYN_REPORT ------------
+Event: time 1797256541.588010, type 4 (EV_MSC), code 4 (MSC_SCAN), value 10
+Event: time 1797256541.588010, type 1 (EV_KEY), code 16 (KEY_Q), value 1
+Event: time 1797256541.588010, -------------- SYN_REPORT ------------
+Event: time 1797256541.607353, type 4 (EV_MSC), code 4 (MSC_SCAN), value 11
+Event: time 1797256541.607353, type 1 (EV_KEY), code 17 (KEY_W), value 1
+Event: time 1797256541.607353, -------------- SYN_REPORT ------------
+Event: time 1797256541.624085, type 4 (EV_MSC), code 4 (MSC_SCAN), value 20
+Event: time 1797256541.624085, type 1 (EV_KEY), code 32 (KEY_D), value 0
+Event: time 1797256541.624085, -------------- SYN_REPORT ------------
+Event: time 1797256541.747780, type 4 (EV_MSC), code 4 (MSC_SCAN), value 10
+Event: time 1797256541.747780, type 1 (EV_KEY), code 16 (KEY_Q), value 0
+Event: time 1797256541.747780, -------------- SYN_REPORT ------------
+Event: time 1797256541.752522, type 4 (EV_MSC), code 4 (MSC_SCAN), value 12
+Event: time 1797256541.752522, type 1 (EV_KEY), code 18 (KEY_E), value 1
+Event: time 1797256541.752522, -------------- SYN_REPORT ------------
+Event: time 1797256541.813656, type 4 (EV_MSC), code 4 (MSC_SCAN), value 11
+Event: time 1797256541.813656, type 1 (EV_KEY), code 17 (KEY_W), value 0
+Event: time 1797256541.813656, -------------- SYN_REPORT ------------
+Event: time 1797256541.899021, type 4 (EV_MSC), code 4 (MSC_SCAN), value 12
+Event: time 1797256541.899021, type 1 (EV_KEY), code 18 (KEY_E), value 0
+Event: time 1797256541.899021, -------------- SYN_REPORT ------------
+Event: time 1797256542.125863, type 4 (EV_MSC), code 4 (MSC_SCAN), value 26
+Event: time 1797256542.125863, type 1 (EV_KEY), code 38 (KEY_L), value 1
+Event: time 1797256542.125863, -------------- SYN_REPORT ------------
+Event: time 1797256542.187101, type 4 (EV_MSC), code 4 (MSC_SCAN), value 27
+Event: time 1797256542.187101, type 1 (EV_KEY), code 39 (KEY_SEMICOLON), value 1
+Event: time 1797256542.187101, -------------- SYN_REPORT ------------
+Event: time 1797256542.248111, type 4 (EV_MSC), code 4 (MSC_SCAN), value 27
+Event: time 1797256542.248111, type 1 (EV_KEY), code 39 (KEY_SEMICOLON), value 0
+Event: time 1797256542.248111, -------------- SYN_REPORT ------------
+Event: time 1797256542.330351, type 4 (EV_MSC), code 4 (MSC_SCAN), value 26
+Event: time 1797256542.330351, type 1 (EV_KEY), code 38 (KEY_L), value 0
+Event: time 1797256542.330351, -------------- SYN_REPORT ------------
+Event: time 1797256542.368619, type 4 (EV_MSC), code 4 (MSC_SCAN), value 18
+Event: time 1797256542.368619, type 1 (EV_KEY), code 24 (KEY_O), value 1
+Event: time 1797256542.368619, -------------- SYN_REPORT ------------
+Event: time 1797256542.474352, type 4 (EV_MSC), code 4 (MSC_SCAN), value 25
+Event: time 1797256542.474352, type 1 (EV_KEY), code 37 (KEY_K), value 1
+Event: time 1797256542.474352, -------------- SYN_REPORT ------------
+Event: time 1797256542.508917, type 4 (EV_MSC), code 4 (MSC_SCAN), value 18
+Event: time 1797256542.508917, type 1 (EV_KEY), code 24 (KEY_O), value 0
+Event: time 1797256542.508917, -------------- SYN_REPORT ------------
+Event: time 1797256542.638346, type 4 (EV_MSC), code 4 (MSC_SCAN), value 25
+Event: time 1797256542.638346, type 1 (EV_KEY), code 37 (KEY_K), value 0
+Event: time 1797256542.638346, -------------- SYN_REPORT ------------
+Event: time 1797256543.203537, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256543.203537, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 1
+Event: time 1797256543.203537, -------------- SYN_REPORT ------------
+Event: time 1797256543.514509, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256543.514509, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256543.514509, -------------- SYN_REPORT ------------
+Event: time 1797256543.552604, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256543.552604, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256543.552604, -------------- SYN_REPORT ------------
+Event: time 1797256543.588729, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256543.588729, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256543.588729, -------------- SYN_REPORT ------------
+Event: time 1797256543.626843, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256543.626843, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256543.626843, -------------- SYN_REPORT ------------
+Event: time 1797256543.663070, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256543.663070, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256543.663070, -------------- SYN_REPORT ------------
+Event: time 1797256543.701078, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256543.701078, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256543.701078, -------------- SYN_REPORT ------------
+Event: time 1797256543.739244, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256543.739244, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256543.739244, -------------- SYN_REPORT ------------
+Event: time 1797256543.775304, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256543.775304, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256543.775304, -------------- SYN_REPORT ------------
+Event: time 1797256543.813396, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256543.813396, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256543.813396, -------------- SYN_REPORT ------------
+Event: time 1797256543.849535, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256543.849535, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256543.849535, -------------- SYN_REPORT ------------
+Event: time 1797256543.887651, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256543.887651, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256543.887651, -------------- SYN_REPORT ------------
+Event: time 1797256543.925740, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256543.925740, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256543.925740, -------------- SYN_REPORT ------------
+Event: time 1797256543.961888, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256543.961888, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256543.961888, -------------- SYN_REPORT ------------
+Event: time 1797256543.999984, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256543.999984, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256543.999984, -------------- SYN_REPORT ------------
+Event: time 1797256544.036122, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256544.036122, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256544.036122, -------------- SYN_REPORT ------------
+Event: time 1797256544.074266, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256544.074266, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256544.074266, -------------- SYN_REPORT ------------
+Event: time 1797256544.112361, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256544.112361, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256544.112361, -------------- SYN_REPORT ------------
+Event: time 1797256544.148478, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256544.148478, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256544.148478, -------------- SYN_REPORT ------------
+Event: time 1797256544.186563, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256544.186563, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256544.186563, -------------- SYN_REPORT ------------
+Event: time 1797256544.222710, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256544.222710, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256544.222710, -------------- SYN_REPORT ------------
+Event: time 1797256544.260819, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256544.260819, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256544.260819, -------------- SYN_REPORT ------------
+Event: time 1797256544.298922, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256544.298922, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256544.298922, -------------- SYN_REPORT ------------
+Event: time 1797256544.335027, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256544.335027, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256544.335027, -------------- SYN_REPORT ------------
+Event: time 1797256544.373152, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256544.373152, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256544.373152, -------------- SYN_REPORT ------------
+Event: time 1797256544.409264, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256544.409264, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256544.409264, -------------- SYN_REPORT ------------
+Event: time 1797256544.447380, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256544.447380, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256544.447380, -------------- SYN_REPORT ------------
+Event: time 1797256544.485534, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256544.485534, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256544.485534, -------------- SYN_REPORT ------------
+Event: time 1797256544.521642, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256544.521642, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256544.521642, -------------- SYN_REPORT ------------
+Event: time 1797256544.559722, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256544.559722, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256544.559722, -------------- SYN_REPORT ------------
+Event: time 1797256544.595898, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256544.595898, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256544.595898, -------------- SYN_REPORT ------------
+Event: time 1797256544.634027, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256544.634027, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256544.634027, -------------- SYN_REPORT ------------
+Event: time 1797256544.672201, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256544.672201, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 2
+Event: time 1797256544.672201, -------------- SYN_REPORT ------------
+Event: time 1797256544.683006, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256544.683006, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 0
+Event: time 1797256544.683006, -------------- SYN_REPORT ------------
+Event: time 1797256544.803436, type 4 (EV_MSC), code 4 (MSC_SCAN), value 1e
+Event: time 1797256544.803436, type 1 (EV_KEY), code 30 (KEY_A), value 1
+Event: time 1797256544.803436, -------------- SYN_REPORT ------------
+Event: time 1797256544.944959, type 4 (EV_MSC), code 4 (MSC_SCAN), value 1e
+Event: time 1797256544.944959, type 1 (EV_KEY), code 30 (KEY_A), value 0
+Event: time 1797256544.944959, -------------- SYN_REPORT ------------
+Event: time 1797256544.968038, type 4 (EV_MSC), code 4 (MSC_SCAN), value 19
+Event: time 1797256544.968038, type 1 (EV_KEY), code 25 (KEY_P), value 1
+Event: time 1797256544.968038, -------------- SYN_REPORT ------------
+Event: time 1797256545.073537, type 4 (EV_MSC), code 4 (MSC_SCAN), value 19
+Event: time 1797256545.073537, type 1 (EV_KEY), code 25 (KEY_P), value 0
+Event: time 1797256545.073537, -------------- SYN_REPORT ------------
+Event: time 1797256545.236036, type 4 (EV_MSC), code 4 (MSC_SCAN), value 12
+Event: time 1797256545.236036, type 1 (EV_KEY), code 18 (KEY_E), value 1
+Event: time 1797256545.236036, -------------- SYN_REPORT ------------
+Event: time 1797256545.333361, type 4 (EV_MSC), code 4 (MSC_SCAN), value 12
+Event: time 1797256545.333361, type 1 (EV_KEY), code 18 (KEY_E), value 0
+Event: time 1797256545.333361, -------------- SYN_REPORT ------------
+Event: time 1797256545.391650, type 4 (EV_MSC), code 4 (MSC_SCAN), value 13
+Event: time 1797256545.391650, type 1 (EV_KEY), code 19 (KEY_R), value 1
+Event: time 1797256545.391650, -------------- SYN_REPORT ------------
+Event: time 1797256545.490858, type 4 (EV_MSC), code 4 (MSC_SCAN), value 13
+Event: time 1797256545.490858, type 1 (EV_KEY), code 19 (KEY_R), value 0
+Event: time 1797256545.490858, -------------- SYN_REPORT ------------
+Event: time 1797256545.559071, type 4 (EV_MSC), code 4 (MSC_SCAN), value 14
+Event: time 1797256545.559071, type 1 (EV_KEY), code 20 (KEY_T), value 1
+Event: time 1797256545.559071, -------------- SYN_REPORT ------------
+Event: time 1797256545.664699, type 4 (EV_MSC), code 4 (MSC_SCAN), value 14
+Event: time 1797256545.664699, type 1 (EV_KEY), code 20 (KEY_T), value 0
+Event: time 1797256545.664699, -------------- SYN_REPORT ------------
+Event: time 1797256545.669431, type 4 (EV_MSC), code 4 (MSC_SCAN), value 12
+Event: time 1797256545.669431, type 1 (EV_KEY), code 18 (KEY_E), value 1
+Event: time 1797256545.669431, -------------- SYN_REPORT ------------
+Event: time 1797256545.748746, type 4 (EV_MSC), code 4 (MSC_SCAN), value 17
+Event: time 1797256545.748746, type 1 (EV_KEY), code 23 (KEY_I), value 1
+Event: time 1797256545.748746, -------------- SYN_REPORT ------------
+Event: time 1797256545.785758, type 4 (EV_MSC), code 4 (MSC_SCAN), value 12
+Event: time 1797256545.785758, type 1 (EV_KEY), code 18 (KEY_E), value 0
+Event: time 1797256545.785758, -------------- SYN_REPORT ------------
+Event: time 1797256545.865072, type 4 (EV_MSC), code 4 (MSC_SCAN), value 39
+Event: time 1797256545.865072, type 1 (EV_KEY), code 57 (KEY_SPACE), value 1
+Event: time 1797256545.865072, -------------- SYN_REPORT ------------
+Event: time 1797256545.902135, type 4 (EV_MSC), code 4 (MSC_SCAN), value 17
+Event: time 1797256545.902135, type 1 (EV_KEY), code 23 (KEY_I), value 0
+Event: time 1797256545.902135, -------------- SYN_REPORT ------------
+Event: time 1797256545.999226, type 4 (EV_MSC), code 4 (MSC_SCAN), value 39
+Event: time 1797256545.999226, type 1 (EV_KEY), code 57 (KEY_SPACE), value 0
+Event: time 1797256545.999226, -------------- SYN_REPORT ------------
+Event: time 1797256546.131910, type 4 (EV_MSC), code 4 (MSC_SCAN), value 14
+Event: time 1797256546.131910, type 1 (EV_KEY), code 20 (KEY_T), value 1
+Event: time 1797256546.131910, -------------- SYN_REPORT ------------
+Event: time 1797256546.243275, type 4 (EV_MSC), code 4 (MSC_SCAN), value 14
+Event: time 1797256546.243275, type 1 (EV_KEY), code 20 (KEY_T), value 0
+Event: time 1797256546.243275, -------------- SYN_REPORT ------------
+Event: time 1797256546.661868, type 4 (EV_MSC), code 4 (MSC_SCAN), value 16
+Event: time 1797256546.661868, type 1 (EV_KEY), code 22 (KEY_U), value 1
+Event: time 1797256546.661868, -------------- SYN_REPORT ------------
+Event: time 1797256546.773404, type 4 (EV_MSC), code 4 (MSC_SCAN), value 16
+Event: time 1797256546.773404, type 1 (EV_KEY), code 22 (KEY_U), value 0
+Event: time 1797256546.773404, -------------- SYN_REPORT ------------
+Event: time 1797256546.861408, type 4 (EV_MSC), code 4 (MSC_SCAN), value 20
+Event: time 1797256546.861408, type 1 (EV_KEY), code 32 (KEY_D), value 1
+Event: time 1797256546.861408, -------------- SYN_REPORT ------------
+Event: time 1797256546.934483, type 4 (EV_MSC), code 4 (MSC_SCAN), value 20
+Event: time 1797256546.934483, type 1 (EV_KEY), code 32 (KEY_D), value 0
+Event: time 1797256546.934483, -------------- SYN_REPORT ------------
+Event: time 1797256547.014812, type 4 (EV_MSC), code 4 (MSC_SCAN), value 18
+Event: time 1797256547.014812, type 1 (EV_KEY), code 24 (KEY_O), value 1
+Event: time 1797256547.014812, -------------- SYN_REPORT ------------
+Event: time 1797256547.120302, type 4 (EV_MSC), code 4 (MSC_SCAN), value 39
+Event: time 1797256547.120302, type 1 (EV_KEY), code 57 (KEY_SPACE), value 1
+Event: time 1797256547.120302, -------------- SYN_REPORT ------------
+Event: time 1797256547.161369, type 4 (EV_MSC), code 4 (MSC_SCAN), value 18
+Event: time 1797256547.161369, type 1 (EV_KEY), code 24 (KEY_O), value 0
+Event: time 1797256547.161369, -------------- SYN_REPORT ------------
+Event: time 1797256547.174518, type 4 (EV_MSC), code 4 (MSC_SCAN), value 10
+Event: time 1797256547.174518, type 1 (EV_KEY), code 16 (KEY_Q), value 1
+Event: time 1797256547.174518, -------------- SYN_REPORT ------------
+Event: time 1797256547.227350, type 4 (EV_MSC), code 4 (MSC_SCAN), value 39
+Event: time 1797256547.227350, type 1 (EV_KEY), code 57 (KEY_SPACE), value 0
+Event: time 1797256547.227350, -------------- SYN_REPORT ------------
+Event: time 1797256547.264700, type 4 (EV_MSC), code 4 (MSC_SCAN), value 10
+Event: time 1797256547.264700, type 1 (EV_KEY), code 16 (KEY_Q), value 0
+Event: time 1797256547.264700, -------------- SYN_REPORT ------------
+Event: time 1797256547.342093, type 4 (EV_MSC), code 4 (MSC_SCAN), value 12
+Event: time 1797256547.342093, type 1 (EV_KEY), code 18 (KEY_E), value 1
+Event: time 1797256547.342093, -------------- SYN_REPORT ------------
+Event: time 1797256547.350940, type 4 (EV_MSC), code 4 (MSC_SCAN), value 16
+Event: time 1797256547.350940, type 1 (EV_KEY), code 22 (KEY_U), value 1
+Event: time 1797256547.350940, -------------- SYN_REPORT ------------
+Event: time 1797256547.391928, type 4 (EV_MSC), code 4 (MSC_SCAN), value 16
+Event: time 1797256547.391928, type 1 (EV_KEY), code 22 (KEY_U), value 0
+Event: time 1797256547.391928, -------------- SYN_REPORT ------------
+Event: time 1797256547.422219, type 4 (EV_MSC), code 4 (MSC_SCAN), value 12
+Event: time 1797256547.422219, type 1 (EV_KEY), code 18 (KEY_E), value 0
+Event: time 1797256547.422219, -------------- SYN_REPORT ------------
+Event: time 1797256547.426978, type 4 (EV_MSC), code 4 (MSC_SCAN), value 39
+Event: time 1797256547.426978, type 1 (EV_KEY), code 57 (KEY_SPACE), value 1
+Event: time 1797256547.426978, -------------- SYN_REPORT ------------
+Event: time 1797256547.518432, type 4 (EV_MSC), code 4 (MSC_SCAN), value 39
+Event: time 1797256547.518432, type 1 (EV_KEY), code 57 (KEY_SPACE), value 0
+Event: time 1797256547.518432, -------------- SYN_REPORT ------------
+Event: time 1797256547.600649, type 4 (EV_MSC), code 4 (MSC_SCAN), value 17
+Event: time 1797256547.600649, type 1 (EV_KEY), code 23 (KEY_I), value 1
+Event: time 1797256547.600649, -------------- SYN_REPORT ------------
+Event: time 1797256547.677863, type 4 (EV_MSC), code 4 (MSC_SCAN), value 17
+Event: time 1797256547.677863, type 1 (EV_KEY), code 23 (KEY_I), value 0
+Event: time 1797256547.677863, -------------- SYN_REPORT ------------
+Event: time 1797256547.783281, type 4 (EV_MSC), code 4 (MSC_SCAN), value 31
+Event: time 1797256547.783281, type 1 (EV_KEY), code 49 (KEY_N), value 1
+Event: time 1797256547.783281, -------------- SYN_REPORT ------------
+Event: time 1797256547.870501, type 4 (EV_MSC), code 4 (MSC_SCAN), value 31
+Event: time 1797256547.870501, type 1 (EV_KEY), code 49 (KEY_N), value 0
+Event: time 1797256547.870501, -------------- SYN_REPORT ------------
+Event: time 1797256547.923666, type 4 (EV_MSC), code 4 (MSC_SCAN), value 23
+Event: time 1797256547.923666, type 1 (EV_KEY), code 35 (KEY_H), value 1
+Event: time 1797256547.923666, -------------- SYN_REPORT ------------
+Event: time 1797256547.996965, type 4 (EV_MSC), code 4 (MSC_SCAN), value 1e
+Event: time 1797256547.996965, type 1 (EV_KEY), code 30 (KEY_A), value 1
+Event: time 1797256547.996965, -------------- SYN_REPORT ------------
+Event: time 1797256548.032205, type 4 (EV_MSC), code 4 (MSC_SCAN), value 23
+Event: time 1797256548.032205, type 1 (EV_KEY), code 35 (KEY_H), value 0
+Event: time 1797256548.032205, -------------- SYN_REPORT ------------
+Event: time 1797256548.087435, type 4 (EV_MSC), code 4 (MSC_SCAN), value 39
+Event: time 1797256548.087435, type 1 (EV_KEY), code 57 (KEY_SPACE), value 1
+Event: time 1797256548.087435, -------------- SYN_REPORT ------------
+Event: time 1797256548.124446, type 4 (EV_MSC), code 4 (MSC_SCAN), value 1e
+Event: time 1797256548.124446, type 1 (EV_KEY), code 30 (KEY_A), value 0
+Event: time 1797256548.124446, -------------- SYN_REPORT ------------
+Event: time 1797256548.197517, type 4 (EV_MSC), code 4 (MSC_SCAN), value 39
+Event: time 1797256548.197517, type 1 (EV_KEY), code 57 (KEY_SPACE), value 0
+Event: time 1797256548.197517, -------------- SYN_REPORT ------------
+Event: time 1797256548.412256, type 4 (EV_MSC), code 4 (MSC_SCAN), value 21
+Event: time 1797256548.412256, type 1 (EV_KEY), code 33 (KEY_F), value 1
+Event: time 1797256548.412256, -------------- SYN_REPORT ------------
+Event: time 1797256548.493840, type 4 (EV_MSC), code 4 (MSC_SCAN), value 21
+Event: time 1797256548.493840, type 1 (EV_KEY), code 33 (KEY_F), value 0
+Event: time 1797256548.493840, -------------- SYN_REPORT ------------
+Event: time 1797256548.592098, type 4 (EV_MSC), code 4 (MSC_SCAN), value 31
+Event: time 1797256548.592098, type 1 (EV_KEY), code 49 (KEY_N), value 1
+Event: time 1797256548.592098, -------------- SYN_REPORT ------------
+Event: time 1797256548.673363, type 4 (EV_MSC), code 4 (MSC_SCAN), value 31
+Event: time 1797256548.673363, type 1 (EV_KEY), code 49 (KEY_N), value 0
+Event: time 1797256548.673363, -------------- SYN_REPORT ------------
+Event: time 1797256548.773674, type 4 (EV_MSC), code 4 (MSC_SCAN), value 39
+Event: time 1797256548.773674, type 1 (EV_KEY), code 57 (KEY_SPACE), value 1
+Event: time 1797256548.773674, -------------- SYN_REPORT ------------
+Event: time 1797256548.871009, type 4 (EV_MSC), code 4 (MSC_SCAN), value 39
+Event: time 1797256548.871009, type 1 (EV_KEY), code 57 (KEY_SPACE), value 0
+Event: time 1797256548.871009, -------------- SYN_REPORT ------------
+Event: time 1797256548.961268, type 4 (EV_MSC), code 4 (MSC_SCAN), value 25
+Event: time 1797256548.961268, type 1 (EV_KEY), code 37 (KEY_K), value 1
+Event: time 1797256548.961268, -------------- SYN_REPORT ------------
+Event: time 1797256549.022572, type 4 (EV_MSC), code 4 (MSC_SCAN), value 25
+Event: time 1797256549.022572, type 1 (EV_KEY), code 37 (KEY_K), value 0
+Event: time 1797256549.022572, -------------- SYN_REPORT ------------
+Event: time 1797256549.100934, type 4 (EV_MSC), code 4 (MSC_SCAN), value 25
+Event: time 1797256549.100934, type 1 (EV_KEY), code 37 (KEY_K), value 1
+Event: time 1797256549.100934, -------------- SYN_REPORT ------------
+Event: time 1797256549.187852, type 4 (EV_MSC), code 4 (MSC_SCAN), value 25
+Event: time 1797256549.187852, type 1 (EV_KEY), code 37 (KEY_K), value 0
+Event: time 1797256549.187852, -------------- SYN_REPORT ------------
+Event: time 1797256549.226626, type 4 (EV_MSC), code 4 (MSC_SCAN), value 25
+Event: time 1797256549.226626, type 1 (EV_KEY), code 37 (KEY_K), value 1
+Event: time 1797256549.226626, -------------- SYN_REPORT ------------
+Event: time 1797256549.305439, type 4 (EV_MSC), code 4 (MSC_SCAN), value 25
+Event: time 1797256549.305439, type 1 (EV_KEY), code 37 (KEY_K), value 0
+Event: time 1797256549.305439, -------------- SYN_REPORT ------------
+Event: time 1797256549.843106, type 4 (EV_MSC), code 4 (MSC_SCAN), value 1c
+Event: time 1797256549.843106, type 1 (EV_KEY), code 28 (KEY_ENTER), value 1
+Event: time 1797256549.843106, -------------- SYN_REPORT ------------
+Event: time 1797256549.930687, type 4 (EV_MSC), code 4 (MSC_SCAN), value 1c
+Event: time 1797256549.930687, type 1 (EV_KEY), code 28 (KEY_ENTER), value 0
+Event: time 1797256549.930687, -------------- SYN_REPORT ------------
+Event: time 1797256562.988773, type 4 (EV_MSC), code 4 (MSC_SCAN), value 19
+Event: time 1797256562.988773, type 1 (EV_KEY), code 25 (KEY_P), value 1
+Event: time 1797256562.988773, -------------- SYN_REPORT ------------
+Event: time 1797256563.049881, type 4 (EV_MSC), code 4 (MSC_SCAN), value 1e
+Event: time 1797256563.049881, type 1 (EV_KEY), code 30 (KEY_A), value 1
+Event: time 1797256563.049881, -------------- SYN_REPORT ------------
+Event: time 1797256563.106229, type 4 (EV_MSC), code 4 (MSC_SCAN), value 19
+Event: time 1797256563.106229, type 1 (EV_KEY), code 25 (KEY_P), value 0
+Event: time 1797256563.106229, -------------- SYN_REPORT ------------
+Event: time 1797256563.173448, type 4 (EV_MSC), code 4 (MSC_SCAN), value 1e
+Event: time 1797256563.173448, type 1 (EV_KEY), code 30 (KEY_A), value 0
+Event: time 1797256563.173448, -------------- SYN_REPORT ------------
+Event: time 1797256563.366472, type 4 (EV_MSC), code 4 (MSC_SCAN), value 1e
+Event: time 1797256563.366472, type 1 (EV_KEY), code 30 (KEY_A), value 1
+Event: time 1797256563.366472, -------------- SYN_REPORT ------------
+Event: time 1797256563.483819, type 4 (EV_MSC), code 4 (MSC_SCAN), value 1e
+Event: time 1797256563.483819, type 1 (EV_KEY), code 30 (KEY_A), value 0
+Event: time 1797256563.483819, -------------- SYN_REPORT ------------
+Event: time 1797256563.720347, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256563.720347, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 1
+Event: time 1797256563.720347, -------------- SYN_REPORT ------------
+Event: time 1797256563.880035, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256563.880035, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 0
+Event: time 1797256563.880035, -------------- SYN_REPORT ------------
+Event: time 1797256563.965498, type 4 (EV_MSC), code 4 (MSC_SCAN), value 1e
+Event: time 1797256563.965498, type 1 (EV_KEY), code 30 (KEY_A), value 1
+Event: time 1797256563.965498, -------------- SYN_REPORT ------------
+Event: time 1797256564.100527, type 4 (EV_MSC), code 4 (MSC_SCAN), value 1e
+Event: time 1797256564.100527, type 1 (EV_KEY), code 30 (KEY_A), value 0
+Event: time 1797256564.100527, -------------- SYN_REPORT ------------
+Event: time 1797256564.367538, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256564.367538, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 1
+Event: time 1797256564.367538, -------------- SYN_REPORT ------------
+Event: time 1797256564.491062, type 4 (EV_MSC), code 4 (MSC_SCAN), value 13
+Event: time 1797256564.491062, type 1 (EV_KEY), code 19 (KEY_R), value 1
+Event: time 1797256564.491062, -------------- SYN_REPORT ------------
+Event: time 1797256564.509917, type 4 (EV_MSC), code 4 (MSC_SCAN), value 0e
+Event: time 1797256564.509917, type 1 (EV_KEY), code 14 (KEY_BACKSPACE), value 0
+Event: time 1797256564.509917, -------------- SYN_REPORT ------------
+Event: time 1797256564.557123, type 4 (EV_MSC), code 4 (MSC_SCAN), value 1e
+Event: time 1797256564.557123, type 1 (EV_KEY), code 30 (KEY_A), value 1
+Event: time 1797256564.557123, -------------- SYN_REPORT ------------
+Event: time 1797256564.600167, type 4 (EV_MSC), code 4 (MSC_SCAN), value 13
+Event: time 1797256564.600167, type 1 (EV_KEY), code 19 (KEY_R), value 0
+Event: time 1797256564.600167, -------------- SYN_REPORT ------------
+Event: time 1797256564.695270, type 4 (EV_MSC), code 4 (MSC_SCAN), value 1e
+Event: time 1797256564.695270, type 1 (EV_KEY), code 30 (KEY_A), value 0
+Event: time 1797256564.695270, -------------- SYN_REPORT ------------
+Event: time 1797256564.699780, type 4 (EV_MSC), code 4 (MSC_SCAN), value 39
+Event: time 1797256564.699780, type 1 (EV_KEY), code 57 (KEY_SPACE), value 1
+Event: time 1797256564.699780, -------------- SYN_REPORT ------------
+Event: time 1797256564.803067, type 4 (EV_MSC), code 4 (MSC_SCAN), value 39
+Event: time 1797256564.803067, type 1 (EV_KEY), code 57 (KEY_SPACE), value 0
+Event: time 1797256564.803067, -------------- SYN_REPORT ------------
+Event: time 1797256564.810140, type 4 (EV_MSC), code 4 (MSC_SCAN), value 10
+Event: time 1797256564.810140, type 1 (EV_KEY), code 16 (KEY_Q), value 1
+Event: time 1797256564.810140, -------------- SYN_REPORT ------------
+Event: time 1797256564.925478, type 4 (EV_MSC), code 4 (MSC_SCAN), value 10
+Event: time 1797256564.925478, type 1 (EV_KEY), code 16 (KEY_Q), value 0
+Event: time 1797256564.925478, -------------- SYN_REPORT ------------
+Event: time 1797256564.932817, type 4 (EV_MSC), code 4 (MSC_SCAN), value 16
+Event: time 1797256564.932817, type 1 (EV_KEY), code 22 (KEY_U), value 1
+Event: time 1797256564.932817, -------------- SYN_REPORT ------------
+Event: time 1797256564.973393, type 4 (EV_MSC), code 4 (MSC_SCAN), value 12
+Event: time 1797256564.973393, type 1 (EV_KEY), code 18 (KEY_E), value 1
+Event: time 1797256564.973393, -------------- SYN_REPORT ------------
+Event: time 1797256565.010436, type 4 (EV_MSC), code 4 (MSC_SCAN), value 16
+Event: time 1797256565.010436, type 1 (EV_KEY), code 22 (KEY_U), value 0
+Event: time 1797256565.010436, -------------- SYN_REPORT ------------
+Event: time 1797256565.077653, type 4 (EV_MSC), code 4 (MSC_SCAN), value 12
+Event: time 1797256565.077653, type 1 (EV_KEY), code 18 (KEY_E), value 0
+Event: time 1797256565.077653, -------------- SYN_REPORT ------------
+Event: time 1797256565.324533, type 4 (EV_MSC), code 4 (MSC_SCAN), value 39
+Event: time 1797256565.324533, type 1 (EV_KEY), code 57 (KEY_SPACE), value 1
+Event: time 1797256565.324533, -------------- SYN_REPORT ------------
+Event: time 1797256565.433855, type 4 (EV_MSC), code 4 (MSC_SCAN), value 39
+Event: time 1797256565.433855, type 1 (EV_KEY), code 57 (KEY_SPACE), value 0
+Event: time 1797256565.433855, -------------- SYN_REPORT ------------
+Event: time 1797256565.457227, type 4 (EV_MSC), code 4 (MSC_SCAN), value 17
+Event: time 1797256565.457227, type 1 (EV_KEY), code 23 (KEY_I), value 1
+Event: time 1797256565.457227, -------------- SYN_REPORT ------------
+Event: time 1797256565.542176, type 4 (EV_MSC), code 4 (MSC_SCAN), value 17
+Event: time 1797256565.542176, type 1 (EV_KEY), code 23 (KEY_I), value 0
+Event: time 1797256565.542176, -------------- SYN_REPORT ------------
+Event: time 1797256565.560511, type 4 (EV_MSC), code 4 (MSC_SCAN), value 1f
+Event: time 1797256565.560511, type 1 (EV_KEY), code 31 (KEY_S), value 1
+Event: time 1797256565.560511, -------------- SYN_REPORT ------------
+Event: time 1797256565.718955, type 4 (EV_MSC), code 4 (MSC_SCAN), value 18
+Event: time 1797256565.718955, type 1 (EV_KEY), code 24 (KEY_O), value 1
+Event: time 1797256565.718955, -------------- SYN_REPORT ------------
+Event: time 1797256565.761839, type 4 (EV_MSC), code 4 (MSC_SCAN), value 1f
+Event: time 1797256565.761839, type 1 (EV_KEY), code 31 (KEY_S), value 0
+Event: time 1797256565.761839, -------------- SYN_REPORT ------------
+Event: time 1797256565.817013, type 4 (EV_MSC), code 4 (MSC_SCAN), value 18
+Event: time 1797256565.817013, type 1 (EV_KEY), code 24 (KEY_O), value 0
+Event: time 1797256565.817013, -------------- SYN_REPORT ------------
+Event: time 1797256565.917531, type 4 (EV_MSC), code 4 (MSC_SCAN), value 1c
+Event: time 1797256565.917531, type 1 (EV_KEY), code 28 (KEY_ENTER), value 1
+Event: time 1797256565.917531, -------------- SYN_REPORT ------------
+Event: time 1797256566.020831, type 4 (EV_MSC), code 4 (MSC_SCAN), value 1c
+Event: time 1797256566.020831, type 1 (EV_KEY), code 28 (KEY_ENTER), value 0
+Event: time 1797256566.020831, -------------- SYN_REPORT ------------

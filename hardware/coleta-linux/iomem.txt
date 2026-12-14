@@ -1,0 +1,198 @@
+00000000-00000fff : Reserved
+00001000-0003dfff : System RAM
+0003e000-0003ffff : Reserved
+00040000-0009dfff : System RAM
+0009e000-000fffff : Reserved
+  000a0000-000fffff : PCI Bus 0000:00
+    000c0000-000dffff : 0000:00:02.0
+    000f0000-000fffff : System ROM
+00100000-0fffffff : System RAM
+10000000-12150fff : Reserved
+12151000-6e708017 : System RAM
+  3ba00000-3cffffff : Kernel code
+  3d000000-3de0bfff : Kernel rodata
+  3e000000-3e45707f : Kernel data
+  3e96a000-3edfffff : Kernel bss
+6e708018-6e718057 : System RAM
+6e718058-6e719fff : System RAM
+6e71a000-6e726fff : ACPI Tables
+6e727000-7363dfff : System RAM
+7363e000-7365cfff : Reserved
+7365d000-74f9afff : System RAM
+74f9b000-74f9bfff : Reserved
+74f9c000-76026fff : System RAM
+76027000-79828fff : Reserved
+79829000-7984dfff : ACPI Tables
+7984e000-798b9fff : ACPI Non-volatile Storage
+798ba000-79e66fff : Reserved
+79e67000-7a795fff : System RAM
+7a796000-7a841fff : Reserved
+7a842000-7abfffff : System RAM
+7ac00000-cfffffff : Reserved
+  7c000001-cfffffff : PCI Bus 0000:00
+    7c001000-7c001fff : 0000:00:18.2
+    80000000-80007fff : 0000:00:00.1
+    90000000-9fffffff : 0000:00:02.0
+    a0000000-a0ffffff : 0000:00:02.0
+    a1000000-a10fffff : 0000:00:0e.0
+    a1100000-a110ffff : 0000:00:15.0
+      a1100000-a110ffff : xhci-hcd
+    a1110000-a1113fff : 0000:00:0e.0
+      a1110000-a1113fff : ICH HD audio
+    a1114000-a1117fff : 0000:00:0c.0
+      a1114000-a1117fff : iwlwifi
+    a1118000-a1119fff : 0000:00:12.0
+      a1118000-a1119fff : ahci
+    a111a000-a111a0ff : 0000:00:1f.1
+    a111b000-a111bfff : 0000:00:1e.0
+    a111c000-a111cfff : 0000:00:1e.0
+      a111c000-a111cfff : mmc1
+    a111d000-a111dfff : 0000:00:1c.0
+    a111e000-a111efff : 0000:00:1c.0
+      a111e000-a111efff : mmc0
+    a111f000-a111ffff : 0000:00:19.2
+    a1120000-a1120fff : 0000:00:19.2
+      a1120000-a11201ff : lpss_dev
+        a1120000-a11201ff : pxa2xx-spi.14 lpss_dev
+      a1120200-a11202ff : lpss_priv
+      a1120800-a1120fff : idma64.14
+        a1120800-a1120fff : idma64.14 idma64.14
+    a1121000-a1121fff : 0000:00:19.1
+    a1122000-a1122fff : 0000:00:19.1
+      a1122000-a11221ff : lpss_dev
+        a1122000-a11221ff : pxa2xx-spi.13 lpss_dev
+      a1122200-a11222ff : lpss_priv
+      a1122800-a1122fff : idma64.13
+        a1122800-a1122fff : idma64.13 idma64.13
+    a1123000-a1123fff : 0000:00:19.0
+    a1124000-a1124fff : 0000:00:19.0
+      a1124000-a11241ff : lpss_dev
+        a1124000-a11241ff : pxa2xx-spi.12 lpss_dev
+      a1124200-a11242ff : lpss_priv
+      a1124800-a1124fff : idma64.12
+        a1124800-a1124fff : idma64.12 idma64.12
+    a1125000-a1125fff : 0000:00:18.3
+    a1126000-a1126fff : 0000:00:18.3
+      a1126000-a11261ff : lpss_dev
+        a1126000-a11261ff : serial
+      a1126200-a11262ff : lpss_priv
+    a1127000-a1127fff : 0000:00:18.1
+    a1128000-a1128fff : 0000:00:18.1
+      a1128000-a11281ff : lpss_dev
+        a1128000-a11281ff : serial
+      a1128200-a11282ff : lpss_priv
+      a1128800-a1128fff : idma64.9
+        a1128800-a1128fff : idma64.9 idma64.9
+    a1129000-a1129fff : 0000:00:18.0
+    a112a000-a112afff : 0000:00:18.0
+      a112a000-a112a1ff : lpss_dev
+        a112a000-a112a1ff : serial
+      a112a200-a112a2ff : lpss_priv
+      a112a800-a112afff : idma64.8
+        a112a800-a112afff : idma64.8 idma64.8
+    a112b000-a112bfff : 0000:00:17.3
+    a112c000-a112cfff : 0000:00:17.3
+      a112c000-a112c1ff : lpss_dev
+        a112c000-a112c1ff : i2c_designware.7 lpss_dev
+      a112c200-a112c2ff : lpss_priv
+      a112c800-a112cfff : idma64.7
+        a112c800-a112cfff : idma64.7 idma64.7
+    a112d000-a112dfff : 0000:00:17.2
+    a112e000-a112efff : 0000:00:17.2
+      a112e000-a112e1ff : lpss_dev
+        a112e000-a112e1ff : i2c_designware.6 lpss_dev
+      a112e200-a112e2ff : lpss_priv
+      a112e800-a112efff : idma64.6
+        a112e800-a112efff : idma64.6 idma64.6
+    a112f000-a112ffff : 0000:00:17.1
+    a1130000-a1130fff : 0000:00:17.1
+      a1130000-a11301ff : lpss_dev
+        a1130000-a11301ff : i2c_designware.5 lpss_dev
+      a1130200-a11302ff : lpss_priv
+      a1130800-a1130fff : idma64.5
+        a1130800-a1130fff : idma64.5 idma64.5
+    a1131000-a1131fff : 0000:00:17.0
+    a1132000-a1132fff : 0000:00:17.0
+      a1132000-a11321ff : lpss_dev
+        a1132000-a11321ff : i2c_designware.4 lpss_dev
+      a1132200-a11322ff : lpss_priv
+      a1132800-a1132fff : idma64.4
+        a1132800-a1132fff : idma64.4 idma64.4
+    a1133000-a1133fff : 0000:00:16.3
+    a1134000-a1134fff : 0000:00:16.3
+      a1134000-a11341ff : lpss_dev
+        a1134000-a11341ff : i2c_designware.3 lpss_dev
+      a1134200-a11342ff : lpss_priv
+      a1134800-a1134fff : idma64.3
+        a1134800-a1134fff : idma64.3 idma64.3
+    a1135000-a1135fff : 0000:00:16.2
+    a1136000-a1136fff : 0000:00:16.2
+      a1136000-a11361ff : lpss_dev
+        a1136000-a11361ff : i2c_designware.2 lpss_dev
+      a1136200-a11362ff : lpss_priv
+      a1136800-a1136fff : idma64.2
+        a1136800-a1136fff : idma64.2 idma64.2
+    a1137000-a1137fff : 0000:00:16.1
+    a1138000-a1138fff : 0000:00:16.1
+      a1138000-a11381ff : lpss_dev
+        a1138000-a11381ff : i2c_designware.1 lpss_dev
+      a1138200-a11382ff : lpss_priv
+      a1138800-a1138fff : idma64.1
+        a1138800-a1138fff : idma64.1 idma64.1
+    a1139000-a1139fff : 0000:00:16.0
+    a113a000-a113afff : 0000:00:16.0
+      a113a000-a113a1ff : lpss_dev
+        a113a000-a113a1ff : i2c_designware.0 lpss_dev
+      a113a200-a113a2ff : lpss_priv
+      a113a800-a113afff : idma64.0
+        a113a800-a113afff : idma64.0 idma64.0
+    a113b000-a113b7ff : 0000:00:12.0
+      a113b000-a113b7ff : ahci
+    a113c000-a113c0ff : 0000:00:12.0
+      a113c000-a113c0ff : ahci
+    a113d000-a113dfff : 0000:00:0f.0
+      a113d000-a113dfff : mei_me
+d0c40000-d0c40cee : INT3453:00
+  d0c40000-d0c40cee : INT3453:00 INT3453:00
+d0c50000-d0c50afe : INT3453:01
+  d0c50000-d0c50afe : INT3453:01 INT3453:01
+d0c80000-d0c8082e : INT3453:03
+  d0c80000-d0c8082e : INT3453:03 INT3453:03
+d0c90000-d0c907be : INT3453:02
+  d0c90000-d0c907be : INT3453:02 INT3453:02
+d3709000-d3709fff : Reserved
+e0000000-efffffff : PCI ECAM 0000 [bus 00-ff]
+  e0000000-efffffff : PCI Bus 0000:00
+    e0000000-efffffff : pnp 00:01
+fe042000-fe044fff : Reserved
+fe900000-fe902fff : Reserved
+fea00000-feafffff : PCI Bus 0000:00
+  fea10000-fea10fff : 0000:00:18.2
+    fea10000-fea101ff : lpss_dev
+      fea10000-fea101ff : serial
+    fea10200-fea102ff : lpss_priv
+fec00000-fec00fff : Reserved
+  fec00000-fec003ff : IOAPIC 0
+fed00000-fed003ff : HPET 0
+  fed00000-fed003ff : PNP0103:00
+    fed00000-fed003ff : PCI Bus 0000:00
+fed01000-fed01fff : Reserved
+  fed01000-fed01fff : PCI Bus 0000:00
+    fed01000-fed01fff : pnp 00:01
+fed03000-fed03fff : PCI Bus 0000:00
+  fed03000-fed03fff : pnp 00:01
+fed06000-fed06fff : PCI Bus 0000:00
+  fed06000-fed06fff : pnp 00:01
+fed08000-fed09fff : PCI Bus 0000:00
+  fed08000-fed09fff : pnp 00:01
+fed1c000-fed1cfff : PCI Bus 0000:00
+  fed1c000-fed1cfff : pnp 00:01
+fed40000-fed44fff : MSFT0101:00
+  fed40000-fed44fff : MSFT0101:00
+fed64000-fed64fff : dmar0
+fed65000-fed65fff : dmar1
+fed80000-fedbffff : PCI Bus 0000:00
+  fed80000-fedbffff : pnp 00:01
+fee00000-feefffff : PCI Bus 0000:00
+  fee00000-fee00fff : Reserved
+100000000-17fffffff : System RAM

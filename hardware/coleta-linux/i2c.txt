@@ -1,0 +1,15 @@
+i2c-0 Synopsys DesignWare I2C adapter /sys/devices/LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/device:25
+i2c-1 Synopsys DesignWare I2C adapter /sys/devices/LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/device:26
+i2c-10 i915 gmbus dpc /sys/devices/pci0000:00/0000:00:02.0/i2c-10/firmware_node
+i2c-11 i915 gmbus misc /sys/devices/pci0000:00/0000:00:02.0/i2c-11/firmware_node
+i2c-12 AUX A/DDI A/PHY A /sys/devices/pci0000:00/0000:00:02.0/drm/card1/card1-eDP-1/i2c-12/firmware_node
+i2c-13 AUX C/DDI C/PHY C /sys/devices/pci0000:00/0000:00:02.0/drm/card1/card1-DP-1/i2c-13/firmware_node
+i2c-2 Synopsys DesignWare I2C adapter /sys/devices/LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/device:27
+i2c-3 Synopsys DesignWare I2C adapter /sys/devices/LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/device:28
+i2c-4 Synopsys DesignWare I2C adapter /sys/devices/LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/device:29
+i2c-5 Synopsys DesignWare I2C adapter /sys/devices/LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/device:2a
+i2c-6 Synopsys DesignWare I2C adapter /sys/devices/LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/device:2b
+i2c-7 Synopsys DesignWare I2C adapter /sys/devices/LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/device:2c
+i2c-8 SMBus I801 adapter at f040 /sys/devices/pci0000:00/0000:00:1f.1/i2c-8/firmware_node
+i2c-9 i915 gmbus dpb /sys/devices/pci0000:00/0000:00:02.0/i2c-9/firmware_node
+i2c-HTIX5288:01 HTIX5288:01 /sys/devices/LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/device:2c/HTIX5288:01

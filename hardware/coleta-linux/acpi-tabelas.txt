@@ -1,0 +1,36 @@
+/sys/firmware/acpi/tables:
+total 0
+-r-------- 1 root root   132 dez 14 10:12 APIC
+-r-------- 1 root root    56 dez 14 10:12 BGRT
+drwxr-xr-x 2 root root     0 dez 14 10:12 data
+-r-------- 1 root root   114 dez 14 10:12 DBG2
+-r-------- 1 root root    52 dez 14 10:12 DBGP
+-r-------- 1 root root   168 dez 14 10:12 DMAR
+-r-------- 1 root root 61449 dez 14 10:12 DSDT
+drwxr-xr-x 2 root root     0 dez 14 10:12 dynamic
+-r-------- 1 root root   276 dez 14 10:12 FACP
+-r-------- 1 root root    64 dez 14 10:12 FACS
+-r-------- 1 root root   156 dez 14 10:12 FIDT
+-r-------- 1 root root    68 dez 14 10:12 FPDT
+-r-------- 1 root root    56 dez 14 10:12 HPET
+-r-------- 1 root root    92 dez 14 10:12 LPIT
+-r-------- 1 root root    60 dez 14 10:12 MCFG
+-r-------- 1 root root    85 dez 14 10:12 MSDM
+-r-------- 1 root root   101 dez 14 10:12 NPKT
+-r-------- 1 root root 16260 dez 14 10:12 SSDT1
+-r-------- 1 root root  3204 dez 14 10:12 SSDT2
+-r-------- 1 root root  2585 dez 14 10:12 SSDT3
+-r-------- 1 root root  1204 dez 14 10:12 SSDT4
+-r-------- 1 root root  1909 dez 14 10:12 SSDT5
+-r-------- 1 root root   863 dez 14 10:12 SSDT6
+-r-------- 1 root root   486 dez 14 10:12 SSDT7
+-r-------- 1 root root 10386 dez 14 10:12 SSDT8
+-r-------- 1 root root    52 dez 14 10:12 TPM2
+-r-------- 1 root root   260 dez 14 10:12 WDAT
+-r-------- 1 root root    40 dez 14 10:12 WSMT
+
+/sys/firmware/acpi/tables/dynamic:
+total 0
+-r-------- 1 root root 486 dez 14 10:16 SSDT10
+-r-------- 1 root root 201 dez 14 10:16 SSDT11
+-r-------- 1 root root 400 dez 14 10:16 SSDT9

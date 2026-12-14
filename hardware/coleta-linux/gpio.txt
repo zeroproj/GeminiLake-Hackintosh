@@ -1,0 +1,7 @@
+gpiochip0: GPIOs 512-591, parent: platform/INT3453:00, INT3453:00:
+
+gpiochip1: GPIOs 592-671, parent: platform/INT3453:01, INT3453:01:
+
+gpiochip2: GPIOs 672-691, parent: platform/INT3453:02, INT3453:02:
+
+gpiochip3: GPIOs 692-726, parent: platform/INT3453:03, INT3453:03:

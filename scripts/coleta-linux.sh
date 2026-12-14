@@ -32,7 +32,7 @@ modprobe msr 2>/dev/null
 command -v rdmsr >/dev/null && for m in 0xce 0x198 0x199 0x1a0 0xe2 0x1ad 0x606 0x610; do echo "$m $(rdmsr -p0 $m 2>&1)"; done > "$O/msr.txt"
 
 echo "[3/9] Vídeo (EDID, VBT, i915)"
-for e in /sys/class/drm/card*-*/edid; do n=$(basename "$(dirname "$e")"); [ -s "$e" ] && cp "$e" "$O/edid/$n.bin"; done
+for e in /sys/class/drm/card*-*/edid; do n=$(basename "$(dirname "$e")"); cat "$e" > "$O/edid/$n.bin"; [ -s "$O/edid/$n.bin" ] || rm -f "$O/edid/$n.bin"; done  # sysfs informa tamanho 0
 D=/sys/kernel/debug/dri; mount -t debugfs none /sys/kernel/debug 2>/dev/null
 for f in "$D"/*/i915_vbt; do [ -e "$f" ] && cp "$f" "$O/bin/i915_vbt.bin"; done
 for f in i915_display_info i915_capabilities i915_frequency_info i915_gpu_info i915_dmc_info; do
@@ -74,11 +74,11 @@ run lsblk.txt lsblk -o NAME,SIZE,TYPE,FSTYPE,MODEL,TRAN,ROTA,PHY-SEC,LOG-SEC
 for m in /sys/class/mmc_host/mmc*/mmc*; do [ -d "$m" ] && for f in name type manfid oemid date rev hwrev fwrev csd ext_csd preferred_erase_size; do echo "$f: $(cat "$m/$f" 2>/dev/null)"; done; done > "$O/emmc.txt"
 for f in /sys/kernel/debug/mmc*/ios /sys/kernel/debug/mmc*/*/ext_csd; do [ -e "$f" ] && { echo "== $f"; cat "$f"; }; done >> "$O/emmc.txt" 2>/dev/null
 
-echo "[9/9] Teclas Fn (interativo, 25 s)"
+echo "[9/9] Teclas Fn (interativo, 90 s)"
 KBD=$(awk '/AT Translated Set 2 keyboard/{f=1} f&&/Handlers/{print $0; exit}' /proc/bus/input/devices | grep -o 'event[0-9]*')
 if command -v evtest >/dev/null && [ -n "$KBD" ]; then
-  echo ">>> Pressione AGORA, em ordem, cada tecla Fn uma vez (Fn+F1, Fn+F2 ... Fn+F12), devagar. 25 segundos."
-  timeout 25 evtest "/dev/input/$KBD" > "$O/teclas-fn-evtest.txt" 2>&1
+  echo ">>> Pressione AGORA, em ordem, cada tecla Fn uma vez (Fn+F1, Fn+F2 ... Fn+F12), devagar. 90 segundos."
+  timeout 90 evtest "/dev/input/$KBD" > "$O/teclas-fn-evtest.txt" 2>&1
 else
   echo "    (evtest não instalado: 'sudo apt install evtest' e rode de novo, ou pule)"; fi
 dmesg | grep -i 'atkbd\|unknown key' > "$O/teclas-atkbd.txt"

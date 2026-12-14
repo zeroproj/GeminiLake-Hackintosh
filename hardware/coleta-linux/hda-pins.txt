@@ -1,0 +1,31 @@
+== /sys/class/sound/hwC0D0/vendor_id
+0x10ec0269
+== /sys/class/sound/hwC0D0/subsystem_id
+0x10ec111e
+== /sys/class/sound/hwC0D0/revision_id
+0x100203
+== /sys/class/sound/hwC0D0/init_pin_configs
+0x12 0x90a60140
+0x14 0x90170110
+0x15 0x02214020
+0x17 0x40000000
+0x18 0x02a19030
+0x19 0x411111f0
+0x1a 0x411111f0
+0x1b 0x411111f0
+0x1d 0x40e58645
+0x1e 0x411111f0
+== /sys/class/sound/hwC0D0/driver_pin_configs
+== /sys/class/sound/hwC0D0/user_pin_configs
+== /sys/class/sound/hwC0D2/vendor_id
+0x8086280d
+== /sys/class/sound/hwC0D2/subsystem_id
+0x80860101
+== /sys/class/sound/hwC0D2/revision_id
+0x100000
+== /sys/class/sound/hwC0D2/init_pin_configs
+0x05 0x18560010
+0x06 0x18560010
+0x07 0x18560010
+== /sys/class/sound/hwC0D2/driver_pin_configs
+== /sys/class/sound/hwC0D2/user_pin_configs
