@@ -8,3 +8,5 @@ EFI/*/EFI/
 acpi/original/*.aml
 installer/download/
 installer/18A391/
+._*
+.DS_Store
