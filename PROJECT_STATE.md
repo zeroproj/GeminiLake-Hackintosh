@@ -72,6 +72,6 @@ SMBIOS fica em `backups/smbios.local.plist` (fora do git; não publicar).
 
 ## Próximas ações
 1. Definir mídias: pendrive ≥ 8 GB e SSD USB externo (pedir autorização antes de gravar).
-2. Obter instalador 10.14.0 de fonte oficial e validar com `upstream/mojave-unowhy-y13/tools/mojave-18A391.sha256`.
+2. Instalador: 10.14.0 não existe mais na Apple (ver docs/instalador-fontes.md). Aguardando decisão do usuário (A/B/C).
 3. Adaptar `make_key_linux.sh` do Y13 (alvo: SSD externo, sem tocar no eMMC).
 4. Primeiro boot com EFI debug → coletar `opencore-*.txt` da ESP do pendrive.
