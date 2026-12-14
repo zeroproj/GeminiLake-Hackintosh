@@ -49,7 +49,7 @@ Diferenças: Wi-Fi (Y13: 3165), codec (Y13: ALC671), bateria (Y13 reporta em mW 
 | EFI debug (pendrive e eMMC) | **Validado**: o notebook inicia sozinho pelo eMMC (sessão 4, sem pendrive), estável >6 min, sem panic |
 | Gráficos/Metal | **Validado** (sessão 4): 'Intel HD Graphics KBL CRB' 0x87c0, Metal suportado, 1366x768 eDP. Brilho/PNLF: desligado (pisca) |
 | Teclado/Touchpad | **Parcial**: VoodooPS2Keyboard e VoodooI2CHID carregados; usuário usou o assistente inicial. Gestos/teclas Fn não testados |
-| Bateria | **Parcial/bug**: detecta carregador; sem ele, `pmset` mostra 100% "charged"/"(no estimate)" e **Battery Warning: Final**; capacidade 4000→3920→4000, valores só mudam a cada ~2 min. Amperagem -500 mA OK. Ver `logs/bateria2-*.txt` |
+| Bateria | **Parcial** (SSDT-BATFIX em teste desde 16:32; antes: detecta carregador; sem ele, `pmset` mostra 100% "charged"/"(no estimate)" e **Battery Warning: Final**; capacidade 4000→3920→4000, valores só mudam a cada ~2 min. Amperagem -500 mA OK. Ver `logs/bateria2-*.txt`) |
 | Wi-Fi AC9560 / BT | **Wi-Fi validado** (AirportItlwm 2.3.0, conectado, usado para SSH). **BT parcial**: firmware carregado, ligado (0x8087:0x0aaa); pareamento não testado |
 | Áudio | **Bloqueado**: recarregar AppleHDA (daemon do Y13) causa panic; AppleALC/GLKHdaMatch desligados |
 | USB | Não testado (sem mapa) |
@@ -108,14 +108,14 @@ SMBIOS fica em `backups/smbios.local.plist` (fora do git; não publicar).
   cada boot → plist movido para `/Library/Y13/desativado/`; `installer/key/firstboot.sh` corrigido.
 - Trabalho agora pelo Mac M3 via SSH (Claude Code exige macOS 13+); git na cópia `~/GeminiLake-Hackintosh` do Mac,
   espelhada com rsync no pendrive (montado no notebook). Regra do usuário: tudo também no pendrive.
-- Patches "crumb cave"/"crumb nullguard_interrupt": Not Found em todos os boots (não aplicados) — investigar.
+- Patches "crumb": nunca aplicados (Find de outro layout de kernel); desligados no `build-efi.py` (sessão 4).
 - `scripts/build-efi.py` alinhado (PNLF, AppleALC, GLKHdaMatch desligados; roda também no macOS): config gerado é
   byte a byte igual ao do pendrive. `install.sh` não instala mais o daemon de áudio (só com GLK_AUDIO_DAEMON=1).
 
 ## Próximas ações
 1. FEITO: boot sem pendrive pelo eMMC OK (PNLF pulado, áudio não injetado, sem panic, uptime 6 min).
    Ver depois: crash de `mds_stores` (Spotlight, 15:02) e `shutdown_stall` no reinício (DiagnosticReports).
-2. Investigar patches crumb (Not Found) contra o kernel 18A391.
+2. FEITO: patches crumb analisados e desligados.
 3. Bateria: trocar Lilu/VirtualSMC/SMCBatteryManager por DEBUG + `-vsmcdbg` para ver _BST cru (pedir autorização: mexe na EFI do eMMC).
    Testar: BT pareado, touchpad/gestos, teclas Fn, USB (mapa), suspensão (esperado: não funciona).
 4. Áudio do zero (sem recarregar AppleHDA). 5. Brilho (PNLF pisca → patches E/F GLKFBPatch; `_Q06/_Q07`).

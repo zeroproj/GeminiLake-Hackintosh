@@ -53,3 +53,14 @@ Valem só para o kernel 18A391 (offsets/Find exatos).
   ativo** (resto de depuração). Efeito colateral: `_dtrace_probe` fica inutilizado (DTrace não funciona).
   Decisão: **manter os dois patches** (o null-guard é provavelmente necessário no Gemini Lake).
 - Os patches `skip _xcpm_*` desativam o XCPM (Goldmont Plus não é suportado por ele).
+
+### Sessão 4 — os patches crumb NÃO casam com o kernel instalado
+- Kernel do Mojave instalado (`/System/Library/Kernels/kernel`, 18A391, SHA256 `8fad77c4…d6f57f`):
+  - `_dtrace_probe` (0xffffff800035ae10): os primeiros 38 bytes batem com o Find da "cave"; depois o `call` relativo
+    difere (`e8 56791700` aqui × `e8 b6891700` no Find).
+  - `_interrupt` (0xffffff80004d7c00): a chamada indireta está em `+0x146`: `ff15 4c7e9400 658b0425…`;
+    o Find espera `ff15 e59a9400`. O kernel do qual o Y13 tirou os patches tinha outro layout.
+- Resultado: OpenCore loga "Not Found" em todos os boots; os patches nunca rodaram aqui e o sistema funciona sem eles.
+- Decisão: desligados no `build-efi.py` (sem mudança de comportamento). Se aparecer panic de chamada nula em
+  `_interrupt`, portar: Find = `ff154c7e9400658b04251800000039d80f85` (Base `_interrupt`), recalcular o rel32 do
+  `call cave+0x7F` e o RIP-relativo do global dentro da cave para este kernel.

@@ -159,3 +159,8 @@ Resumo cronológico das conversas, decisões do usuário e trabalho feito. Compl
   > B1FC/25. Testado no acpiexec (DSDT original com o renome): executa sem erro AML. `build-efi.py` inclui o SSDT.
 - `scripts/mojave-atualiza-efi-interna.sh [debug|release]`: grava EFI/<perfil> do projeto na ESP do eMMC, com backup
   completo em `/EFI-backup-<data>/` e checagem de que o SMBIOS é o mesmo.
+- EFI nova gravada no eMMC (autorizado; backup `/EFI-backup-20261214-162810` na ESP). Log do OpenCore: patch
+  `_BST to XBST (SSDT-BATFIX)` aplicado (count 1) e SSDT BATFIX (458 B) inserido; sem erros ACPI no dmesg.
+  Na bateria: 93%, estimativa 7:02 após 3 min; nenhum `Warning level: 3` desde o SSDT (último às 15:53, antes dele).
+  Gravação longa agora em `~/glk-logs/` no notebook (o pendrive não estava conectado após o reinício).
+- Patches crumb: Find montado para outro layout de kernel (ver `docs/verificacao-efi.md`); desligados no `build-efi.py`.

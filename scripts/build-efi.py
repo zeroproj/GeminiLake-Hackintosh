@@ -91,6 +91,12 @@ i = next(n for n, k in enumerate(cfg['Kernel']['Add']) if k['BundlePath'] == 'US
 cfg['Kernel']['Add'].insert(i + 1, dict(cfg['Kernel']['Add'][i], BundlePath='UTBMap.kext', Comment='Mapa USB N4020',
                                         ExecutablePath='', PlistPath='Contents/Info.plist', Enabled=True))
 cfg['Kernel']['Quirks']['XhciPortLimit'] = False
+# Sessão 4: patches "crumb" do Y13 nunca casam com o kernel 18A391 instalado aqui (Not Found em todos os boots;
+# offsets RIP-relativos diferentes: _interrupt+0x146 tem ff15 4c7e9400, o Find espera ff15 e59a9400). Desligados
+# para não poluir o log; comportamento idêntico ao atual. Como portar: docs/verificacao-efi.md.
+for p in cfg['Kernel']['Patch']:
+    if p.get('Comment', '').startswith('crumb'):
+        p['Enabled'] = False
 
 # ---------- 4. Áudio: ALC269VC (Y13 era ALC671, layout 15) ----------
 # Candidato inicial (AppleALC 1.9.8: 6 = 'Mirone Laptop patch ALC269-VC v1'); próximos: 7, 8, 66, 24.
