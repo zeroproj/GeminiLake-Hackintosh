@@ -164,3 +164,7 @@ Resumo cronológico das conversas, decisões do usuário e trabalho feito. Compl
   Na bateria: 93%, estimativa 7:02 após 3 min; nenhum `Warning level: 3` desde o SSDT (último às 15:53, antes dele).
   Gravação longa agora em `~/glk-logs/` no notebook (o pendrive não estava conectado após o reinício).
 - Patches crumb: Find montado para outro layout de kernel (ver `docs/verificacao-efi.md`); desligados no `build-efi.py`.
+- Brilho (investigação, só leitura): GLKFBPatch trata backlight com patches E (`hwSetBacklight` → registradores GLK
+  BXT_BLC_PWM_FREQ1/DUTY1 0xC8254/0xC8258) e F (`hwGetCRTC` lê DUTY) — "a confirmar por máquina". O diagnóstico
+  (`/var/log/glkfb-*.txt`, inclui BLC ctl/freq/duty) só roda com o boot-arg `-glkfbdiag` (não estava ligado).
+  Plano: boot de teste com SSDT-PNLF ligado + `-glkfbdiag` para medir FREQ/DUTY durante o pisca-pisca.
