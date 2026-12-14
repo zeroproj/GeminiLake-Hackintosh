@@ -1,0 +1,64 @@
+# Coleta bruta 2026-12-14T10:12:41-03:00
+Linux limitis-NHJ-W11H-CE2 6.8.0-85-generic #85-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 18 15:26:59 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+Arquitetura:                          x86_64
+Modo(s) operacional da CPU:           32-bit, 64-bit
+Address sizes:                        39 bits physical, 48 bits virtual
+Ordem dos bytes:                      Little Endian
+CPU(s):                               2
+Lista de CPU(s) on-line:              0,1
+ID de fornecedor:                     GenuineIntel
+Nome do modelo:                       Intel(R) Celeron(R) N4020 CPU @ 1.10GHz
+Família da CPU:                       6
+Modelo:                               122
+Thread(s) per núcleo:                 1
+Núcleo(s) por soquete:                2
+Soquete(s):                           1
+Step:                                 8
+CPU(s) scaling MHz:                   97%
+CPU MHz máx.:                         2800,0000
+CPU MHz mín.:                         800,0000
+BogoMIPS:                             2188,80
+Opções:                               fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg cx16 xtpr pdcm sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave rdrand lahf_lm 3dnowprefetch cpuid_fault cat_l2 cdp_l2 ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust smep erms mpx rdt_a rdseed smap clflushopt intel_pt sha_ni xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts vnmi umip rdpid md_clear arch_capabilities
+Virtualização:                        VT-x
+cache de L1d:                         48 KiB (2 instances)
+cache de L1i:                         64 KiB (2 instances)
+cache de L2:                          4 MiB (1 instance)
+Nó(s) de NUMA:                        1
+CPU(s) de nó0 NUMA:                   0,1
+Vulnerability Gather data sampling:   Not affected
+Vulnerability Itlb multihit:          Not affected
+Vulnerability L1tf:                   Not affected
+Vulnerability Mds:                    Not affected
+Vulnerability Meltdown:               Not affected
+Vulnerability Mmio stale data:        Not affected
+Vulnerability Reg file data sampling: Mitigation; Clear Register File
+Vulnerability Retbleed:               Not affected
+Vulnerability Spec rstack overflow:   Not affected
+Vulnerability Spec store bypass:      Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:             Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:             Mitigation; Enhanced / Automatic IBRS; IBPB conditional; RSB filling; PBRSB-eIBRS Not affected; BHI SW loop, KVM SW loop
+Vulnerability Srbds:                  Not affected
+Vulnerability Tsx async abort:        Not affected
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg cx16 xtpr pdcm sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave rdrand lahf_lm 3dnowprefetch cpuid_fault cat_l2 cdp_l2 ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust smep erms mpx rdt_a rdseed smap clflushopt intel_pt sha_ni xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts vnmi umip rdpid md_clear arch_capabilities
+microcode	: 0x26
+stepping	: 8
+sys_vendor: Fabricado na China
+product_name: NHJ-W11H-CE2
+board_vendor: Fabricado na China
+board_name: Notebook HQ
+bios_vendor: American Megatrends Inc.
+bios_version: GN15V103
+bios_date: 12/06/2023
+SecureBoot disabled
+               total       usada       livre    compart.  buff/cache  disponível
+Mem.:          3,6Gi       1,0Gi       1,3Gi        94Mi       1,6Gi       2,6Gi
+Swap:          3,8Gi          0B       3,8Gi
+NAME                SIZE TYPE TRAN MODEL            FSTYPE
+sda                   0B disk usb  MassStorageClass 
+mmcblk0           115,3G disk mmc                   
+├─mmcblk0p1         512M part mmc                   vfat
+└─mmcblk0p2       114,7G part mmc                   LVM2_member
+  ├─vgmint-root   110,9G lvm                        ext4
+  └─vgmint-swap_1   3,8G lvm                        swap
+mmcblk0boot0          4M disk mmc                   
+mmcblk0boot1          4M disk mmc                   

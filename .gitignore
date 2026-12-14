@@ -1,0 +1,6 @@
+upstream/*/
+backups/
+logs/*
+!logs/.gitkeep
+installer/*.dmg
+installer/*.chunklist
