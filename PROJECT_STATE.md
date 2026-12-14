@@ -70,8 +70,17 @@ python3 scripts/build-efi.py debug <dir>
 ```
 SMBIOS fica em `backups/smbios.local.plist` (fora do git; não publicar).
 
+## Instalador (decisão do usuário: opção C, 2026-12-14)
+- Fonte: archive.org item `macOS_Mojave` → `macOS_Mojave.dmg` (6.045.605.867 B, MD5 456418a8dbe656ec56522dc8e958e237).
+  Usuário baixando via torrent (`https://archive.org/download/macOS_Mojave/macOS_Mojave_archive.torrent`) para `installer/download/`.
+- Aceite **somente** se `scripts/extract-installer.sh` confirmar SHA256 de InstallESD/BaseSystem/chunklist = 18A391.
+- Método de instalação (herdado do Y13): extrai Core.pkg direto no destino, recria receipts/caches/Preboot.
+- Adaptações nossas (`installer/key/install.sh`, `scripts/make-key-linux.sh`): alvo = SSD externo USB escolhido
+  pelo usuário, disco interno recusado; OpenCore na ESP do SSD; sem `bless --setBoot`; sem teclas F do Y13.
+
 ## Próximas ações
-1. Definir mídias: pendrive ≥ 8 GB e SSD USB externo (pedir autorização antes de gravar).
-2. Instalador: 10.14.0 não existe mais na Apple (ver docs/instalador-fontes.md). Aguardando decisão do usuário (A/B/C).
-3. Adaptar `make_key_linux.sh` do Y13 (alvo: SSD externo, sem tocar no eMMC).
-4. Primeiro boot com EFI debug → coletar `opencore-*.txt` da ESP do pendrive.
+1. [usuário] Concluir download do torrent e avisar.
+2. Rodar `bash scripts/extract-installer.sh installer/download/macOS_Mojave.dmg` → `installer/18A391/`.
+3. Gerar EFI debug com binários OC 1.0.8 oficiais (`scripts/build-efi.py debug <dir>`).
+4. [autorização] Gravar pendrive (≥ 8 GB) com `sudo bash scripts/make-key-linux.sh installer/18A391 debug`.
+5. [autorização] Reiniciar e seguir `docs/primeiro-boot.md` (SSD externo USB será apagado).

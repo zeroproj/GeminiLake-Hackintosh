@@ -1,23 +1,27 @@
 #!/bin/sh
-# Mojave installer for the Unowhy Y13, run from the Recovery on the USB key:
-#     sh /Volumes/Y13MOJAVE/install/install.sh
+# Instalador Mojave para o NHJ-W11H-CE2 (N4020) — derivado do instalador do Unowhy Y13
+# (mojave-unowhy-y13, BSD-3-Clause, Copyright (c) 2026 3CatSpam; ver LICENSE.Y13).
+# Alterações: alvo = SSD EXTERNO USB escolhido pelo usuário (disco interno/eMMC nunca é tocado),
+# OpenCore instalado na ESP do próprio SSD externo, teclas de função do Y13 removidas.
+# Rodar na Recovery do pendrive:
+#     sh /Volumes/GLKMOJAVE/install/install.sh
 # Recovery has no tee, open, shasum or dirname: plain sh and the tools below only.
 # Log: install/install.log on the key.
 #
 # What it does, in order (it stops at the first error and says why):
 #   1. checks the key, the installer image and the target disk
-#   2. erases the target (whole disk for single boot, the MOJAVE partition for dual boot)
+#   2. apaga o SSD externo escolhido (disco inteiro)
 #   3. extracts Core.pkg (the whole system) onto it
 #   4. puts back the Core receipt, builds the kext and dyld caches, updates Preboot
-#   5. copies OpenCore to the internal EFI partition, sets the startup disk
+#   5. copia o OpenCore para a ESP do SSD externo (NVRAM/ordem de boot do PC não são alterados)
 #   6. installs the first-boot script, the function-key agents and the audio daemon, cleans up
 
-K=/Volumes/Y13MOJAVE
+K=/Volumes/GLKMOJAVE
 I=$K/install
 T=/Volumes/Mojave
 E=/Volumes/y13esd
 LOG=$I/install.log
-MODE=$(cat "$I/mode" 2>/dev/null)      # single or dual, written by make_key.sh
+MODE=external
 say() { echo "$@"; echo "$@" >> "$LOG"; sync; }
 die() { say "ERROR: $*"; say "Nothing after this step was done. Send install/install.log with your report."; exit 1; }
 : > "$LOG"
@@ -28,36 +32,29 @@ pmset -a sleep 0 displaysleep 0 disksleep 0 >/dev/null 2>&1
 say "=== Y13 Mojave installer, mode: ${MODE:-unknown} ==="
 
 # ---- 1. checks ---------------------------------------------------------------------------------
-[ "$MODE" = single ] || [ "$MODE" = dual ] || die "install/mode is missing on the key (run make_key.sh again)"
 [ -d "$K/EFI/OC" ] || die "no EFI/OC on the key"
 ls "$I"/InstallESD.part_* >/dev/null 2>&1 || die "no InstallESD parts in install/"
 WANT=$(cat "$I/InstallESD.size" 2>/dev/null)
 [ -n "$WANT" ] || die "install/InstallESD.size missing"
 
-# internal disk: the only non-removable, internal, physical disk
-DISK=""
-for d in $(diskutil list internal physical | awk '/^\/dev\/disk/{print $1}'); do
-  diskutil info "$d" | grep -q "Removable Media: *Fixed" && DISK=$d && break
-done
-[ -n "$DISK" ] || die "no internal disk found"
-say "internal disk: $DISK ($(diskutil info "$DISK" | awk -F': *' '/Disk Size/{print $2}' | cut -d'(' -f1))"
+# disco de destino: externo, físico, escolhido pelo usuário. Disco interno é recusado.
+KEYDISK=$(diskutil info "$K" | awk -F': *' '/Part of Whole/{print $2}')
+say "Discos externos (o pendrive $KEYDISK não pode ser escolhido):"
+diskutil list external physical; diskutil list external physical >> "$LOG"
+printf "Identificador do SSD externo de destino (ex.: disk3): "; read DISK
+DISK=${DISK#/dev/}
+echo "$DISK" | grep -Eq '^disk[0-9]+$' || die "identificador inválido: $DISK"
+DISK=/dev/$DISK
+[ "$DISK" != "/dev/$KEYDISK" ] || die "esse é o pendrive do instalador"
+diskutil info "$DISK" | grep -Eq 'Device Location: *External' || die "$DISK não é externo, recusado"
+say "destino: $DISK ($(diskutil info "$DISK" | awk -F': *' '/Disk Size/{print $2}' | cut -d'(' -f1)) $(diskutil info "$DISK" | awk -F': *' '/Media Name/{print $2}')"
 
 # ---- 2. target ---------------------------------------------------------------------------------
-if [ "$MODE" = single ]; then
-  say ""
-  say "SINGLE BOOT: everything on $DISK will be erased (Windows, files, everything)."
-  printf "Type ERASE to continue: "; read A
-  [ "$A" = ERASE ] || die "cancelled, nothing was changed"
-  diskutil eraseDisk APFS Mojave GPT "$DISK" >> "$LOG" 2>&1 || die "eraseDisk failed"
-else
-  P=$(diskutil list "$DISK" | awk '/ MOJAVE /{print $NF}' | head -1)
-  [ -n "$P" ] || die "dual boot: no partition named MOJAVE on $DISK (create it from Windows first, see README)"
-  say ""
-  say "DUAL BOOT: the partition MOJAVE ($P) will be erased. Windows is not touched."
-  printf "Type ERASE to continue: "; read A
-  [ "$A" = ERASE ] || die "cancelled, nothing was changed"
-  diskutil eraseVolume APFS Mojave "$P" >> "$LOG" 2>&1 || die "eraseVolume failed (the partition must be at least 30 GB)"
-fi
+say ""
+say "TUDO em $DISK será apagado (GPT + APFS)."
+printf "Digite ERASE para continuar: "; read A
+[ "$A" = ERASE ] || die "cancelado, nada foi alterado"
+diskutil eraseDisk APFS Mojave GPT "$DISK" >> "$LOG" 2>&1 || die "eraseDisk falhou"
 [ -d "$T" ] || die "volume Mojave did not mount"
 
 # ---- 3. system ---------------------------------------------------------------------------------
@@ -134,20 +131,18 @@ done
 ls -l "$PBC" >> "$LOG" 2>&1
 
 # ---- 5. boot -----------------------------------------------------------------------------------
-say "[4/5] OpenCore on the internal disk"
+say "[4/5] OpenCore na ESP do SSD externo"
 ESP=$(diskutil list "$DISK" | awk '/EFI EFI/{print $NF}' | head -1)
 [ -n "$ESP" ] || die "no EFI partition on $DISK"
 diskutil mount "$ESP" >> "$LOG" 2>&1
 M=$(diskutil info "$ESP" | awk -F': *' '/Mount Point/{print $2}')
 [ -d "$M" ] || die "EFI partition did not mount"
-if [ "$MODE" = dual ] && [ -d "$M/EFI/Microsoft" ]; then say "   Windows boot files kept"; fi
-rm -rf "$M/EFI/OC" "$M/EFI/BOOT.y13"
-[ -d "$M/EFI/BOOT" ] && mv "$M/EFI/BOOT" "$M/EFI/BOOT.y13"      # previous fallback loader, kept
+rm -rf "$M/EFI/OC" "$M/EFI/BOOT"
 mkdir -p "$M/EFI/BOOT" && cp -R "$K/EFI/OC" "$M/EFI/OC" && cp "$K/EFI/BOOT/BOOTx64.efi" "$M/EFI/BOOT/" \
   && cp "$I/config-internal.plist" "$M/EFI/OC/config.plist" || die "copy of OpenCore failed"
 find "$M/EFI" -name '._*' -delete
 diskutil unmount "$ESP" >/dev/null 2>&1
-bless --folder "$T/System/Library/CoreServices" --setBoot >> "$LOG" 2>&1; say "   startup disk: $?"
+bless --folder "$T/System/Library/CoreServices" >> "$LOG" 2>&1; say "   bless (sem --setBoot): $?"
 nvram -d install-product-url 2>/dev/null; nvram -d previous-system-uuid 2>/dev/null
 
 # ---- 6. first boot -----------------------------------------------------------------------------
@@ -156,15 +151,6 @@ mkdir -p "$T/Library/Y13" && cp "$I/firstboot.sh" "$T/Library/Y13/firstboot.sh" 
   && cp "$I/org.y13.firstboot.plist" "$T/Library/LaunchDaemons/" || die "cannot install the first-boot script"
 chmod 755 "$T/Library/Y13/firstboot.sh"; chown root:wheel "$T/Library/Y13/firstboot.sh" "$T/Library/LaunchDaemons/org.y13.firstboot.plist"
 chmod 644 "$T/Library/LaunchDaemons/org.y13.firstboot.plist"
-# Function keys (brightness, volume, F1/F2 actions): system-wide LaunchAgents, they run for every account.
-if [ -d "$I/fkeys" ]; then
-  mkdir -p "$T/Library/LaunchAgents" \
-    && for f in y13-fkeys.sh y13-fkeyd y13-dnd-toggle fkeys.conf; do cp "$I/fkeys/$f" "$T/Library/Y13/$f" || die "cannot install $f"; done \
-    && cp "$I/fkeys/org.y13.fkeys.plist" "$I/fkeys/org.y13.fkeyd.plist" "$T/Library/LaunchAgents/" || die "cannot install the function-key agents"
-  chmod 755 "$T/Library/Y13/y13-fkeys.sh" "$T/Library/Y13/y13-fkeyd" "$T/Library/Y13/y13-dnd-toggle"
-  chown root:wheel "$T"/Library/Y13/y13-* "$T/Library/Y13/fkeys.conf" "$T"/Library/LaunchAgents/org.y13.fkey*.plist
-  chmod 644 "$T/Library/Y13/fkeys.conf" "$T"/Library/LaunchAgents/org.y13.fkey*.plist
-fi
 # Audio (Realtek ALC671 on the HDA controller): the EFI side is EFI/OC/Kexts/GLKHdaMatch.kext, this is the other half,
 # a LaunchDaemon that reloads AppleHDA at each start so AppleALC applies its layout. It stays installed.
 if [ -d "$I/audio" ]; then
@@ -190,7 +176,7 @@ hdiutil detach "$E" >/dev/null 2>&1
   echo "--- nvram boot"; nvram -p 2>&1 | grep -iE "boot|efi" 
   diskutil mount readOnly "$ESP" >/dev/null 2>&1
   M2=$(diskutil info "$ESP" | awk -F': *' '/Mount Point/{print $2}')
-  echo "--- internal EFI $M2"; ls -lR "$M2/EFI" 2>&1 | head -60; ls -l "$M2/EFI/OC/config.plist"; plutil -lint "$M2/EFI/OC/config.plist"
+  echo "--- EFI do SSD externo $M2"; ls -lR "$M2/EFI" 2>&1 | head -60; ls -l "$M2/EFI/OC/config.plist"; plutil -lint "$M2/EFI/OC/config.plist"
   diskutil unmount "$ESP" >/dev/null 2>&1
   echo "--- first-boot will remove: '/macOS Install Data' /.y13 and the LaunchDaemon (its own log stays in /Library/Y13/firstboot.log)"
 } >> "$LOG" 2>&1

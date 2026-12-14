@@ -6,3 +6,5 @@ installer/*.dmg
 installer/*.chunklist
 EFI/*/EFI/
 acpi/original/*.aml
+installer/download/
+installer/18A391/
