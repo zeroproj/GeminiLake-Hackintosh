@@ -81,6 +81,6 @@ SMBIOS fica em `backups/smbios.local.plist` (fora do git; não publicar).
 ## Próximas ações
 1. [usuário] Concluir download do torrent e avisar.
 2. Rodar `bash scripts/extract-installer.sh installer/download/macOS_Mojave.dmg` → `installer/18A391/`.
-3. Gerar EFI debug com binários OC 1.0.8 oficiais (`scripts/build-efi.py debug <dir>`).
+3. EFI debug já gerada (`python3 scripts/build-efi.py debug upstream/OpenCore-1.0.8/DEBUG`), ocvalidate OK.
 4. [autorização] Gravar pendrive (≥ 8 GB) com `sudo bash scripts/make-key-linux.sh installer/18A391 debug`.
 5. [autorização] Reiniciar e seguir `docs/primeiro-boot.md` (SSD externo USB será apagado).
