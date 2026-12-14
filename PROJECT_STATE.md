@@ -29,9 +29,11 @@ Mesmos caminhos ACPI (`PCI0.SBRG.H_EC`, `PCI0.GFX0`, `I2C7.TPD1`, `_SB.CPU0`) �
 Diferenças: Wi-Fi (Y13: 3165), codec (Y13: ALC671), bateria (Y13 reporta em mW → precisava de SSDT-BATT; aqui não), mapa USB, painel.
 
 ## Componentes da EFI (verificados)
-- OpenCore **1.0.8 DEBUG** — binários do Y13 idênticos aos oficiais (SHA256 zip DEBUG 3f5f42b8…).
-- GLKFBPatch.kext — idêntico à release oficial v2.3.3.
-- Demais kexts: versões em `upstream/mojave-unowhy-y13/EFI/LICENSES.md` (ainda não conferidos byte a byte).
+- OpenCore 1.0.8: `build-efi.py` copia todos os `.efi` do zip oficial do perfil (debug=DEBUG, release=RELEASE).
+  (Correção: o Y13 era misto; OpenCanopy/ResetNvramEntry dele são RELEASE.)
+- Kexts conferidos byte a byte (sessão 2, `docs/verificacao-efi.md`): todos idênticos aos oficiais, exceto
+  AirportItlwm (= oficial + patch 10.14.0 reproduzido; IOProbeScore 2000→3000) e VoodooGPIO dentro de
+  glk/VoodooI2C (classe `VoodooGPIOGeminiLake`, sem fonte publicada; casa com GPO3 do touchpad desta placa).
 
 ## Alterações em relação ao Y13 (`scripts/build-efi.py`)
 - Removidos SSDT-BATT + renames `_BIF/_BST` (firmware já fala mAh).
@@ -44,7 +46,7 @@ Diferenças: Wi-Fi (Y13: 3165), codec (Y13: ALC671), bateria (Y13 reporta em mW 
 ## Status por componente
 | Componente | Status |
 |---|---|
-| EFI debug/release | ocvalidate 1.0.8 OK — **nunca inicializada** |
+| EFI debug/release | ocvalidate 1.0.8 OK — **nunca inicializada**. Pendrive tem EFI debug antiga (OpenCanopy/ResetNvramEntry RELEASE): funcional, atualizar quando convier |
 | Gráficos/Metal | Não testado (alta probabilidade: mesma GPU do Y13) |
 | Teclado/Touchpad | Não testado |
 | Bateria | Não testado |
@@ -55,8 +57,8 @@ Diferenças: Wi-Fi (Y13: 3165), codec (Y13: ALC671), bateria (Y13 reporta em mW 
 | Suspensão | Incompatível no upstream; desenvolvimento futuro |
 
 ## Pendências / hipóteses
-- Patches de kernel do Y13 "crumb cave"/"crumb nullguard_interrupt": sem documentação; fazem polling da porta 0x64 (i8042) a partir de `_interrupt`. Mantidos. Investigar.
-- Perfil release ainda usa binários OC DEBUG; trocar pelos RELEASE.
+- Patches "crumb": analisados (sessão 2). `_interrupt` ganha um null-guard da chamada indireta; rotinas i8042/LED
+  na cave não são chamadas. Mantidos. DTrace fica inutilizado.
 - Instalador: método do Y13 exige **10.14.0 (18A391) completo** (InstallESD + BaseSystem). Fonte oficial ainda não definida.
 - `dpkg` do Linux está com configuração interrompida (brave, samba, libgtop) — pré-existente, não mexido. Ferramentas ACPICA usadas a partir do .deb extraído no scratchpad.
 - Tabela MSDM (chave Windows) removida do dump por privacidade.
@@ -66,7 +68,8 @@ Diferenças: Wi-Fi (Y13: 3165), codec (Y13: ALC671), bateria (Y13 reporta em mW 
 cd GeminiLake-Hackintosh
 # upstream/ não está no git: re-clonar se faltar (commits em upstream/VERSIONS.txt)
 # baixar OpenCore-1.0.8-DEBUG.zip oficial e extrair em <dir>
-python3 scripts/build-efi.py debug <dir>
+python3 scripts/build-efi.py debug upstream/OpenCore-1.0.8/DEBUG
+python3 scripts/build-efi.py release upstream/OpenCore-1.0.8/RELEASE
 ```
 SMBIOS fica em `backups/smbios.local.plist` (fora do git; não publicar).
 
@@ -79,10 +82,10 @@ SMBIOS fica em `backups/smbios.local.plist` (fora do git; não publicar).
   pelo usuário, disco interno recusado; OpenCore na ESP do SSD; sem `bless --setBoot`; sem teclas F do Y13.
 
 ## Próximas ações
-1. [usuário] Concluir download do torrent e avisar.
-2. Rodar `bash scripts/extract-installer.sh installer/download/macOS_Mojave.dmg` → `installer/18A391/`.
+1. Download CONCLUÍDO: `~/Downloads/macOS_Mojave/macOS_Mojave.dmg` (tamanho confere).
+2. [usuário] `bash scripts/extract-installer.sh ~/Downloads/macOS_Mojave/macOS_Mojave.dmg ~/18A391` (aguardando resultado).
 3. EFI debug já gerada (`python3 scripts/build-efi.py debug upstream/OpenCore-1.0.8/DEBUG`), ocvalidate OK.
 4. Pendrive etapa 1 FEITA (2026-12-14): sdb Phison 28,9 GB, MBR + FAT32 `GLKMOJAVE`, EFI debug (124 arquivos, sha256 conferido) + scripts.
-   Etapa 2 pendente (após download): `sudo bash scripts/add-installer-to-key.sh installer/18A391`.
+   Etapa 2 [usuário]: `sudo bash scripts/add-installer-to-key.sh ~/18A391 /dev/sdb1`.
    Teste opcional antes: bootar o pendrive só para validar que o firmware inicia o OpenCore (picker + log).
 5. [autorização] Reiniciar e seguir `docs/primeiro-boot.md` (SSD externo USB será apagado).

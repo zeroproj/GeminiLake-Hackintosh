@@ -36,3 +36,20 @@ Resumo cronológico das conversas, decisões do usuário e trabalho feito. Compl
 - Usuário baixando `macOS_Mojave.dmg` via torrent do archive.org.
 - Teste opcional: bootar o pendrive só para ver o picker do OpenCore.
 - `dpkg` do Linux com configuração interrompida (pré-existente; não mexido).
+
+## Sessão 2 — 2026-12-14 (Claude Code rodando do pendrive, no próprio notebook N4020)
+
+### Decisões do usuário
+- Fazer as três tarefas enquanto o download terminava (binários RELEASE, verificação dos kexts, patches crumb).
+- Para economizar tokens, o usuário roda ele mesmo a extração do instalador e a etapa 2 do pendrive.
+
+### Feito
+1. `build-efi.py`: binários OpenCore vêm do zip oficial do perfil; release usa RELEASE (ocvalidate OK nos dois perfis).
+   Descoberto que a EFI do Y13 era mista (OpenCanopy/ResetNvramEntry RELEASE) — registro da sessão 1 corrigido.
+2. Kexts conferidos byte a byte contra as releases oficiais → `docs/verificacao-efi.md`.
+3. Patches "crumb" desmontados: null-guard em `_interrupt`; código i8042/LED da cave sem chamadas. Mantidos.
+4. Download do `macOS_Mojave.dmg` concluído (`~/Downloads/macOS_Mojave/`, tamanho confere).
+
+### Pendências
+- Resultado de `extract-installer.sh` e `add-installer-to-key.sh` (usuário rodando).
+- EFI do pendrive é a da sessão 1 (funcional); atualizar para a nova EFI debug só com autorização.

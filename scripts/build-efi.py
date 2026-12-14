@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gera a EFI do notebook NHJ-W11H-CE2 (Celeron N4020) a partir da EFI do Unowhy Y13.
 
-    python3 scripts/build-efi.py <debug|release> <dir-OpenCore-1.0.8-DEBUG-extraido>
+    python3 scripts/build-efi.py <debug|release> <dir-OpenCore-1.0.8-{DEBUG,RELEASE}-extraido>
 
 Base: upstream/mojave-unowhy-y13 (EFI + config/config-template.plist).
 Aplica apenas as diferenças validadas para este hardware (ver docs/diferencas-y13.md).
@@ -21,8 +21,17 @@ out = os.path.join(ROOT, 'EFI', profile, 'EFI')
 shutil.rmtree(out, ignore_errors=True)
 shutil.copytree(os.path.join(Y13, 'EFI'), out)
 # GLKBoot (lançador do Y13) não é usado: BOOTx64.efi volta a ser o do OpenCore.
-shutil.copy(os.path.join(out, 'BOOT', 'BOOTx64.oc'), os.path.join(out, 'BOOT', 'BOOTx64.efi'))
 os.remove(os.path.join(out, 'BOOT', 'BOOTx64.oc'))
+# Binários do OpenCore (BOOTx64, OpenCore.efi, Drivers, Tools) vêm do pacote oficial do perfil
+# (os do Y13 são idênticos ao DEBUG 1.0.8). release exige o diretório RELEASE e vice-versa.
+if os.path.basename(os.path.normpath(ocdir)).upper() != profile.upper():
+    sys.exit(f'ERRO: perfil {profile} exige o diretório OpenCore {profile.upper()} (recebido: {ocdir})')
+ocx64 = os.path.join(ocdir, 'X64', 'EFI')
+for dp, _, fs in os.walk(out):
+    for f in fs:
+        if f.endswith('.efi'):
+            rel = os.path.relpath(os.path.join(dp, f), out)
+            shutil.copy(os.path.join(ocx64, rel), os.path.join(out, rel))
 # SSDT-BATT do Y13 não se aplica: o firmware daqui já reporta mAh/mV (_BIF[0]=1, B1FV preenchido).
 os.remove(os.path.join(out, 'OC', 'ACPI', 'SSDT-BATT.aml'))
 # Mapa USB do Y13 não se aplica a esta placa.
