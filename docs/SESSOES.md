@@ -63,3 +63,15 @@ Resumo cronológico das conversas, decisões do usuário e trabalho feito. Compl
    (brilho vem do EC via Intel HID `_Q06/_Q07`, não do teclado).
 10. Etapa 2 concluída pelo usuário; pendrive atualizado (EFI debug + UTBMap + install.sh eMMC) e hashes reconferidos.
     Usuário forneceu a senha sudo nesta sessão (NÃO registrada). Próximo passo: boot pelo pendrive e instalação.
+
+## Sessão 3 — 2026-12-14 (Claude Code no Linux do notebook; instalação ainda NÃO feita)
+
+### Relato do usuário
+- Boot pelo pendrive OK, Recovery/instalador abriu. Na tela gráfica a **luz de fundo apagava e voltava** em ciclo
+  (imagem continuava visível, fraca, com a luz apagada). Na fase de texto (verbose) não piscava. `install.sh` não rodado.
+- Log do OpenCore (`opencore-2026-12-14-144701.txt`): todos os kexts injetados com Success; nada relevante (log acaba no handoff ao kernel).
+
+### Teste 1 (autorizado pelo usuário)
+- Backup: `EFI/OC/config.plist.antes-sem-pnlf` no pendrive. `SSDT-PNLF.aml` → Enabled=false. ocvalidate 1.0.8: OK.
+- Se parar de piscar: causa = controle de brilho via PNLF; instalar com brilho fixo e tratar depois.
+- Se continuar: suspeita nos patches E/F (backlight) do GLKFBPatch; próximo teste.

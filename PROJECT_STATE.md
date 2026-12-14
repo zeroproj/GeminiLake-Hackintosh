@@ -88,6 +88,13 @@ SMBIOS fica em `backups/smbios.local.plist` (fora do git; não publicar).
 - Carregador/bateria: eventos ACPI ADP1/BAT0 validados no Linux.
 - Pendrive precisa de `bash scripts/atualiza-efi-pendrive.sh` (EFI com mapa USB + install.sh do eMMC).
 
+## Sessão 3 (2026-12-14) — pisca-pisca do brilho no instalador
+- Recovery inicializou; na tela gráfica a luz de fundo apaga/volta em ciclo (imagem visível fraca). Instalação NÃO feita, Linux intacto.
+- Teste 1 em andamento: `SSDT-PNLF.aml` desativado no config.plist do pendrive (backup `EFI/OC/config.plist.antes-sem-pnlf`).
+  Pendente: usuário relatar se parou de piscar e se o eMMC aparece no Utilitário de Disco.
+  Se continuar piscando: investigar patches E/F (backlight) do GLKFBPatch.
+  ATENÇÃO: `scripts/build-efi.py`/`atualiza-efi-pendrive.sh` ainda geram PNLF ativado — ajustar antes de regravar a EFI.
+
 ## Próximas ações
 1. FEITO (sessão 2): instalador extraído e verificado (18A391), pendrive completo, SHA256 do InstallESD/BaseSystem
    no pendrive conferido de novo; EFI debug com UTBMap + install.sh do eMMC gravados (`atualiza-efi-pendrive.sh`).
