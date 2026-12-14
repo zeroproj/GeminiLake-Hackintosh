@@ -1,6 +1,6 @@
 # PROJECT_STATE — GeminiLake-Hackintosh
 
-Última atualização: 2026-12-14
+Última atualização: 2026-12-14 (sessão 4)
 
 ## Estratégia (decidida pelo usuário)
 1. Montar a **EFI base** a partir do que já funciona: EFI do Unowhy Y13 + GLKFBPatch 2.3.3.
@@ -46,14 +46,14 @@ Diferenças: Wi-Fi (Y13: 3165), codec (Y13: ALC671), bateria (Y13 reporta em mW 
 ## Status por componente
 | Componente | Status |
 |---|---|
-| EFI debug/release | ocvalidate 1.0.8 OK — **nunca inicializada**. Pendrive tem EFI debug antiga (OpenCanopy/ResetNvramEntry RELEASE): funcional, atualizar quando convier |
+| EFI debug (pendrive) | **Validado**: inicia o Mojave instalado no eMMC (sem áudio, sem PNLF). EFI do eMMC: pendente de atualização |
 | Gráficos/Metal | Não testado (alta probabilidade: mesma GPU do Y13) |
 | Teclado/Touchpad | Não testado |
 | Bateria | Não testado |
 | Wi-Fi AC9560 / BT | Não testado |
-| Áudio | Não testado (layout por tentativa) |
+| Áudio | **Bloqueado**: recarregar AppleHDA (daemon do Y13) causa panic; AppleALC/GLKHdaMatch desligados |
 | USB | Não testado (sem mapa) |
-| eMMC (EmeraldSDHC alpha) | Não testado — instalar inicialmente em SSD USB externo |
+| eMMC (EmeraldSDHC alpha) | **Parcial**: instalação e boot pelo eMMC funcionam; desempenho/estabilidade não medidos |
 | Suspensão | Incompatível no upstream; desenvolvimento futuro |
 
 ## Pendências / hipóteses
@@ -95,15 +95,25 @@ SMBIOS fica em `backups/smbios.local.plist` (fora do git; não publicar).
   Se continuar piscando: investigar patches E/F (backlight) do GLKFBPatch.
   ATENÇÃO: `scripts/build-efi.py`/`atualiza-efi-pendrive.sh` ainda geram PNLF ativado — ajustar antes de regravar a EFI.
 
-## Sessão 4 (2026-12-14) — Mojave instalado no eMMC, mas trava
-- Instalação concluída. 1º boot (eMMC): panic `freed zone element modified` (kalloc.80) ~292 s, 11 s após o daemon
-  `org.y13.audio` descarregar/recarregar o AppleHDA (hipótese principal). 2º boot (pendrive): trava com cursor; panic ainda não lido.
-- Teste 2 em andamento: AppleALC + GLKHdaMatch desligados no config.plist do pendrive (backup `config.plist.antes-sem-audio`).
-- EFI do eMMC ainda tem PNLF ligado e áudio ligado (veio de `install/config-internal.plist`) → usar o pendrive para bootar até corrigir.
+## Sessão 4 (2026-12-14) — Mojave instalado no eMMC e inicializando (sem áudio)
+- Instalação concluída (`logs/sessao4/install.log`, fora do git).
+- 2 panics `freed zone element modified` (kalloc.80, bit 0x100), ambos 6-11 s após o daemon `org.y13.audio`
+  descarregar/recarregar o AppleHDA. Com AppleALC + GLKHdaMatch desligados (pendrive): **macOS inicia**.
+- Pendrive: SSDT-PNLF, AppleALC e GLKHdaMatch desligados (backups `config.plist.antes-sem-pnlf`, `.antes-sem-audio`);
+  `install/config-internal.plist` igual a ele.
+- EFI do eMMC ainda com áudio + PNLF ligados → **bootar pelo pendrive** até rodar `scripts/mojave-pos-instalacao.sh` no Mojave.
 - Patches "crumb cave"/"crumb nullguard_interrupt": Not Found em todos os boots (não aplicados) — investigar.
-- Logs desta sessão copiados em `logs/sessao4/` (fora do git).
+- `scripts/build-efi.py` ainda gera PNLF/AppleALC/GLKHdaMatch ligados — ajustar antes de regerar a EFI.
 
 ## Próximas ações
+1. [usuário, no Mojave] `sudo bash /Volumes/GLKMOJAVE/GeminiLake-Hackintosh/scripts/mojave-pos-instalacao.sh`,
+   depois reiniciar SEM o pendrive (testa boot pelo eMMC). Trazer `logs/mojave-<data>/`.
+2. Com o diagnóstico: classificar gráficos/Metal, teclado/touchpad, Wi-Fi/BT, bateria, USB, eMMC, brilho.
+3. Áudio: desenvolver do zero (sem recarregar AppleHDA; testar layout/abordagem sem o daemon do Y13).
+4. Brilho: PNLF desligado → investigar pisca-pisca (patches E/F do GLKFBPatch) e teclas `_Q06/_Q07`.
+5. Investigar Find dos patches crumb vs kernel 18A391; alinhar `build-efi.py` com o config atual; perfil release.
+
+## Histórico das próximas ações (sessões 1-3)
 1. FEITO (sessão 2): instalador extraído e verificado (18A391), pendrive completo, SHA256 do InstallESD/BaseSystem
    no pendrive conferido de novo; EFI debug com UTBMap + install.sh do eMMC gravados (`atualiza-efi-pendrive.sh`).
 2. FEITO: coleta completa do Linux (`hardware/coleta-linux/`). Usuário confirmou que não há arquivos a guardar.

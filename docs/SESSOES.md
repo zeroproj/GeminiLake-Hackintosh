@@ -102,3 +102,17 @@ Resumo cronológico das conversas, decisões do usuário e trabalho feito. Compl
 - Usuário vai: bootar pelo pendrive (OpenCore salva panic do boot anterior, se houver) → "Macintosh HD" → esperar ~10 min.
 - Se estabilizar: culpado = recarregamento do AppleHDA; remover/ajustar `org.y13.audio` no sistema instalado e
   rever layout. Se continuar travando: ler o novo panic.
+
+### Resultado do teste 2
+- Boot pelo pendrive com AppleALC/GLKHdaMatch desligados: **macOS iniciou** (relato do usuário).
+- Panic do boot anterior (pendrive, áudio ligado) salvo em `panic-2019-07-01-161651.txt`: o mesmo
+  `freed zone element modified` em kalloc.80 (bit 0x100), uptime 71 s, AppleHDA descarregado em 61,3 s e
+  recarregado em 65,6 s → panic 6 s depois (vítima agora: AMFI/xpcproxy). 2 de 2 panics logo após o recarregamento
+  do AppleHDA → **causa = recarregamento do AppleHDA (daemon `org.y13.audio`) com AppleALC/GLKHdaMatch neste hardware.**
+  Áudio fica desligado até ser desenvolvido do zero.
+
+### Preparado para rodar no Mojave (decisão do usuário: daqui em diante trabalhar do macOS)
+- `scripts/mojave-pos-instalacao.sh` (sudo, no Mojave, pendrive montado): desliga `org.y13.audio`
+  (move o plist para `/Library/Y13/desativado/`), copia o config.plist do pendrive para a EFI do eMMC (backup
+  `config.plist.antes-sessao4` na ESP), coleta diagnóstico sanitizado em `logs/mojave-<data>/` no pendrive.
+- Pendrive: `install/config-internal.plist` igualado ao config do pendrive (backup `.antes-sessao4`).
