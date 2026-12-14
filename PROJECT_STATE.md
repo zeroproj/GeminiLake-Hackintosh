@@ -46,7 +46,7 @@ Diferenças: Wi-Fi (Y13: 3165), codec (Y13: ALC671), bateria (Y13 reporta em mW 
 ## Status por componente
 | Componente | Status |
 |---|---|
-| EFI debug (pendrive) | **Validado**: inicia o Mojave instalado no eMMC (sem áudio, sem PNLF). EFI do eMMC: pendente de atualização |
+| EFI debug (pendrive e eMMC) | **Validado**: o notebook inicia sozinho pelo eMMC (sessão 4, sem pendrive), estável >6 min, sem panic |
 | Gráficos/Metal | **Validado** (sessão 4): 'Intel HD Graphics KBL CRB' 0x87c0, Metal suportado, 1366x768 eDP. Brilho/PNLF: desligado (pisca) |
 | Teclado/Touchpad | **Parcial**: VoodooPS2Keyboard e VoodooI2CHID carregados; usuário usou o assistente inicial. Gestos/teclas Fn não testados |
 | Bateria | **Parcial**: SMCBatteryManager carrega; reporta 4000/4000 mAh, ciclo 0, 8,69 V — conferir se os valores mudam ao descarregar |
@@ -112,7 +112,8 @@ SMBIOS fica em `backups/smbios.local.plist` (fora do git; não publicar).
   byte a byte igual ao do pendrive. `install.sh` não instala mais o daemon de áudio (só com GLK_AUDIO_DAEMON=1).
 
 ## Próximas ações
-1. [usuário] Reiniciar o notebook SEM o pendrive: confirmar boot pelo eMMC (EFI interna nova).
+1. FEITO: boot sem pendrive pelo eMMC OK (PNLF pulado, áudio não injetado, sem panic, uptime 6 min).
+   Ver depois: crash de `mds_stores` (Spotlight, 15:02) e `shutdown_stall` no reinício (DiagnosticReports).
 2. Investigar patches crumb (Not Found) contra o kernel 18A391.
 3. Testar: bateria descarregando, BT pareado, touchpad/gestos, teclas Fn, USB (mapa), suspensão (esperado: não funciona).
 4. Áudio do zero (sem recarregar AppleHDA). 5. Brilho (PNLF pisca → patches E/F GLKFBPatch; `_Q06/_Q07`).

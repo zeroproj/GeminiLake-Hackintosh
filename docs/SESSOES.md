@@ -129,3 +129,6 @@ Resumo cronológico das conversas, decisões do usuário e trabalho feito. Compl
   (3) first-boot do Y13 nunca se apagava e rodava a cada boot. Os três corrigidos no notebook e na fonte
   (`build-efi.py`, `installer/key/install.sh`, `installer/key/firstboot.sh`, `install/` do pendrive).
 - Pendente: patches crumb "Not Found"; reboot sem pendrive.
+- Reinício pelo SSH (autorizado), sem pendrive: **boot pelo eMMC OK**, SSH de volta em ~150 s; log do OpenCore na ESP
+  confirma `Skipping add ACPI SSDT-PNLF.aml`, sem AppleALC/GLKHdaMatch; sem panic; estável após 6 min.
+  DiagnosticReports: `mds_stores` crash (Spotlight) e um `shutdown_stall` no reinício — a investigar.
