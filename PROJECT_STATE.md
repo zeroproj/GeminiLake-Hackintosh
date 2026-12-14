@@ -82,5 +82,7 @@ SMBIOS fica em `backups/smbios.local.plist` (fora do git; não publicar).
 1. [usuário] Concluir download do torrent e avisar.
 2. Rodar `bash scripts/extract-installer.sh installer/download/macOS_Mojave.dmg` → `installer/18A391/`.
 3. EFI debug já gerada (`python3 scripts/build-efi.py debug upstream/OpenCore-1.0.8/DEBUG`), ocvalidate OK.
-4. [autorização] Gravar pendrive (≥ 8 GB) com `sudo bash scripts/make-key-linux.sh installer/18A391 debug`.
+4. Pendrive etapa 1 FEITA (2026-12-14): sdb Phison 28,9 GB, MBR + FAT32 `GLKMOJAVE`, EFI debug (124 arquivos, sha256 conferido) + scripts.
+   Etapa 2 pendente (após download): `sudo bash scripts/add-installer-to-key.sh installer/18A391`.
+   Teste opcional antes: bootar o pendrive só para validar que o firmware inicia o OpenCore (picker + log).
 5. [autorização] Reiniciar e seguir `docs/primeiro-boot.md` (SSD externo USB será apagado).
