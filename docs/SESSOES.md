@@ -75,3 +75,22 @@ Resumo cronológico das conversas, decisões do usuário e trabalho feito. Compl
 - Backup: `EFI/OC/config.plist.antes-sem-pnlf` no pendrive. `SSDT-PNLF.aml` → Enabled=false. ocvalidate 1.0.8: OK.
 - Se parar de piscar: causa = controle de brilho via PNLF; instalar com brilho fixo e tratar depois.
 - Se continuar: suspeita nos patches E/F (backlight) do GLKFBPatch; próximo teste.
+
+## Sessão 4 — 2026-12-14 (Claude Code em outro Mac, pendrive montado; notebook já com Mojave no eMMC)
+
+### Relato do usuário
+- `install.sh` concluiu (log completo em `logs/sessao4/install.log`; dyld cache gerado na instalação: `dyld cache: 0`).
+- 1º boot pelo eMMC (sem pendrive): chegou numa tela e parou.
+- 2º boot pelo pendrive escolhendo "Macintosh HD": parou ao iniciar a parte gráfica (cursor do mouse visível).
+
+### Análise dos logs
+- `panic-2019-07-01-153737.txt` (salvo pelo OpenCore do pendrive; o panic é do 1º boot pelo eMMC; relógio do RTC voltou para 2019):
+  `a freed zone element has been modified in zone kalloc.80` (1 bit, 0x100, mudado em memória já liberada),
+  uptime ~292 s. Vítima na pilha: SMCBatteryManager → ACPI (só alocou memória; não é necessariamente o culpado).
+  **AppleHDA foi descarregado em 274,8 s e recarregado em 281,3 s**, 11 s antes do panic → é o daemon
+  `org.y13.audio` herdado do Y13 (recarrega AppleHDA para o AppleALC aplicar o layout). Hipótese principal:
+  uso-após-liberação no descarregamento do AppleHDA com codec ALC269VC/layout 6.
+- Patches de kernel "crumb cave" e "crumb nullguard_interrupt" dão **Not Found** em todos os boots (Recovery e sistema
+  instalado, kernel 18.0.0) — não estão sendo aplicados. Investigar depois (comparar Find com o kernel 18A391).
+- EFI do eMMC foi copiada de `install/config-internal.plist`, que ainda tem **SSDT-PNLF ativado** (o config do pendrive tem desativado).
+- Do 2º boot (pendrive) ainda não há panic salvo: o OpenCore só grava o panic no boot seguinte.
