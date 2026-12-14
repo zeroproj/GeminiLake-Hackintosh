@@ -152,7 +152,8 @@ chmod 755 "$T/Library/Y13/firstboot.sh"; chown root:wheel "$T/Library/Y13/firstb
 chmod 644 "$T/Library/LaunchDaemons/org.y13.firstboot.plist"
 # Audio (Realtek ALC671 on the HDA controller): the EFI side is EFI/OC/Kexts/GLKHdaMatch.kext, this is the other half,
 # a LaunchDaemon that reloads AppleHDA at each start so AppleALC applies its layout. It stays installed.
-if [ -d "$I/audio" ]; then
+# Sessão 4: daemon de áudio DESATIVADO neste notebook (recarregar o AppleHDA causava panic). Para reativar: GLK_AUDIO_DAEMON=1.
+if [ "${GLK_AUDIO_DAEMON:-0}" = 1 ] && [ -d "$I/audio" ]; then
   mkdir -p "$T/Library/Y13" \
     && cp "$I/audio/y13-audio.sh" "$T/Library/Y13/y13-audio.sh" \
     && cp "$I/audio/org.y13.audio.plist" "$T/Library/LaunchDaemons/" || die "cannot install the audio daemon"

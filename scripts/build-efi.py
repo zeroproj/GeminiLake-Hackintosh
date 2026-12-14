@@ -10,6 +10,7 @@ Saída: EFI/<perfil>/EFI (fora do git) + EFI/<perfil>/config.sanitized.plist (no
 """
 import os, plistlib, shutil, subprocess, sys, uuid
 
+SUF = '.linux' if sys.platform.startswith('linux') else ''   # macOS: binários sem sufixo
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 Y13 = os.path.join(ROOT, 'upstream', 'mojave-unowhy-y13')
 profile, ocdir = sys.argv[1], sys.argv[2]
@@ -44,6 +45,10 @@ cfg['ACPI']['Add'] = [a for a in cfg['ACPI']['Add'] if a['Path'] != 'SSDT-BATT.a
 for p in cfg['ACPI']['Patch']:
     if 'SSDT-BATT' in p.get('Comment', ''):
         p['Enabled'] = False
+# SSDT-PNLF desligado (sessão 3): com ele a luz de fundo apagava/voltava em ciclo na tela gráfica.
+for a in cfg['ACPI']['Add']:
+    if a['Path'] == 'SSDT-PNLF.aml':
+        a['Enabled'] = False
 
 # Comentário do Y13 com acento ("sélecteur") reprovado pelo ocvalidate 1.0.8 (só ASCII).
 for d in cfg['UEFI']['Drivers']:
@@ -82,6 +87,11 @@ cfg['Kernel']['Quirks']['XhciPortLimit'] = False
 # Candidato inicial (AppleALC 1.9.8: 6 = 'Mirone Laptop patch ALC269-VC v1'); próximos: 7, 8, 66, 24.
 # Testar outros via boot-arg alcid=<n> sem regerar a EFI.
 cfg['DeviceProperties']['Add']['PciRoot(0x0)/Pci(0xE,0x0)']['layout-id'] = (6).to_bytes(4, 'little')
+# Sessão 4: áudio DESLIGADO. Com AppleALC + GLKHdaMatch e o daemon do Y13 que recarrega o AppleHDA, 2 de 2 boots
+# deram panic "freed zone element modified" 6-11 s após a recarga. Áudio será refeito do zero.
+for k in cfg['Kernel']['Add']:
+    if k['BundlePath'] in ('AppleALC.kext', 'GLKHdaMatch.kext'):
+        k['Enabled'] = False
 
 # ---------- 5. Boot-args / Debug / Picker ----------
 nv = cfg['NVRAM']['Add']['7C436110-AB2A-4BBB-A880-FE41995C9F82']
@@ -101,7 +111,7 @@ cfg['Misc']['Boot'].update(LauncherOption='Disabled', LauncherPath='Default')
 model = cfg['PlatformInfo']['Generic']['SystemProductName']
 smb_path = os.path.join(ROOT, 'backups', 'smbios.local.plist')
 if not os.path.exists(smb_path):
-    ms = os.path.join(UTIL, 'macserial', 'macserial.linux')
+    ms = os.path.join(UTIL, 'macserial', 'macserial' + SUF)
     os.chmod(ms, 0o755)
     line = subprocess.run([ms, '-m', model, '-g', '-n', '1'], capture_output=True, text=True, check=True).stdout
     serial, mlb = [s.strip() for s in line.strip().split('|')]
@@ -117,7 +127,7 @@ plistlib.dump(cfg, open(os.path.join(out, 'OC', 'config.plist'), 'wb'), sort_key
 plistlib.dump(sanitized, open(os.path.join(ROOT, 'EFI', profile, 'config.sanitized.plist'), 'wb'), sort_keys=False)
 
 # ---------- 7. ocvalidate da mesma versão ----------
-ocv = os.path.join(UTIL, 'ocvalidate', 'ocvalidate.linux')
+ocv = os.path.join(UTIL, 'ocvalidate', 'ocvalidate' + SUF)
 os.chmod(ocv, 0o755)
 r = subprocess.run([ocv, os.path.join(out, 'OC', 'config.plist')], capture_output=True, text=True)
 print(r.stdout.strip() or r.stderr.strip())

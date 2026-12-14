@@ -26,7 +26,7 @@
 				<key>Comment</key>
 				<string>Backlight (GFX0)</string>
 				<key>Enabled</key>
-				<true/>
+				<false/>
 				<key>Path</key>
 				<string>SSDT-PNLF.aml</string>
 			</dict>
@@ -628,7 +628,7 @@
 				<key>Comment</key>
 				<string>AppleALC.kext</string>
 				<key>Enabled</key>
-				<true/>
+				<false/>
 				<key>ExecutablePath</key>
 				<string>Contents/MacOS/AppleALC</string>
 				<key>MaxKernel</key>
@@ -646,7 +646,7 @@
 				<key>Comment</key>
 				<string>HDA controller id translation (Gemini Lake 3198 -&gt; A170)</string>
 				<key>Enabled</key>
-				<true/>
+				<false/>
 				<key>ExecutablePath</key>
 				<string></string>
 				<key>MaxKernel</key>

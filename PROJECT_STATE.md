@@ -47,10 +47,10 @@ Diferenças: Wi-Fi (Y13: 3165), codec (Y13: ALC671), bateria (Y13 reporta em mW 
 | Componente | Status |
 |---|---|
 | EFI debug (pendrive) | **Validado**: inicia o Mojave instalado no eMMC (sem áudio, sem PNLF). EFI do eMMC: pendente de atualização |
-| Gráficos/Metal | Não testado (alta probabilidade: mesma GPU do Y13) |
-| Teclado/Touchpad | Não testado |
-| Bateria | Não testado |
-| Wi-Fi AC9560 / BT | Não testado |
+| Gráficos/Metal | **Validado** (sessão 4): 'Intel HD Graphics KBL CRB' 0x87c0, Metal suportado, 1366x768 eDP. Brilho/PNLF: desligado (pisca) |
+| Teclado/Touchpad | **Parcial**: VoodooPS2Keyboard e VoodooI2CHID carregados; usuário usou o assistente inicial. Gestos/teclas Fn não testados |
+| Bateria | **Parcial**: SMCBatteryManager carrega; reporta 4000/4000 mAh, ciclo 0, 8,69 V — conferir se os valores mudam ao descarregar |
+| Wi-Fi AC9560 / BT | **Wi-Fi validado** (AirportItlwm 2.3.0, conectado, usado para SSH). **BT parcial**: firmware carregado, ligado (0x8087:0x0aaa); pareamento não testado |
 | Áudio | **Bloqueado**: recarregar AppleHDA (daemon do Y13) causa panic; AppleALC/GLKHdaMatch desligados |
 | USB | Não testado (sem mapa) |
 | eMMC (EmeraldSDHC alpha) | **Parcial**: instalação e boot pelo eMMC funcionam; desempenho/estabilidade não medidos |
@@ -101,17 +101,22 @@ SMBIOS fica em `backups/smbios.local.plist` (fora do git; não publicar).
   descarregar/recarregar o AppleHDA. Com AppleALC + GLKHdaMatch desligados (pendrive): **macOS inicia**.
 - Pendrive: SSDT-PNLF, AppleALC e GLKHdaMatch desligados (backups `config.plist.antes-sem-pnlf`, `.antes-sem-audio`);
   `install/config-internal.plist` igual a ele.
-- EFI do eMMC ainda com áudio + PNLF ligados → **bootar pelo pendrive** até rodar `scripts/mojave-pos-instalacao.sh` no Mojave.
+- `scripts/mojave-pos-instalacao.sh` rodado via SSH: daemon de áudio desligado, EFI do eMMC = config do pendrive
+  (backup na ESP `EFI/OC/config.plist.antes-sessao4`), diagnóstico em `logs/mojave-20261214-151852/`.
+- Bug herdado do Y13: o first-boot nunca se apagava (o `launchctl unload` matava o script antes do `rm`) e rodava a
+  cada boot → plist movido para `/Library/Y13/desativado/`; `installer/key/firstboot.sh` corrigido.
+- Trabalho agora pelo Mac M3 via SSH (Claude Code exige macOS 13+); git na cópia `~/GeminiLake-Hackintosh` do Mac,
+  espelhada com rsync no pendrive (montado no notebook). Regra do usuário: tudo também no pendrive.
 - Patches "crumb cave"/"crumb nullguard_interrupt": Not Found em todos os boots (não aplicados) — investigar.
-- `scripts/build-efi.py` ainda gera PNLF/AppleALC/GLKHdaMatch ligados — ajustar antes de regerar a EFI.
+- `scripts/build-efi.py` alinhado (PNLF, AppleALC, GLKHdaMatch desligados; roda também no macOS): config gerado é
+  byte a byte igual ao do pendrive. `install.sh` não instala mais o daemon de áudio (só com GLK_AUDIO_DAEMON=1).
 
 ## Próximas ações
-1. [usuário, no Mojave] `sudo bash /Volumes/GLKMOJAVE/GeminiLake-Hackintosh/scripts/mojave-pos-instalacao.sh`,
-   depois reiniciar SEM o pendrive (testa boot pelo eMMC). Trazer `logs/mojave-<data>/`.
-2. Com o diagnóstico: classificar gráficos/Metal, teclado/touchpad, Wi-Fi/BT, bateria, USB, eMMC, brilho.
-3. Áudio: desenvolver do zero (sem recarregar AppleHDA; testar layout/abordagem sem o daemon do Y13).
-4. Brilho: PNLF desligado → investigar pisca-pisca (patches E/F do GLKFBPatch) e teclas `_Q06/_Q07`.
-5. Investigar Find dos patches crumb vs kernel 18A391; alinhar `build-efi.py` com o config atual; perfil release.
+1. [usuário] Reiniciar o notebook SEM o pendrive: confirmar boot pelo eMMC (EFI interna nova).
+2. Investigar patches crumb (Not Found) contra o kernel 18A391.
+3. Testar: bateria descarregando, BT pareado, touchpad/gestos, teclas Fn, USB (mapa), suspensão (esperado: não funciona).
+4. Áudio do zero (sem recarregar AppleHDA). 5. Brilho (PNLF pisca → patches E/F GLKFBPatch; `_Q06/_Q07`).
+6. Fuso horário do Mojave está em PST (logs em -0800): ajustar em Preferências → Data e Hora.
 
 ## Histórico das próximas ações (sessões 1-3)
 1. FEITO (sessão 2): instalador extraído e verificado (18A391), pendrive completo, SHA256 do InstallESD/BaseSystem

@@ -18,8 +18,8 @@ mkdir -p "$OUT"
 LOG="$OUT/pos-instalacao.log"
 say() { echo "$*" | tee -a "$LOG"; }
 # remove seriais, UUIDs de hardware e MACs do que for salvo
-san() { sed -E -e 's/(Serial Number[^:]*: ).*/\1<removido>/I' -e 's/(Hardware UUID: ).*/\1<removido>/' \
-  -e 's/(Provisioning UDID: ).*/\1<removido>/' -e 's/([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}/<mac>/g' \
+san() { sed -E -e 's/([Ss]erial [Nn]umber[^:]*: ).*/\1<removido>/' -e 's/(Hardware UUID: ).*/\1<removido>/' \
+  -e 's/(Provisioning UDID: ).*/\1<removido>/' -e 's/([0-9a-fA-F]{2}[:-]){5}[0-9a-fA-F]{2}/<mac>/g' \
   -e 's/("IOPlatformSerialNumber" = ).*/\1<removido>/' -e 's/("IOPlatformUUID" = ).*/\1<removido>/'; }
 
 say "=== pós-instalação 1 — $(date)"

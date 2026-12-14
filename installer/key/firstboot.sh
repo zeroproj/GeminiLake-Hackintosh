@@ -15,7 +15,8 @@ done
 rm -rf "/macOS Install Data" /.y13
 echo "after clean-up: $(ls -d "/macOS Install Data" /.y13 2>&1 | tr '\n' ' ')"
 echo "boot.efi: $(ls -l /System/Library/CoreServices/boot.efi 2>&1)"; echo "bless: $(bless --getBoot 2>&1)"
-# Done: remove ourselves.
-launchctl unload /Library/LaunchDaemons/org.y13.firstboot.plist 2>/dev/null
+# Done: remove ourselves. Apagar o plist ANTES do unload: o unload encerra este próprio script
+# (no Y13 original o rm nunca rodava e o first-boot repetia a cada boot — visto na sessão 4).
 rm -f /Library/LaunchDaemons/org.y13.firstboot.plist
 echo "first boot done"
+launchctl remove org.y13.firstboot 2>/dev/null

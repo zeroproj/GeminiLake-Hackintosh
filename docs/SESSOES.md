@@ -116,3 +116,16 @@ Resumo cronológico das conversas, decisões do usuário e trabalho feito. Compl
   (move o plist para `/Library/Y13/desativado/`), copia o config.plist do pendrive para a EFI do eMMC (backup
   `config.plist.antes-sessao4` na ESP), coleta diagnóstico sanitizado em `logs/mojave-<data>/` no pendrive.
 - Pendrive: `install/config-internal.plist` igualado ao config do pendrive (backup `.antes-sessao4`).
+
+### Trabalho pelo SSH (decisão do usuário)
+- Claude Code não roda no Mojave (requisito oficial: macOS 13+). Usuário optou por SSH com usuário/senha (sem chave;
+  senha NÃO registrada). Wi-Fi do notebook funcionou → conexão OK. `git` não funciona no Mojave (sem CLT): cópia de
+  trabalho em `~/GeminiLake-Hackintosh` no Mac M3, espelhada com rsync no pendrive. **Regra do usuário: tudo que for feito
+  vai também para o pendrive.**
+- `mojave-pos-instalacao.sh` rodado: daemon de áudio desligado; config do pendrive copiado para a EFI do eMMC; diagnóstico
+  coletado. Correções no script: `sed` do Mojave não aceita a flag `I`; MAC com hífen (Bluetooth) não era filtrado.
+- Diagnóstico: Metal OK (KBL CRB 0x87c0), Wi-Fi conectado, BT com firmware carregado, bateria 4000/4000 mAh ciclo 0.
+- "O que estava errado na instalação": (1) daemon de áudio do Y13 → panic; (2) EFI interna feita com PNLF+áudio ligados;
+  (3) first-boot do Y13 nunca se apagava e rodava a cada boot. Os três corrigidos no notebook e na fonte
+  (`build-efi.py`, `installer/key/install.sh`, `installer/key/firstboot.sh`, `install/` do pendrive).
+- Pendente: patches crumb "Not Found"; reboot sem pendrive.
