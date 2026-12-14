@@ -140,3 +140,13 @@ Resumo cronológico das conversas, decisões do usuário e trabalho feito. Compl
   Próximo: SMCBatteryManager DEBUG + `-vsmcdbg` para ver os valores crus do _BST.
 - Tela apagada não volta (limitação documentada do GLKFBPatch; também no Y13). Contorno aplicado:
   `pmset -a displaysleep 0 sleep 0 powernap 0 hibernatemode 0 standby 0 autopoweroff 0` (antes salvo em `logs/pmset-antes-*.txt`).
+- Teste com kexts DEBUG (autorizado; `scripts/efi-bateria-debug.sh on`, backup RELEASE em `EFI/backup-bateria-release/` na ESP;
+  desfazer com `off`). Logs do SMCBatteryManager saem no `dmesg` (não no `log show`): detecta certo ADP1/BAT0
+  ("battery 0 discharging", externalPowerConnected 0), mas não imprime os valores crus do _BST.
+- **Achado principal (powerd, `pmset -g log`)**: a cada desconexão aparece `BatteryHealth Warning level: 3 time: -1 cap: 0`
+  — o powerd vê **capacidade 0** por um instante e liga o aviso Final, que só some no próximo refresh completo (~2,5 min,
+  `Warning level: 1 cap: 4000`). Nem toda desconexão gera o "cap: 0" (no boot DEBUG não apareceu).
+  Hipóteses: leitura transitória do EC (B1RC/B1FC = 0) logo após `_QA0`/Notify, ou bit 2 (crítico) em B1ST.
+- "(no estimate)": continua sem estimativa após >2 min (PostDischargeWaitSeconds=120) com AvgTimeToEmpty=480 no ioreg;
+  o powerd não recebeu novos eventos da bateria depois da troca de fonte. Gravação longa (15 min) em andamento.
+- Próximo passo provável: instrumentar o _BST/_BIF (ACPIDebug ou SSDT que guarda o último valor válido) para ver o cru.
