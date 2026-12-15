@@ -102,11 +102,19 @@ for p in cfg['Kernel']['Patch']:
 # Candidato inicial (AppleALC 1.9.8: 6 = 'Mirone Laptop patch ALC269-VC v1'); próximos: 7, 8, 66, 24.
 # Testar outros via boot-arg alcid=<n> sem regerar a EFI.
 cfg['DeviceProperties']['Add']['PciRoot(0x0)/Pci(0xE,0x0)']['layout-id'] = (6).to_bytes(4, 'little')
-# Sessão 4: áudio DESLIGADO. Com AppleALC + GLKHdaMatch e o daemon do Y13 que recarrega o AppleHDA, 2 de 2 boots
-# deram panic "freed zone element modified" 6-11 s após a recarga. Áudio será refeito do zero.
+# Sessão 4: o daemon do Y13 que recarrega o AppleHDA continua FORA (2 de 2 boots com panic "freed zone element
+# modified" 6-11 s após a recarga). AppleALC + GLKHdaMatch ligados, SEM recarga: o AppleALC só entrega o layout se
+# o Lilu estiver ativo antes do IOHDAFamily carregar (senão o 1º kext visto é o AppleHDA, ele só faz grabControllers
+# e nunca grabCodecs). Com Lilu/AppleALC DEBUG + -liludbg -alcdbg o boot atrasa o suficiente: 3 de 3 boots com som
+# (alto-falante, fone e microfone). Contorno de tempo, não correção definitiva.
+KX = os.path.join(ROOT, 'upstream', 'kexts-oficiais', 'x')
+for name, src in (('AppleALC', 'AppleALC-1.9.8-DEBUG'), ('Lilu', 'Lilu-1.7.2-DEBUG')):
+    dst = os.path.join(out, 'OC', 'Kexts', name + '.kext')
+    shutil.rmtree(dst)
+    shutil.copytree(os.path.join(KX, src, name + '.kext'), dst)
 for k in cfg['Kernel']['Add']:
     if k['BundlePath'] in ('AppleALC.kext', 'GLKHdaMatch.kext'):
-        k['Enabled'] = False
+        k['Enabled'] = True
 
 # ---------- 5. Boot-args / Debug / Picker ----------
 nv = cfg['NVRAM']['Add']['7C436110-AB2A-4BBB-A880-FE41995C9F82']
@@ -119,7 +127,7 @@ if profile == 'debug':
 else:
     cfg['Misc']['Debug'].update(AppleDebug=False, Target=3)
     cfg['Misc']['Boot'].update(ShowPicker=True, Timeout=5, HideAuxiliary=True)
-args += [a for a in ('-igfxblr',) if a not in args]
+args += [a for a in ('-igfxblr', '-liludbg', '-alcdbg') if a not in args]   # -liludbg/-alcdbg: som (ver seção 4)
 nv['boot-args'] = ' '.join(args)
 cfg['Misc']['Boot'].update(LauncherOption='Disabled', LauncherPath='Default')
 

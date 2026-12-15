@@ -176,3 +176,177 @@ Resumo cronológico das conversas, decisões do usuário e trabalho feito. Compl
   Usuário confirmou: sem pisca-pisca, controle de brilho funciona. `build-efi.py` atualizado (PNLF ligado, `-igfxblr`,
   `max-backlight-freq`); config gerado gravado na ESP (backups `config.plist.antes-*` na ESP).
 - Boot automático: perfil debug passou de Timeout=0 (esperava Enter) para 5 s (pedido do usuário).
+- **Som resolvido sem recarregar o AppleHDA** (autorizado, vários reinícios). Logs em `logs/som/`.
+  Teste A (AppleALC + GLKHdaMatch ligados, kexts RELEASE): AppleHDA recebe o layout padrão (15073 B), sem som.
+  Com Lilu/AppleALC DEBUG + `-alcdbg -liludbgall`: AppleALC entrega o layout 6 (1606 B) e o som aparece.
+  Causa (log + código `kern_alc.cpp` 1.9.8): o AppleALC só procura o codec se vir o IOHDAFamily/AppleHDAController
+  carregarem ANTES do AppleHDA. Quando o Lilu ativa tarde ("processing already loaded kexts"), o 1º kext visto é o
+  AppleHDA: `processKext` só faz `grabControllers` (já com o device-id traduzido 3198→A170 pelo
+  HwFactoryPrefixTranslation do GLKHdaMatch) e nunca `grabCodecs` → sem rota de recursos → layout padrão.
+  É o mesmo motivo do daemon do Y13 recarregar o AppleHDA. Testes: DEBUG sem flags → falha; só `-alcdbg` → falha;
+  `-liludbg -alcdbg` → **3 de 3 boots com som** (18:08, 18:19, 18:30): alto-falante, fone e microfone internos
+  (o microfone não funcionava no Y13). `build-efi.py`: AppleALC/Lilu DEBUG, AppleALC + GLKHdaMatch ligados,
+  `-liludbg -alcdbg`. É contorno de tempo; correção definitiva fica para depois.
+- Lilu/AppleALC DEBUG com `-liludbgall` deixam o boot ~2 min mais lento (log no console `-v`).
+- **Tela preta no boot (novo, em investigação):** desde que o AppleALC foi ligado, em vários boots a tela de login
+  fica pronta (loginwindow `dtDisplayTransitionComplete`) mas o painel fica preto por minutos; mudar o brilho pelo
+  SSH (ferramenta `brilho`, IOKit, compilada no Mac M3 para x86_64) não acendeu. A tela acendeu sozinha em 2 boots e,
+  num terceiro, no instante em que o desligamento começou. `-glkfbdiag` (`logs/tela/`): DBUF/PWR_WELL/DDI_A/PLANE/
+  PIPECONF/PP todos ligados de 2 a 300 s; FREQ1 = 0x07ED3400 (resto KBL do boot anterior) até 45 s, corrigido para
+  96000 aos 60 s pelo `-igfxblr`; DUTY1 = 96000 (= FREQ, brilho 100%). Muitas alternâncias `setPowerWellState`
+  ON/OFF aos ~62 s. Sem conclusão; próximo: anotar a hora em que a tela acende e comparar com a trace.
+- `shutdown_stall` (11 relatórios hoje; `logs/tela/stall/`, convertido com `spindump -i`): restavam só imagent,
+  UserEventAgent, securityd, diskarbitrationd — nenhum driver aparece. A demora longa deve estar na fase de
+  desligamento dos drivers (não coberta pelo relatório).
+- Item 10 (tela que não volta / suspensão): `upstream/GLKFBPatch/docs/framebuffer.md` — no despertar o caminho
+  completo `initDisplayEngine` do KBL roda de novo e grava valores que o GLK rejeita; precisa portar a sequência de
+  inicialização de vídeo do GLK (i915 `bxt_display_core_init`). Primeiro passo planejado: apagar só a tela pelo SSH
+  com `-glkfbdiag` (trace de `clientNotify` DORT/REVEIL) e ver qual etapa quebra.
+- **Apagar só a tela funciona** (autorizado). Teste com `-glkfbdiag` (`logs/tela/sono2/`): `pmset displaysleepnow`
+  às 19:12:08 (t≈90 s do FB) → PP_CONTROL 2, PP_STATUS 0, DDI_A/PLANE/PIPECONF e BLC_PWM_CTL1/FREQ1/DUTY1 todos 0;
+  `caffeinate -u` às 19:12:29 → tudo restaurado igual a antes (BLC 80000000/96000/96000, PP_STATUS 80000008).
+  Visual (tela acesa): apagou às 19:20:38 e voltou às 19:20:58 com imagem normal (usuário confirmou). Diferente do
+  que o GLKFBPatch documenta para o Y13; resta testar a suspensão completa (tampa). `pmset -a displaysleep 10`
+  configurado (antes 0; `logs/pmset-antes-displaysleep.txt`).
+- **Suspensão completa (item 10), 2 testes** (autorizados; `logs/tela/suspensao1/`, `suspensao2/`). `pmset sleepnow`
+  → entra em S3, DarkWake por "LID0 XHC" e, com tecla, FullWake ("Display is turned on"), mas **tela preta**.
+  Antes de suspender: PWR_WELL_CTL2 7003000c, CDCLK_CTL 0030027a, DDI_A/PLANE/PIPECONF/PP ligados. Depois (DarkWake):
+  PWR_WELL_CTL2 **50000000** (pedidos de energia do vídeo desligados), CDCLK_CTL **00300278** (reprogramado pelo
+  driver KBL), DDI_A 00000081, plano/pipe/painel/backlight desligados. As janelas do `-glkfbdiag` (até 300 s)
+  terminaram antes do FullWake nos dois testes: falta o estado DEPOIS do despertar completo → precisa de dump sob
+  demanda. Depois da suspensão com falha o reinício pelo SSH travou (~10 min, desligamento forçado pelo usuário).
+  Usuário observou: na tela preta do boot a luz de fundo fica ACESA sem imagem (descarta hipótese do brilho 100%).
+- Sessão encerrada a pedido do usuário; suspensão adiada. Próximas ações em `PROJECT_STATE.md`.
+- **Tela preta no boot: não é o AppleALC** (autorizado). Boot com AppleALC + GLKHdaMatch desligados e sem
+  `-glkfbdiag` (config salvo em `config.plist.antes-teste-sem-som` na ESP): tela preta do mesmo jeito.
+  **Correlação forte com o `kextcache`** (`logs/tela/kextcache/`): em quase todo boot o kextd roda
+  `kextcache -F -system-prelinked-kernel`, que leva 6-8 min (≈1000 `SecTrustEvaluate` com falha
+  "TemporalValidity": certificados de assinatura de 2018 fora da validade na data atual). A tela acende quando ele
+  termina: boot 18:08 → fim ~18:17; 19:09 → 19:18:49 (tela ~19:17); 20:24 → 20:33:59 (tela ~20:33). Boots com
+  kextcache instantâneo (16:48, 17:16) tiveram a tela normal. A hipótese "reiniciei antes de ele terminar" caiu:
+  com o cache pronto (20:33:59) e sem mudar a EFI, o boot seguinte (20:38) rodou o kextcache de novo
+  (20:40:13 → 20:47:19, sem criar prelinked novo). Falta saber por que o kextd o dispara sempre (suspeita: kexts
+  injetados pelo OpenCore) e se a demora vem das falhas de certificado (testar SIP parcial `csr-active-config`
+  01000000 num boot, ou acertar a validação). **Som desligado no momento** (só para o teste).
+- **SIP parcial não acelera o kextcache** (autorizado; `logs/tela/sip-parcial/`). `csr-active-config` 01000000
+  (Kext Signing: disabled confirmado por `csrutil status`) + som religado: boot 20:51:53, login pronto 20:55:08,
+  kextcache até 21:01:47 (~7 min), 2562 falhas TemporalValidity — igual ou pior. Som OK (layout 1606 B, alto-falante e
+  microfone). Config da ESP voltou para `csr-active-config` 00000000 (vale no próximo boot; sem reinício).
+  Próximas hipóteses: descobrir por que o kextd dispara o kextcache em todo boot; a data atual invalidar os
+  certificados de 2018 (teste possível: boot com a data do sistema anterior à expiração, só para medir).
+- **Causa provável da tela preta no boot encontrada (só leitura, sem mudanças).**
+  - 49 kexts carregados vieram do **disco**, não do kernelcache (`OSBundlePrelinked` = falso, ferramenta
+    `kinfo`). Entre eles: AppleIntelKBLGraphicsFramebuffer, AppleIntelKBLGraphics, IOAcceleratorFamily2, AGPM,
+    AppleBacklight, AppleHDA e triggers.
+  - Os mesmos kexts **estão** no prelinkedkernel do disco (descompactado no Mac: 286 kexts).
+  - XNU 4903 (`OSKext.cpp`): quando o registro do IOKit fica quieto, `considerUnloads()` agenda em **60 s** um
+    `flushNonloadedKexts(true)`, que descarta os kexts do cache ainda não carregados. Aqui o espaço de usuário
+    demora (distnoted aos 61 s; kextd às 20:53:04, ~71 s; personalidades às 20:53:18). Os drivers de vídeo são
+    pedidos depois do descarte, então o kextd os carrega do disco, um a um e devagar (framebuffer 20:53:32,
+    acelerador 20:54:07, AGPM 20:54:22; "kextd stall (60s): AGPMEnabler, IGPU").
+  - `considerRebuildOfPrelinkedKernel` vê kext carregado do disco ("com.apple.kext.triggers triggered rebuild")
+    e manda o kextd rodar `kextcache -F` (baixa prioridade, ~7 min). A tela acende quando ele acaba.
+  - `boot-kernelcache-adler32` = 0 (efeito do OpenCore; não é o gatilho).
+  - Correção proposta, **não aplicada**: patch de kernel no OpenCore trocando o atraso fixo de 60 s
+    (`movabs rbx, 0xDF8475800` em `OSKext::considerUnloads`, único no kernel e no prelinkedkernel) por 600 s.
+    Find `SLsAWEf4DQAAAA==`, Replace `SLsAcMmyiwAAAA==`, kernel 18.x.
+- **Patch 60 s → 600 s aplicado na ESP interna (autorizado) e testado** (`logs/tela/unload-delay/`).
+  - Boot 23:18:56. OC: "Kernel patcher result 19 ... Success".
+  - Todos os 157 kexts vieram do cache; nenhum do disco. Nenhum `considerRebuild` e nenhum `kextcache`.
+  - Framebuffer KBL carregado às 23:20:28; login pronto (dtDisplayTransitionComplete) às 23:21:10, ~2 min.
+  - **Mas a tela continuou preta** (backlight aceso, sem imagem; relato do usuário). O boot ficou bem mais rápido,
+    porém a tela preta tem outra causa: o driver de vídeo não liga a imagem no primeiro acendimento. Antes, a tela
+    acendia perto do fim do kextcache, provavelmente por coincidência com outro evento.
+  - Backup: `config.plist.antes-unload-delay`.
+- **Efeitos colaterais do patch 600 s.**
+  - **Som parou.** O Lilu só inicializa no `PE_initialize_console(kPEEnableScreen)`, junto com o vídeo, quando o kextd
+    manda as personalidades (~23:20:27). Com o cache intacto, o IOHDAFamily e o AppleHDAController carregam do cache
+    antes disso (a personalidade do GLKHdaMatch já está no cache), e o AppleALC só vê o AppleHDA (23:20:34). Resultado:
+    `grabControllers` sem `grabCodecs` e nenhum dispositivo de áudio. O contorno de tempo antigo dependia de esses
+    kexts virem do disco depois do Lilu.
+  - **Tela preta ≠ kextcache.** Com o login pronto, dois ciclos `pmset displaysleepnow` + `caffeinate -u`:
+    no 2º (23:29:00) a imagem apareceu (confirmado pelo usuário). O framebuffer não liga a imagem no primeiro
+    acendimento; um ciclo apagar/acender corrige.
+- **Contorno da tela preta instalado no Mojave (caminho 1, autorizado; sem reinício ainda).**
+  - `scripts/mojave/glk-tela-boot.sh` → `/usr/local/libexec/`; `org.geminilake.telaboot.plist` → `/Library/LaunchDaemons/`.
+  - No boot, espera `loginwindow` + `WindowServer`, aguarda 20 s e faz 2 ciclos `pmset displaysleepnow` / `caffeinate -u`.
+    Log em `/var/log/glk-tela-boot.log`.
+  - Para remover: apagar os dois arquivos.
+- **Ajustes do contorno da tela.**
+  - Bug: a função `log` do script escondia `/usr/bin/log`; corrigido.
+  - Ciclos 8 s após a tela de login pronta (00:07:20) **não** trouxeram a imagem. Ciclos ~30 s ou mais depois
+    (23:54, 00:10) trouxeram (confirmado pelo usuário).
+  - Script agora espera 45 s e faz o 2º ciclo 40 s depois do 1º.
+- **Volta ao estado com som (autorizado).** ESP interna: `config.plist.antes-unload-delay` restaurada (sem o patch de
+  600 s; a versão com patch foi guardada em `config.plist.com-patch-600s`) e SIP desativado a pedido do usuário
+  (`csr-active-config` FF030000). Boot 02:02:08: login pronto 02:05:40, ciclos da tela 02:06:25 e 02:07:16, **som OK**
+  (Internal Speakers/Microphone), kextcache rodando de novo. Script da tela mantido.
+- **15/12, boot da manhã: "ligou normal" (usuário).** Boot 08:57:57, login pronto 09:01:18, ciclos do script 09:02:03
+  e 09:02:54, kextcache 09:00:35 → 09:07:32, som OK. A imagem veio antes do fim do kextcache, o que indica que foi
+  o script que a trouxe.
+- **Contorno da tela não é confiável.** Boot 09:22:24 (sem patch, com kextcache): os ciclos do script em 09:26:24 e
+  09:27:15 **não** trouxeram a imagem. Ciclo manual às 09:29:12 (10 s apagada) trouxe, com o kextcache ainda
+  rodando, então não foi o fim do kextcache. Sem padrão claro de tempo (sucessos com 2,5 a 7 min de boot, falhas com
+  2,4 a 5 min). Próximo passo: sysctl no GLKFBPatch para despejar os registradores de vídeo sob demanda e comparar
+  tela preta × imagem (serve também para a suspensão).
+- **15/12: pasta do projeto apagada por engano no Mac (Lixeira também esvaziada).** Restaurada a partir da cópia
+  `git archive` de 0b95979 montada para a revisão do MiniMax, mais a nota de 86d7457. Faltam: histórico do git,
+  `upstream/` (exceto `GLKFBPatch/src` e `docs`), logs, `dmidecode.txt`, EDID e SMBIOS local. Recuperar do pendrive
+  (7dbf61c) quando ele for reconhecido no Mac. Os arquivos `/var/log/glkfb-*` dos boots de 14/12 seguem no notebook.
+- **Revisão do MiniMax M3:** `docs/revisao-minimax-2026-12-15.md`. Pontos úteis: usar o próprio `-glkfbdiag`
+  (VIVANT/FIGE, `shot`, trace antes e depois do ciclo DORT/REVEIL); `-glkfbpreempt` está fora da lista
+  recomendada do GLKFBPatch (preempção ligada; hipótese de GPU travando no 1º desenho); consertar o AppleALC
+  (procurar codec já publicado); gerador defasado. Erro dele: o relógio está certo (dez/2026); quem venceu foram
+  os certificados.
+- **Boot de diagnóstico 1** (`msgbuf` ignorado pelo kernel RELEASE: `kern.msgbuf` = 16384). Log mostra
+  "IGPU: stalling for module" e "HDEF: stalling for module" só depois de "Switching to late startup (user-space)
+  kext loading policy" (~85 s).
+- **Boot de diagnóstico 2, sem `-liludbg -alcdbg` (09:49:44): login pronto às 09:50:35 (51 s).** kextd às
+  09:50:10, framebuffer `start` às 09:50:12, nenhum kextcache, sem som (esperado). **A lentidão do boot era a
+  depuração do Lilu (`-liludbg`)**: o espaço de usuário demorava ~70 s, os kexts passavam do descarte de 60 s e
+  vinham do disco, disparando o kextcache.
+- **Boot de diagnóstico 3, com `-glkfbdiag` (09:53:32), tela preta.** As 2 piscadas do script (09:55:07 e 09:56:07)
+  e 1 ciclo manual (09:57, 10 s apagada) não trouxeram imagem; um 2º ciclo manual (09:58, 20 s apagada) trouxe.
+  Arquivos: `logs/tela/diag-boot3/glkfb/`. **O hardware de vídeo está idêntico com tela preta e com imagem:**
+  pipe varrendo (VIVANT), plano ligado (84000400), DDI, painel (PP 80000008), luz de fundo e power well iguais em
+  t=180 (preta) e t=300 (com imagem). O endereço do plano alterna entre 409a0000 e 40dc0000 o tempo todo (o
+  WindowServer troca de buffer normalmente, mesmo com a tela preta). Conclusão: o problema **não** é o display
+  engine nem o link; é o **conteúdo** dos buffers (os quadros que a GPU entrega saem pretos), e o ciclo faz o
+  WindowServer refazer algo na renderização. Captura da imagem não foi possível (superfície fora da aperture e não
+  contígua). Próximo teste: tirar `-glkfbpreempt` (preempção da GPU ligada, `preemptionTimeout 400 us` no log), fora
+  da lista recomendada do GLKFBPatch.
+- **Sem `-glkfbpreempt` (10:04:16; log: "Graphics Scheduler Preemption Disabled!"): tela preta igual.** A preempção
+  não é a causa. ESP: backup `config.plist.antes-sem-preempt`; boot-args atuais sem `-glkfbpreempt` e sem `-glkfbdiag`.
+- **O que decide é o tempo com a tela apagada.** Ciclos com 8-10 s apagada falharam em todos os casos (script e
+  manual); 20 s (09:57:38) e 25 s (10:07) trouxeram a imagem. No log, ciclo curto e longo geram as mesmas mensagens
+  do framebuffer (Wake→Doze, Doze→Wake, "Complete modeset", "Restoring gamma"). `fence_timeout ... prodding
+  blockFenceInterrupt` do IOAcceleratorFamily2 aparece o boot todo, com ou sem imagem (não distingue).
+- **Script ajustado** (autorizado): 10 s após a tela de login, um único ciclo com 30 s de tela apagada. Instalado em
+  `/usr/local/libexec/glk-tela-boot.sh` (anterior em `.antes-30s`).
+- **Som devolvido** (autorizado; ESP backup `config.plist.antes-volta-som`). Boot-args: normais + `-liludbg -alcdbg`,
+  sem `-glkfbpreempt`, sem `kextlog`/`io`/`-glkfbdiag`. Boot 10:13:08: imagem apareceu sozinha antes do script
+  (usuário); som OK (alto-falante e microfone internos); kextcache rodando (caminho lento, esperado). Script novo:
+  tela de login pronta 10:16:42, apagou 10:16:52, acendeu 10:17:25. Pendência: o script apaga a tela mesmo quando
+  ela já tem imagem.
+- **Origem dos boots:** a ESP interna tem log da OpenCore (`opencore-2026-12-15-*`, hora UTC) de todos os boots de
+  hoje, inclusive o de 10:13 (log 12:11:31 UTC): nenhum veio do pendrive.
+- Boot de 10:13 (com o conserto do brilho): imagem sozinha; depois do ciclo do script (30 s) a tela ficou preta e
+  ciclos de 30 s e 45 s não trouxeram de volta; acendeu no desligamento. A teoria "tempo apagada decide" caiu.
+- **Teste sem o conserto do brilho** (autorizado; ESP backup `config.plist.antes-sem-brilho`; sem `-igfxblr` e sem
+  `max-backlight-freq`, SSDT-PNLF mantido): boot 1 (10:26) imagem sozinha, logo da Apple e login; pisca-pisca da
+  luz de fundo de volta (esperado). Boot 2 (~10:32): login sozinho.
+- **Teste sem o conserto do brilho: tela preta voltou** (boot 11:45; usuário: "até agora nada"). O conserto do
+  brilho não é a causa. Bisseção cumulativa (pedido do usuário: ir removendo até achar): passo 2, SSDT-PNLF
+  desligado (ESP backup `config.plist.antes-sem-pnlf`), conserto do brilho continua fora.
+  Sem PNLF: boot 1 (11:54:34) login sozinho às 11:58:02; tela voltou após o ciclo do script.
+  Sem PNLF: boot 2 login sozinho; luz de fundo sem pisca-pisca (sem PNLF o macOS não mexe no brilho).
+  Boot 2: som OK; tecla/controle de brilho não muda nada (esperado sem PNLF).
+  Sem PNLF: boot 3 login sozinho. **3 de 3 sem tela preta.**
+- **Conclusão da bisseção (provável, a confirmar com mais uso):** a tela preta no boot vem do **SSDT-PNLF**
+  (controle de brilho do macOS). Sem `-igfxblr`/`max-backlight-freq` mas com PNLF: tela preta (boot 11:45).
+  Sem PNLF: 3 boots seguidos com login sozinho, luz de fundo sem pisca-pisca, som OK; brilho fixo (tecla não
+  muda nada). Próximo: refazer o controle de brilho sem causar a tela preta; o contorno `org.geminilake.telaboot`
+  provavelmente pode sair.
+- **Contorno da tela desativado** (autorizado): `org.geminilake.telaboot.plist` movido de `/Library/LaunchDaemons/`
+  para `/usr/local/libexec/desativados/` (script `/usr/local/libexec/glk-tela-boot.sh` mantido). Para reativar:
+  mover de volta (root:wheel 644) e reiniciar.

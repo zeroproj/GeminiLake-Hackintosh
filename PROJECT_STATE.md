@@ -52,10 +52,13 @@ Diferenças: Wi-Fi (Y13: 3165), codec (Y13: ALC671), bateria (Y13 reporta em mW 
 | Teclado/Touchpad | **Parcial**: VoodooPS2Keyboard e VoodooI2CHID carregados; usuário usou o assistente inicial. Gestos/teclas Fn não testados |
 | Bateria | **Parcial** (SSDT-BATFIX em teste desde 16:32; antes: detecta carregador; sem ele, `pmset` mostra 100% "charged"/"(no estimate)" e **Battery Warning: Final**; capacidade 4000→3920→4000, valores só mudam a cada ~2 min. Amperagem -500 mA OK. Ver `logs/bateria2-*.txt`) |
 | Wi-Fi AC9560 / BT | **Wi-Fi validado** (AirportItlwm 2.3.0, conectado, usado para SSH). **BT parcial**: firmware carregado, ligado (0x8087:0x0aaa); pareamento não testado |
-| Áudio | **Bloqueado**: recarregar AppleHDA (daemon do Y13) causa panic; AppleALC/GLKHdaMatch desligados |
+| Áudio | **Validado (contorno de tempo)** (sessão 4): AppleALC 1.9.8 + GLKHdaMatch, layout 6, **sem** recarregar o AppleHDA; Lilu/AppleALC DEBUG + `-liludbg -alcdbg` para o Lilu ficar ativo antes do IOHDAFamily. 3 de 3 boots: alto-falante, fone e microfone internos OK. Sem `-liludbg` o layout não é entregue (AppleHDA recebe o padrão de 15073 B) |
 | USB | Não testado (sem mapa) |
 | eMMC (EmeraldSDHC alpha) | **Parcial**: instalação e boot pelo eMMC funcionam; desempenho/estabilidade não medidos |
-| Suspensão | Incompatível no upstream; desenvolvimento futuro |
+| Suspensão | Incompatível no upstream; desenvolvimento futuro (sessão 4: em estudo — GLKFBPatch refaz `initDisplayEngine` KBL no despertar) |
+| Apagar só a tela (display sleep) | **Validado** (sessão 4): `pmset displaysleepnow` + acordar → imagem volta normal; registradores (PP, pipe, plano, DDI, backlight) restaurados iguais. `displaysleep 10` configurado |
+| Tela preta no boot | **Contornado (provável causa achada, 15/12)**: bisseção cumulativa → sem o SSDT-PNLF, 3 de 3 boots com login sozinho (com PNLF: tela preta). Hardware de vídeo idêntico com tela preta e com imagem (o conteúdo sai preto). Custo: brilho fixo (tecla não muda). Correção: refazer o brilho sem PNLF quebrar a imagem (diagnóstico + ficha MiniMax M3). Script de contorno desativado |
+| Desligamento lento | **Em investigação**: `shutdown_stall` em quase todo reinício; relatório mostra só processos comuns (imagent, UserEventAgent) |
 | Repouso da tela | **Incompatível** (GLKFBPatch: o wake roda `initDisplayEngine`, rejeitado pelo GLK). Contorno: `pmset -a displaysleep 0 sleep 0` aplicado (sessão 4). Fechar a tampa ainda faz dormir |
 
 ## Pendências / hipóteses
@@ -113,14 +116,23 @@ SMBIOS fica em `backups/smbios.local.plist` (fora do git; não publicar).
 - `scripts/build-efi.py` alinhado (AppleALC, GLKHdaMatch desligados; PNLF ligado com BLR desde o fim da sessão 4; roda também no macOS): config gerado é
   byte a byte igual ao do pendrive. `install.sh` não instala mais o daemon de áudio (só com GLK_AUDIO_DAEMON=1).
 
-## Próximas ações
-1. FEITO: boot sem pendrive pelo eMMC OK (PNLF pulado, áudio não injetado, sem panic, uptime 6 min).
-   Ver depois: crash de `mds_stores` (Spotlight, 15:02) e `shutdown_stall` no reinício (DiagnosticReports).
-2. FEITO: patches crumb analisados e desligados.
-3. Bateria: trocar Lilu/VirtualSMC/SMCBatteryManager por DEBUG + `-vsmcdbg` para ver _BST cru (pedir autorização: mexe na EFI do eMMC).
-   Testar: BT pareado, touchpad/gestos, teclas Fn, USB (mapa), suspensão (esperado: não funciona).
-4. Áudio do zero (sem recarregar AppleHDA). 5. Brilho: FEITO (falta teclas Fn `_Q06/_Q07`).
-6. Fuso horário do Mojave está em PST (logs em -0800): ajustar em Preferências → Data e Hora.
+## Próximas ações (sessão 4, atualizado 2026-12-15 tarde)
+Estado da ESP do eMMC: som ligado (`-liludbg -alcdbg`), SIP desativado (FF030000), **sem** SSDT-PNLF, **sem**
+`-igfxblr`/`max-backlight-freq`, **sem** `-glkfbpreempt` (fora da lista recomendada do GLKFBPatch; não era a causa).
+Backups na ESP: `config.plist.antes-*` (ver `docs/SESSOES.md`). Contorno `org.geminilake.telaboot` desativado
+(plist em `/usr/local/libexec/desativados/`). Pendrive: EFI desatualizada (ainda com PNLF: pode dar tela preta).
+Projeto: pasta apagada por engano em 15/12 e restaurada (git do pendrive 7dbf61c + arquivos de 0b95979 e de hoje).
+1. **Brilho sem tela preta**: diagnóstico (1 boot com PNLF + `-glkfbdiag`: o que o macOS faz com o brilho no boot),
+   depois ficha para o MiniMax M3 implementar no GLKFBPatch, revisão, teste no notebook.
+2. **Boot rápido sem perder o som**: a lentidão vem do `-liludbg` (sem ele: login em 51 s, sem kextcache); corrigir
+   o AppleALC para achar o codec mesmo com o Lilu tarde, e sair dos builds DEBUG.
+3. Atualizar `build-efi.py` (SIP, sem PNLF/BLR, sem `-glkfbpreempt`) e a EFI do pendrive.
+4. **Desligamento lento** (`shutdown_stall` em todo reinício; até ~15 min).
+5. Logo da Apple no boot (tirar `-v`).
+6. Bateria: teste de tirar/colocar carregador. Fuso horário (PST). Teclas Fn de volume.
+7. Usuário testar no uso: Bluetooth, gestos, câmera, leitor SD, USB.
+8. Suspensão completa (adiada). Até lá: **não fechar a tampa**.
+9. Perfil release (sem depuração) quando estiver tudo estável.
 
 ## Histórico das próximas ações (sessões 1-3)
 1. FEITO (sessão 2): instalador extraído e verificado (18A391), pendrive completo, SHA256 do InstallESD/BaseSystem
