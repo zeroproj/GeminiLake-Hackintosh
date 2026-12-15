@@ -350,3 +350,4 @@ Resumo cronológico das conversas, decisões do usuário e trabalho feito. Compl
 - **Contorno da tela desativado** (autorizado): `org.geminilake.telaboot.plist` movido de `/Library/LaunchDaemons/`
   para `/usr/local/libexec/desativados/` (script `/usr/local/libexec/glk-tela-boot.sh` mantido). Para reativar:
   mover de volta (root:wheel 644) e reiniciar.
+- **Pendrive atualizado** (autorizado): EFI igual à interna (config, Lilu/AppleALC DEBUG; backup em `EFI-backup-20261215/` no pendrive), `install/config-internal.plist` igual à interna, pasta do projeto em 572f8ba.
