@@ -4,14 +4,14 @@
 - Desenvolvedor: MiniMax M3 (OpenCode)
 - Analista: Codex (revisão do diff, só leitura)
 - Depende de: 001 (diagnóstico; ramo `ficha-001` do GLKFBPatch, base 8017fb8)
-- Status: escrita, aguardando aprovação
-- Aprovada: —
+- Status: aprovada
+- Aprovada: 2026-12-15 "Aprovo"
 - Base do desenvolvedor: ramo `ficha-002` a partir de `ficha-001` (8017fb8)
 - Histórico: docs/tarefas/historico/002.md
 
 ## Estado
-- Onde parou: ficha escrita, aguardando o "aprova" do usuário.
-- Próximo passo: aprovação → ramo `ficha-002` → despacho para o MiniMax M3.
+- Onde parou: aprovada; ramo `ficha-002` criado e despachado ao MiniMax M3.
+- Próximo passo: entrega → compilação → revisão do Codex.
 - Rodada: —
 
 ## Objetivo
