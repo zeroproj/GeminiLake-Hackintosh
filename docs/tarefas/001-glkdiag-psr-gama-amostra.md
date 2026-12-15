@@ -4,7 +4,7 @@
 - Desenvolvedor: MiniMax M3 (OpenCode)
 - Analista: Codex (revisão do diff, só leitura)
 - Depende de: —
-- Status: aprovada
+- Status: concluída (implementada pelo MiniMax M3, R1+R2; Codex: VEREDITO APROVADO; testada no notebook em 2026-12-15)
 - Aprovada: 2026-12-15 "APROVA"
 - Base do desenvolvedor: —
 - Histórico: docs/tarefas/historico/001.md
@@ -30,8 +30,8 @@ no mesmo boot. É só diagnóstico: nenhum comportamento do vídeo muda.
      EDP_PSR_DEBUG 0x6F860, PSR2_CTL 0x6F900, PSR2_STATUS 0x6F940, EDP_PSR_IMR 0x64834, EDP_PSR_IIR 0x64838.
      Decodificar no texto: PSR habilitado (CTL bit 31), estado do status (STATUS bits 31:29, nomes como no i915:
      IDLE, SRDONACK, SRDENT, BUFOFF, BUFON, AUXACK, SRDOFFACK, SRDENT_ON), contador de entradas.
-  2. **Gama do pipe A**: GAMMA_MODE_A 0x4A480 (decodificar o modo: 0 8 bits legado, 1 10 bits precisão, 2 split,
-     3 12 bits interpolado), PLANE_COLOR_CTL_1_A 0x701CC (bits de gama e CSC do plano), CSC_MODE_A 0x49028,
+  2. **Gama do pipe A**: GAMMA_MODE_A 0x4A480 (decodificar o modo: 0 8 bits legado, 1 10 bits precisão, 2 12 bits,
+     3 split; corrigido na R1 pelo Codex, conforme i915), PLANE_COLOR_CTL_1_A 0x701CC (bits de gama e CSC do plano), CSC_MODE_A 0x49028,
      PIPE_BOTTOM_COLOR_A 0x70034. Tabela legada: as 256 entradas de 0x4A000 (leitura direta). Tabela de precisão:
      ler todas as entradas por PREC_PAL_INDEX_A 0x4A400 / PREC_PAL_DATA_A 0x4A404 com auto-incremento
      (bit 15 do índice), **salvando o valor de PREC_PAL_INDEX_A antes e restaurando depois**. Resumo no texto:
@@ -107,3 +107,13 @@ seção "Entrega" preenchida.
 
 ## Rodadas
 - R1: —
+
+## Resultado (2026-12-15)
+- Ramo `ficha-001` do GLKFBPatch: c0e61ee (implementação), bdf7bb4 (R1, 14 achados do Codex), 8017fb8 (R2, 3 itens).
+  Revisões do Codex: 1ª CORRIGIR (14 achados, 5 ALTOS: trava de root invertida, ocupação recusando tudo, leitura
+  tratada como escrita, nome `debug.glkfb_dump`, despejos sem exclusão); R1 10/14 fechados; R2 APROVADO.
+- Erro da ficha corrigido na R1: modos de GAMMA_MODE (2 = 12 bits, 3 = split, conforme i915).
+- Teste no notebook (PNLF + `-glkfbdiag`, boot 15:19): sysctl `debug.glkfb.dump` funcionou como root (m1, m2).
+- Limitação vista no teste: a amostra lê a memória roubada (stolen, BDSM 0x7C000000) pelo endereço físico e o
+  processador recebe 0xFF (o acesso da CPU à stolen é bloqueado). Para superfícies na stolen, ler pela abertura
+  (BAR2), como faz o `shot`. Fica para uma ficha futura, se for preciso.

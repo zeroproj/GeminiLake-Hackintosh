@@ -57,7 +57,7 @@ Diferenças: Wi-Fi (Y13: 3165), codec (Y13: ALC671), bateria (Y13 reporta em mW 
 | eMMC (EmeraldSDHC alpha) | **Parcial**: instalação e boot pelo eMMC funcionam; desempenho/estabilidade não medidos |
 | Suspensão | Incompatível no upstream; desenvolvimento futuro (sessão 4: em estudo — GLKFBPatch refaz `initDisplayEngine` KBL no despertar) |
 | Apagar só a tela (display sleep) | **Validado** (sessão 4): `pmset displaysleepnow` + acordar → imagem volta normal; registradores (PP, pipe, plano, DDI, backlight) restaurados iguais. `displaysleep 10` configurado |
-| Tela preta no boot | **Contornado (provável causa achada, 15/12)**: bisseção cumulativa → sem o SSDT-PNLF, 3 de 3 boots com login sozinho (com PNLF: tela preta). Hardware de vídeo idêntico com tela preta e com imagem (o conteúdo sai preto). Custo: brilho fixo (tecla não muda). Correção: refazer o brilho sem PNLF quebrar a imagem (diagnóstico + ficha MiniMax M3). Script de contorno desativado |
+| Tela preta no boot | **Contornado; causa achada (15/12)**: com o SSDT-PNLF, o framebuffer do macOS não faz a configuração inicial da tela no boot (plano fica na superfície de texto do boot, gama e PWM nunca programados; o ciclo de tela força a configuração). Sem PNLF: 3 de 3 boots com login sozinho, mas brilho fixo. PSR, gama e imagem preta descartados (ficha 001). Correção: ficha nova (brilho sem quebrar a configuração inicial) |
 | Desligamento lento | **Em investigação**: `shutdown_stall` em quase todo reinício; relatório mostra só processos comuns (imagent, UserEventAgent) |
 | Repouso da tela | **Incompatível** (GLKFBPatch: o wake roda `initDisplayEngine`, rejeitado pelo GLK). Contorno: `pmset -a displaysleep 0 sleep 0` aplicado (sessão 4). Fechar a tampa ainda faz dormir |
 
@@ -120,10 +120,11 @@ SMBIOS fica em `backups/smbios.local.plist` (fora do git; não publicar).
 Estado da ESP do eMMC: som ligado (`-liludbg -alcdbg`), SIP desativado (FF030000), **sem** SSDT-PNLF, **sem**
 `-igfxblr`/`max-backlight-freq`, **sem** `-glkfbpreempt` (fora da lista recomendada do GLKFBPatch; não era a causa).
 Backups na ESP: `config.plist.antes-*` (ver `docs/SESSOES.md`). Contorno `org.geminilake.telaboot` desativado
-(plist em `/usr/local/libexec/desativados/`). Pendrive: EFI desatualizada (ainda com PNLF: pode dar tela preta).
+(plist em `/usr/local/libexec/desativados/`). Pendrive: EFI igual à interna (sem PNLF); pasta do projeto desatualizada (sincronizar).
 Projeto: pasta apagada por engano em 15/12 e restaurada (git do pendrive 7dbf61c + arquivos de 0b95979 e de hoje).
-1. **Brilho sem tela preta**: diagnóstico (1 boot com PNLF + `-glkfbdiag`: o que o macOS faz com o brilho no boot),
-   depois ficha para o MiniMax M3 implementar no GLKFBPatch, revisão, teste no notebook.
+1. **Brilho sem tela preta**: diagnóstico feito (ficha 001: com PNLF o framebuffer pula a configuração inicial da
+   tela). Agora: achar no caminho PNLF → AppleBacklightDisplay/AppleIntelFramebuffer o que impede essa configuração,
+   ficha de correção para o MiniMax M3, revisão, teste no notebook.
 2. **Boot rápido sem perder o som**: a lentidão vem do `-liludbg` (sem ele: login em 51 s, sem kextcache); corrigir
    o AppleALC para achar o codec mesmo com o Lilu tarde, e sair dos builds DEBUG.
 3. Atualizar `build-efi.py` (SIP, sem PNLF/BLR, sem `-glkfbpreempt`) e a EFI do pendrive.

@@ -368,3 +368,18 @@ Resumo cronológico das conversas, decisões do usuário e trabalho feito. Compl
   usuário prefere deixar como está (não fechar a tampa; `disablesleep` não aplicado).
 - Ficha 001 despachada ao MiniMax M3 (OpenCode, ramo `ficha-001` em `upstream/GLKFBPatch-ficha-001`). 1ª tentativa
   parou sem código (permissão de leitura fora da pasta); headers copiados para `.ref/` e redespachada.
+- **Ficha 001 concluída e testada** (autorizado; ESP backup `config.plist.antes-teste-001`, GLKFBPatch antigo em
+  `EFI/backup-kexts/GLKFBPatch.kext.antes-001`; GLKFBPatch novo do ramo `ficha-001`, 8017fb8, fica instalado).
+  Boot 15:19 com PNLF + `-glkfbdiag`: tela preta. Despejo m1 (tela preta) × m2 (depois do ciclo de 30 s, imagem
+  com pisca-pisca). Arquivos em `logs/brilho/teste-001/`.
+  - **Causa da tela preta identificada**: com PNLF, o framebuffer do macOS **não faz a configuração inicial da
+    tela**. Na tela preta: PLANE_SURF_1_A = 0 (ainda a superfície de texto do boot, linear, já apagada),
+    PLANE_CTL 84000000, GAMMA_MODE 0 com a paleta inteira zerada (nunca programada), PWM ainda com os valores do
+    boot (FREQ1 07ED3400 / DUTY1 75A5). Depois do ciclo: PLANE_SURF 40DC0000 (X-tiled, WindowServer),
+    PLANE_CTL 84000400, GAMMA_MODE 1 (10 bits, tabela programada), PWM 056C0000/02E00000 (53%).
+  - **Descartados**: PSR (EDP_PSR_CTL inativo e PSR_STATUS IDLE nos dois); imagem preta na memória; tabela de gama
+    errada (ela simplesmente ainda não foi programada).
+  - Correção da anotação do boot A: "hardware idêntico" valia para os despejos depois que a imagem apareceu.
+  - Próximo: achar o que no caminho do brilho (PNLF → AppleBacklightDisplay/AppleIntelFramebuffer) impede a
+    configuração inicial da tela no boot, e escrever a ficha de correção.
+  - Config estável reaplicada (sem PNLF, sem `-glkfbdiag`) e notebook reiniciado.
