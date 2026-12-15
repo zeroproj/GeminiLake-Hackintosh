@@ -4,7 +4,7 @@
 - Desenvolvedor: MiniMax M3 (OpenCode)
 - Analista: Codex (revisão do diff, só leitura)
 - Depende de: 001 (diagnóstico; ramo `ficha-001` do GLKFBPatch, base 8017fb8)
-- Status: aprovada
+- Status: concluída (brilho validado no notebook em 2026-12-15; tela preta no boot NÃO resolvida por esta ficha — não era o PWM)
 - Aprovada: 2026-12-15 "Aprovo"
 - Base do desenvolvedor: ramo `ficha-002` a partir de `ficha-001` (8017fb8)
 - Histórico: docs/tarefas/historico/002.md
@@ -119,3 +119,9 @@ brilho funcionar pela tecla, sem tela preta e sem pisca-pisca.
   engenheiro como limitação (não bloqueia o teste): `findFreqArg` aceita `glkfbpwm4800` sem `=` e para no primeiro
   argumento com o mesmo prefixo. Só afeta um boot-arg digitado errado; a faixa 4800…1920000 continua garantida.
   O teste usa o padrão (96000), sem `glkfbpwm`.
+
+## Teste no notebook (2026-12-15)
+- Correção ativa e com os valores previstos (FREQ1 96000, DUTY1 proporcional). Tecla de brilho validada pelo
+  usuário, sem pisca-pisca. Critérios pendentes: brilho depois de reinício (o macOS aplicou 819/1024 salvo),
+  `-glkfbnopwm` e `glkfbpwm` inválido (contra-testes) não feitos.
+- A tela preta no boot continua com o PWM certo: a causa está em outro lugar (ver `docs/SESSOES.md`).

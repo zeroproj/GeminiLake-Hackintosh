@@ -415,3 +415,17 @@ Resumo cronológico das conversas, decisões do usuário e trabalho feito. Compl
   `hwSetBacklight` original). MiniMax M3 implementou rotas em `WriteRegister32` e `hwGetCRTC` (src/backlight.cpp);
   Codex: R1 (7 achados) e R2; um MÉDIO aceito como limitação (parser de `glkfbpwm`). Kext em
   `scratchpad/build-002`. Aguardando autorização para o teste no notebook.
+- **Teste da ficha 002 no notebook** (autorizado; ESP backup `config.plist.antes-teste-002`, GLKFBPatch anterior em
+  `EFI/backup-kexts/GLKFBPatch.kext.antes-002`; registros em `logs/brilho/teste-002/`).
+  - Correção ativa (patch E OK, rotas WriteRegister32 e hwGetCRTC instaladas). Aos 82 s o FB gravou 0x056C02E0 e a
+    rota gravou FREQ1 96000 (200 Hz) / DUTY1 50904 (53%), CTL1 ligado.
+  - **Brilho validado pelo usuário**: tecla de brilho funciona do mínimo ao máximo, **sem pisca-pisca**
+    ("perfeito.. tudo funcional"). Com brilho 1024/1024: FREQ1 = DUTY1 = 0x17700 (100%).
+  - **A tela preta no boot continua**, também sem `-glkfbdiag` e com o PWM já certo desde o primeiro momento: logo,
+    não é o PWM. O ciclo de tela (`pmset displaysleepnow` 30 s + `caffeinate -u`) traz a imagem; um ciclo aos 2 min
+    de boot **falhou**, outro aos 5 min funcionou. O único sinal que muda com o ciclo é o último comando AUX
+    (DP_AUX_CH_CTL_A, tamanho da mensagem 3 → 1): suspeita no estado do painel via AUX/DPCD.
+  - Leitura de brilho no boot: `hwGetCRTC` devolve nível 0 porque o firmware deixa FREQ1 0x07ED3400 / DUTY1 0x75A5
+    (valores sem sentido); depois do login o macOS aplica o brilho salvo (819/1024).
+  - Config agora: PNLF ligado + GLKFBPatch da ficha 002, sem `-glkfbdiag` (backup da versão com diagnóstico:
+    `config.plist.com-teste-002-diag`). Script automático do ciclo ainda desativado.
