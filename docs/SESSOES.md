@@ -463,3 +463,6 @@ Resumo cronológico das conversas, decisões do usuário e trabalho feito. Compl
     é mais geral que o PNLF; mesma família da suspensão (no Y13: "l'écran ne se rallume pas").
   - Bateria neste boot: carga lida (3880/4000 mAh), mas `Amperage` fixo em −500 mA (também no boot RELEASE, que
     mostrava 4000/4000 fixo e "Battery Warning: Final"). Verificar na semana seguinte.
+  - Carregador ligado (17:4x): macOS detecta "AC Power", `IsCharging = Yes`, `Amperage` +937 mA (Instant 1000),
+    tensão subiu (8556 → 8638 mV). A corrente **é lida** (os −500 mA eram leitura real/aproximada na descarga). Aviso:
+    `pmset` mostra 99% com 3800/4000 mAh (95%) — diferença pequena a olhar depois.
