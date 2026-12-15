@@ -429,3 +429,9 @@ Resumo cronológico das conversas, decisões do usuário e trabalho feito. Compl
     (valores sem sentido); depois do login o macOS aplica o brilho salvo (819/1024).
   - Config agora: PNLF ligado + GLKFBPatch da ficha 002, sem `-glkfbdiag` (backup da versão com diagnóstico:
     `config.plist.com-teste-002-diag`). Script automático do ciclo ainda desativado.
+- **Contorno da tela preta reativado** (autorizado, "faz 1"): `glk-tela-boot.sh` agora espera, além da tela de
+  login pronta + 10 s, o boot completar 240 s (`MIN_UPTIME`) antes do ciclo de 30 s (o ciclo aos 2 min falhou, aos
+  5 min funcionou). Instalado em `/usr/local/libexec/glk-tela-boot.sh` (anterior em `.antes-4min`) e
+  `org.geminilake.telaboot.plist` de volta em `/Library/LaunchDaemons/` (root:wheel 644). **Não testado em boot**
+  (vale a partir do próximo). Relatórios de entrega do MiniMax copiados para `docs/tarefas/entregas/`.
+- Fim do dia: trabalho continua na semana que vem. Pendrive não estava conectado (não sincronizado hoje).

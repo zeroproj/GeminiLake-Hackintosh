@@ -57,7 +57,7 @@ Diferenças: Wi-Fi (Y13: 3165), codec (Y13: ALC671), bateria (Y13 reporta em mW 
 | eMMC (EmeraldSDHC alpha) | **Parcial**: instalação e boot pelo eMMC funcionam; desempenho/estabilidade não medidos |
 | Suspensão | Incompatível no upstream; desenvolvimento futuro (sessão 4: em estudo — GLKFBPatch refaz `initDisplayEngine` KBL no despertar) |
 | Apagar só a tela (display sleep) | **Validado** (sessão 4): `pmset displaysleepnow` + acordar → imagem volta normal; registradores (PP, pipe, plano, DDI, backlight) restaurados iguais. `displaysleep 10` configurado |
-| Tela preta no boot | **Parcial (15/12)**: com PNLF a tela fica preta até um ciclo de tela (apagar 30 s e acender); o ciclo aos 5 min funcionou, aos 2 min não. Não é o PWM (já certo com a ficha 002), nem gama, nem PSR. Suspeita: estado do painel via AUX/DPCD. Contorno possível: script automático do ciclo (`org.geminilake.telaboot`, desativado) |
+| Tela preta no boot | **Parcial (15/12)**: com PNLF a tela fica preta até um ciclo de tela (apagar 30 s e acender); o ciclo aos 5 min funcionou, aos 2 min não. Não é o PWM (já certo com a ficha 002), nem gama, nem PSR. Suspeita: estado do painel via AUX/DPCD. Contorno: script automático do ciclo (`org.geminilake.telaboot`) reativado com espera de 240 s de boot — não testado em boot ainda |
 | Desligamento lento | **Em investigação**: `shutdown_stall` em quase todo reinício; relatório mostra só processos comuns (imagent, UserEventAgent) |
 | Repouso da tela | **Incompatível** (GLKFBPatch: o wake roda `initDisplayEngine`, rejeitado pelo GLK). Contorno: `pmset -a displaysleep 0 sleep 0` aplicado (sessão 4). Fechar a tampa ainda faz dormir |
 
@@ -116,24 +116,28 @@ SMBIOS fica em `backups/smbios.local.plist` (fora do git; não publicar).
 - `scripts/build-efi.py` alinhado (AppleALC, GLKHdaMatch desligados; PNLF ligado com BLR desde o fim da sessão 4; roda também no macOS): config gerado é
   byte a byte igual ao do pendrive. `install.sh` não instala mais o daemon de áudio (só com GLK_AUDIO_DAEMON=1).
 
-## Próximas ações (sessão 4, atualizado 2026-12-15 tarde)
-Estado da ESP do eMMC: som ligado (`-liludbg -alcdbg`), SIP desativado (FF030000), **sem** SSDT-PNLF, **sem**
-`-igfxblr`/`max-backlight-freq`, **sem** `-glkfbpreempt` (fora da lista recomendada do GLKFBPatch; não era a causa).
-Backups na ESP: `config.plist.antes-*` (ver `docs/SESSOES.md`). Contorno `org.geminilake.telaboot` desativado
-(plist em `/usr/local/libexec/desativados/`). Pendrive: EFI igual à interna (sem PNLF); pasta do projeto desatualizada (sincronizar).
-Projeto: pasta apagada por engano em 15/12 e restaurada (git do pendrive 7dbf61c + arquivos de 0b95979 e de hoje).
-1. **Brilho**: **validado (ficha 002)** — tecla funciona, sem pisca-pisca. **Tela preta no boot** ainda pendente: diagnóstico feito (ficha 001: tela preta com vídeo configurado; só o PWM difere).
-   Referência sem PNLF feita (FREQ1 = DUTY1 = 056C056C). Agora: ficha 002 (traduzir as gravações do FB em 0xC8254/0xC8258 para o formato BXT),
-   ficha de correção para o MiniMax M3, revisão, teste no notebook.
-2. **Boot rápido sem perder o som**: a lentidão vem do `-liludbg` (sem ele: login em 51 s, sem kextcache); corrigir
+## Próximas ações (atualizado 2026-12-15 noite — retomar na semana seguinte)
+Estado da ESP do eMMC: som ligado (`-liludbg -alcdbg`), SIP desativado (FF030000), **SSDT-PNLF ligado**,
+GLKFBPatch do ramo `ficha-002` (tradução do PWM; anterior em `EFI/backup-kexts/`), **sem** `-glkfbdiag`,
+**sem** `-igfxblr`/`max-backlight-freq`, **sem** `-glkfbpreempt`. Backups na ESP: `config.plist.antes-*` e
+`config.plist.com-*` (ver `docs/SESSOES.md`; a config estável sem PNLF é `config.plist.antes-teste-002`).
+Contorno `org.geminilake.telaboot` **reativado** (ciclo de tela depois de 240 s de boot) — **não testado em boot**.
+Pendrive: EFI ainda a antiga (sem PNLF, sem ficha 002); pasta do projeto desatualizada → sincronizar quando conectado.
+GLKFBPatch: ramos `ficha-001` (diagnóstico) e `ficha-002` (brilho) em `upstream/GLKFBPatch-ficha-00N/`.
+1. **Primeiro passo da semana**: reiniciar e conferir se o contorno traz a imagem sozinho (`/var/log/glk-tela-boot.log`)
+   e se o brilho volta no nível salvo. Se não trouxer, voltar para `config.plist.antes-teste-002` (sem PNLF).
+2. **Tela preta no boot — causa**: não é PWM, gama nem PSR. Suspeita: estado do painel via AUX/DPCD (o ciclo muda o
+   último comando AUX). Próxima ficha de diagnóstico: registrar as transações AUX (DPCD 0x600 SET_POWER, backlight
+   DPCD) no boot e no ciclo.
+3. Ficha 002: contra-testes pendentes (`-glkfbnopwm`, `glkfbpwm` inválido) e limitação do parser (`glkfbpwm4800`).
+4. **Boot rápido sem perder o som**: a lentidão vem do `-liludbg` (sem ele: login em 51 s, sem kextcache); corrigir
    o AppleALC para achar o codec mesmo com o Lilu tarde, e sair dos builds DEBUG.
-3. Atualizar `build-efi.py` (SIP, sem PNLF/BLR, sem `-glkfbpreempt`) e a EFI do pendrive.
-4. **Desligamento lento** (`shutdown_stall` em todo reinício; até ~15 min).
-5. Logo da Apple no boot (tirar `-v`).
-6. Bateria: teste de tirar/colocar carregador. Fuso horário (PST). Teclas Fn de volume.
-7. Usuário testar no uso: Bluetooth, gestos, câmera, leitor SD, USB.
-8. Suspensão completa (adiada). Até lá: **não fechar a tampa**.
-9. Perfil release (sem depuração) quando estiver tudo estável.
+5. Atualizar `build-efi.py` (SIP, PNLF + GLKFBPatch ficha 002, sem BLR, sem `-glkfbpreempt`) e a EFI do pendrive.
+6. **Desligamento lento** (trava no "System going down"; precisa forçar no botão).
+7. Logo da Apple no boot (tirar `-v`). Bateria (tirar/colocar carregador), fuso horário, teclas Fn de volume.
+8. Usuário testar no uso: Bluetooth, gestos, câmera, leitor SD, USB.
+9. Suspensão completa (adiada). Até lá: **não fechar a tampa**. Perfil release quando estiver tudo estável.
+10. Licença própria do projeto no GitHub (decisão do usuário; sugestão BSD-3).
 
 ## Histórico das próximas ações (sessões 1-3)
 1. FEITO (sessão 2): instalador extraído e verificado (18A391), pendrive completo, SHA256 do InstallESD/BaseSystem

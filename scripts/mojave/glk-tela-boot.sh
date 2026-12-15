@@ -1,6 +1,6 @@
 #!/bin/sh
 # GeminiLake-Hackintosh — contorno da tela preta no boot (sessão 4).
-# O framebuffer KBL (com GLKFBPatch) não liga a imagem no primeiro acendimento: backlight aceso, tela preta.
+# Com o SSDT-PNLF o framebuffer KBL (com GLKFBPatch) não mostra a imagem no primeiro acendimento: tela preta.
 # Um ciclo "apagar só a tela" (30 s) + "acender" traz a imagem. Este script espera a janela de login e faz o ciclo.
 LOG=/var/log/glk-tela-boot.log
 log() { echo "$(date '+%Y-%m-%d %H:%M:%S') $*" >> "$LOG"; }
@@ -21,6 +21,13 @@ done
 # Apagada 8-10 s: a imagem não volta; 20-25 s: volta (boots de 09:53 e 10:04). Usamos 30 s.
 log "tela de login pronta; espero 10 s"
 sleep 10
+# 15/12 tarde (PNLF + ficha 002): ciclo aos 2 min de boot falhou, aos 5 min funcionou. Espero o boot completar
+# pelo menos MIN_UPTIME segundos antes de apagar a tela.
+MIN_UPTIME=240
+BOOT=$(sysctl -n kern.boottime | sed 's/^{ sec = \([0-9]*\),.*/\1/')
+case "$BOOT" in ''|*[!0-9]*) log "kern.boottime ilegivel; sem espera extra"; BOOT=0 ;; esac
+while [ $(( $(date +%s) - BOOT )) -lt $MIN_UPTIME ]; do sleep 5; done
+log "uptime >= ${MIN_UPTIME} s"
 # Um ciclo só: um 2º ciclo apagaria por 30 s a tela que já voltou.
 pmset displaysleepnow; log "tela apagada (30 s)"
 sleep 30
