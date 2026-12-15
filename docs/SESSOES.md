@@ -445,3 +445,10 @@ Resumo cronológico das conversas, decisões do usuário e trabalho feito. Compl
   a rota grava FREQ1 = DUTY1 = 96000, 100%, igual ao comportamento anterior). Contorno `org.geminilake.telaboot`
   desativado de novo (plist em `/usr/local/libexec/desativados/`). Vale a partir do próximo boot.
   Para voltar ao brilho: PNLF `Enabled=true` (ou copiar `config.plist.com-pnlf-ficha002`) + reativar o contorno.
+- **Teste: PNLF + Lilu/AppleALC RELEASE** (sem `-liludbg -alcdbg`; autorizado "pode fazer"; ESP backup
+  `config.plist.antes-release`, DEBUG em `EFI/backup-kexts/*.kext.debug`, config do teste em
+  `config.plist.com-release-pnlf`). Boot 17:16 (o desligamento travou de novo; forçado). **Tela preta igual** →
+  o modo DEBUG não é a causa. Ciclo de tela aos 4,5 min trouxe a imagem.
+  - Revertido (sem reiniciar ainda): config sem PNLF com `-liludbg -alcdbg` e Lilu/AppleALC DEBUG de volta.
+  - Ainda a testar: boot com PNLF **sem `-v`** (única diferença restante de boot-args em relação ao Y13, além de
+    `-glkfbpreempt`).

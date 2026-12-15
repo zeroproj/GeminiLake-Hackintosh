@@ -126,7 +126,8 @@ Contorno `org.geminilake.telaboot` desativado de novo (versão com espera de 240
 Pendrive: EFI ainda a antiga (sem PNLF, sem ficha 002); pasta do projeto desatualizada → sincronizar quando conectado.
 GLKFBPatch: ramos `ficha-001` (diagnóstico) e `ficha-002` (brilho) em `upstream/GLKFBPatch-ficha-00N/`.
 1. **Primeiro passo da semana**: testes baratos da tela preta com PNLF (config `config.plist.com-pnlf-ficha002`):
-   boot sem `-v` (o Y13, com config quase idêntica e o mesmo SSDT-PNLF, não relata tela preta) e com kexts RELEASE.
+   boot sem `-v` (o Y13, com config quase idêntica e o mesmo SSDT-PNLF, não relata tela preta). Kexts RELEASE: testado
+   em 15/12, tela preta igual (descartado).
 2. **Tela preta no boot — causa**: não é PWM, gama nem PSR. Suspeita: estado do painel via AUX/DPCD (o ciclo muda o
    último comando AUX). Próxima ficha de diagnóstico: registrar as transações AUX (DPCD 0x600 SET_POWER, backlight
    DPCD) no boot e no ciclo.
