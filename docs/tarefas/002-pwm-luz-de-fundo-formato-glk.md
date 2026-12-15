@@ -109,3 +109,13 @@ brilho funcionar pela tecla, sem tela preta e sem pisca-pisca.
 
 ## Rodadas
 - R1: —
+
+## Resultado da implementação (2026-12-15)
+- Ramo `ficha-002` do GLKFBPatch: a471c7a (implementação; 2 despachos pararam sem escrever, o 3º com passos
+  explícitos funcionou), b8949d1 (R1: 7 achados do Codex, 3 ALTOS — CTL1 deixado desligado por outros chamadores,
+  correção pela metade se uma rota falhasse, limite do MMIO), 9838353 (R2: glkfbpwm lido do texto bruto dos
+  boot-args, contador de log).
+- Conferência final do Codex: itens fechados; sem risco ALTO no diff completo. Achado MÉDIO restante aceito pelo
+  engenheiro como limitação (não bloqueia o teste): `findFreqArg` aceita `glkfbpwm4800` sem `=` e para no primeiro
+  argumento com o mesmo prefixo. Só afeta um boot-arg digitado errado; a faixa 4800…1920000 continua garantida.
+  O teste usa o padrão (96000), sem `glkfbpwm`.

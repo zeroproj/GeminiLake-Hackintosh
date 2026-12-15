@@ -410,3 +410,8 @@ Resumo cronológico das conversas, decisões do usuário e trabalho feito. Compl
   - **Conclusão**: a tela preta e o pisca-pisca vêm do PWM gravado no formato do Kaby Lake. Correção provável
     (ficha 002): o GLKFBPatch interceptar as gravações do FB em 0xC8254/0xC8258 e traduzir para o formato BXT
     (FREQ1 = período real em contagens, DUTY1 = proporção pedida × FREQ1).
+- **Ficha 002 (PWM no formato do Gemini Lake) implementada e revisada**: ponto da gravação errada achado na
+  desmontagem do FB (`LightUpEDP` 0x4651f grava `(máx << 16) | nível` em 0xC8254; também CamelliaTcon2 e o
+  `hwSetBacklight` original). MiniMax M3 implementou rotas em `WriteRegister32` e `hwGetCRTC` (src/backlight.cpp);
+  Codex: R1 (7 achados) e R2; um MÉDIO aceito como limitação (parser de `glkfbpwm`). Kext em
+  `scratchpad/build-002`. Aguardando autorização para o teste no notebook.
