@@ -397,3 +397,16 @@ Resumo cronológico das conversas, decisões do usuário e trabalho feito. Compl
   e-mail no histórico: projeto em https://github.com/zeroproj/GeminiLake-Hackintosh (ramo `master`) e fork do
   GLKFBPatch em https://github.com/zeroproj/macOS-Mojave-Gemini-Lake-Kext (ramo `ficha-001`, créditos e BSD-3 do
   3CatSpam preservados). Projeto ainda sem licença própria (decisão pendente do usuário).
+- **Boot de referência sem PNLF com `-glkfbdiag`** (autorizado; ESP backup `config.plist.antes-ref-001`, reaplicado
+  depois). Imagem desde o início, boot rápido. Arquivos em `logs/brilho/ref-001-sem-pnlf/`. WindowServer assume a
+  tela ~82 s depois do FB carregar.
+  - PWM com imagem normal (t=120, t=180, despejo m1): CTL1 80000000, **FREQ1 = DUTY1 = 056C056C**. O FB KBL grava o
+    formato do registrador BLC_PWM_PCH_CTL2 do Kaby Lake (freq 1388 << 16 | duty 1388 = 100%) no endereço 0xC8254,
+    que no Gemini Lake é BXT_BLC_PWM_FREQ1; e algo parecido em 0xC8258 (DUTY1). Como FREQ1 = DUTY1, o PWM fica em
+    100% constante: imagem, sem pisca-pisca, brilho fixo.
+  - Com PNLF o macOS ajusta o brilho: FREQ1 056C02E0 (1388 << 16 | 736) e DUTY1 02E00186. Em contagens BXT:
+    período ~4,7 s e ciclo de ~53% → pisca-pisca; o motivo exato de ficar preto até o ciclo ainda está em aberto
+    (talvez o contador do PWM não recarregar sem desligar/ligar o CTL1).
+  - **Conclusão**: a tela preta e o pisca-pisca vêm do PWM gravado no formato do Kaby Lake. Correção provável
+    (ficha 002): o GLKFBPatch interceptar as gravações do FB em 0xC8254/0xC8258 e traduzir para o formato BXT
+    (FREQ1 = período real em contagens, DUTY1 = proporção pedida × FREQ1).
