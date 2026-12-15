@@ -383,3 +383,13 @@ Resumo cronológico das conversas, decisões do usuário e trabalho feito. Compl
   - Próximo: achar o que no caminho do brilho (PNLF → AppleBacklightDisplay/AppleIntelFramebuffer) impede a
     configuração inicial da tela no boot, e escrever a ficha de correção.
   - Config estável reaplicada (sem PNLF, sem `-glkfbdiag`) e notebook reiniciado.
+- **CORREÇÃO da conclusão do teste 001** (mesmo dia, revisão dos arquivos): o despejo m1 foi feito 88,6 s depois do
+  FB carregar, **antes** do WindowServer assumir (~91,8 s). Por isso ele mostrava o plano na superfície do boot.
+  Nas etapas automáticas t=120…240 s a tela **continuava preta** e o hardware já estava configurado (PLANE_SURF
+  40DC0000/409A0000 X-tiled, GAMMA_MODE 1 com tabela, PSR inativo). A frase "o framebuffer pula a configuração
+  inicial" está **errada**.
+  - Diferença real entre t=120 (preta) e t=300 (imagem, depois do ciclo), fora contadores e cursor: **só o PWM**.
+    Preta: BXT_BLC_PWM_FREQ1 056C02E0 / DUTY1 02E00186. Imagem: FREQ1 056C0000 / DUTY1 02E00000
+    (e DP_AUX_CH_CTL_A, tamanho da última mensagem AUX). Valores em formato KBL (1388<<16|736 e 736<<16|390) gravados
+    em registradores BXT. Hipótese nova: a luz de fundo fica num estado inválido do PWM até o ciclo reprogramá-lo.
+  - Falta a referência: os mesmos registradores num boot **sem** PNLF (imagem normal) com `-glkfbdiag`.

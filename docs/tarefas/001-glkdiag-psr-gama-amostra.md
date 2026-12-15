@@ -117,3 +117,5 @@ seção "Entrega" preenchida.
 - Limitação vista no teste: a amostra lê a memória roubada (stolen, BDSM 0x7C000000) pelo endereço físico e o
   processador recebe 0xFF (o acesso da CPU à stolen é bloqueado). Para superfícies na stolen, ler pela abertura
   (BAR2), como faz o `shot`. Fica para uma ficha futura, se for preciso.
+- Leitura do resultado: ver `docs/SESSOES.md` (correção do mesmo dia: m1 foi antes do WindowServer; a tela preta
+  persiste com o vídeo configurado e só o PWM difere).
