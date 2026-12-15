@@ -455,3 +455,11 @@ Resumo cronológico das conversas, decisões do usuário e trabalho feito. Compl
   - Correção do registro: no boot RELEASE + PNLF de 17:16 a imagem **apareceu sozinha** uns 3–4 min depois de ligar
     (antes do ciclo agendado para 4,5 min); o ciclo depois só a apagou e trouxe de volta. Junto com o boot A
     (imagem sozinha ~1 min depois), indica que a tela preta às vezes se resolve sozinha com atraso variável.
+- **Boot 17:29 na config sem brilho (DEBUG, com som)**: tela apagou sozinha aos ~2 min e não voltou. Causa: o
+  `pmset -a` anterior só valeu para a tomada; na **bateria** seguiam `displaysleep 2`, `sleep 1`, `hibernatemode 3`,
+  `standby 1`, `autopoweroff 1`. Aplicado `pmset -b sleep 0 displaysleep 0 disksleep 0 hibernatemode 0 standby 0
+  autopoweroff 0 powernap 0` (+ `sleepimage` removido); o ciclo de tela trouxe a imagem.
+  - **Importante**: a tela não reacendeu de um apagar simples (displaysleep) **mesmo sem PNLF** → o "não reacende"
+    é mais geral que o PNLF; mesma família da suspensão (no Y13: "l'écran ne se rallume pas").
+  - Bateria neste boot: carga lida (3880/4000 mAh), mas `Amperage` fixo em −500 mA (também no boot RELEASE, que
+    mostrava 4000/4000 fixo e "Battery Warning: Final"). Verificar na semana seguinte.

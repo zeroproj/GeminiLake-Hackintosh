@@ -136,9 +136,10 @@ GLKFBPatch: ramos `ficha-001` (diagnóstico) e `ficha-002` (brilho) em `upstream
    o AppleALC para achar o codec mesmo com o Lilu tarde, e sair dos builds DEBUG.
 5. Atualizar `build-efi.py` (SIP, PNLF + GLKFBPatch ficha 002, sem BLR, sem `-glkfbpreempt`) e a EFI do pendrive.
 6. **Desligamento lento** (trava no "System going down"; precisa forçar no botão).
-7. Logo da Apple no boot (tirar `-v`). Bateria (tirar/colocar carregador), fuso horário, teclas Fn de volume.
+7. Logo da Apple no boot (tirar `-v`). Bateria: corrente fixa em −500 mA e, com kexts RELEASE, valores fixos (4000/4000,
+   "Battery Warning: Final"); testar tirar/colocar carregador. Fuso horário, teclas Fn de volume.
 8. Usuário testar no uso: Bluetooth, gestos, câmera, leitor SD, USB.
-9. Suspensão completa (adiada; nem o Y13 tem: "a tela não reacende" — provavelmente a mesma causa da tela preta). Hoje: `disablesleep 1`, `displaysleep 0`. Perfil release quando estiver tudo estável.
+9. Suspensão completa (adiada; nem o Y13 tem: "a tela não reacende" — provavelmente a mesma causa da tela preta). Hoje: `disablesleep 1` e, na tomada e na bateria, `sleep 0 displaysleep 0 hibernatemode 0 standby 0 autopoweroff 0`. A tela também não reacende de um apagar simples sem PNLF. Perfil release quando estiver tudo estável.
 10. Licença própria do projeto no GitHub (decisão do usuário; sugestão BSD-3).
 
 ## Histórico das próximas ações (sessões 1-3)
