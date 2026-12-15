@@ -452,3 +452,6 @@ Resumo cronológico das conversas, decisões do usuário e trabalho feito. Compl
   - Revertido (sem reiniciar ainda): config sem PNLF com `-liludbg -alcdbg` e Lilu/AppleALC DEBUG de volta.
   - Ainda a testar: boot com PNLF **sem `-v`** (única diferença restante de boot-args em relação ao Y13, além de
     `-glkfbpreempt`).
+  - Correção do registro: no boot RELEASE + PNLF de 17:16 a imagem **apareceu sozinha** uns 3–4 min depois de ligar
+    (antes do ciclo agendado para 4,5 min); o ciclo depois só a apagou e trouxe de volta. Junto com o boot A
+    (imagem sozinha ~1 min depois), indica que a tela preta às vezes se resolve sozinha com atraso variável.
