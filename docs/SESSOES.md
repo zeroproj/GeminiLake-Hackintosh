@@ -351,3 +351,14 @@ Resumo cronológico das conversas, decisões do usuário e trabalho feito. Compl
   para `/usr/local/libexec/desativados/` (script `/usr/local/libexec/glk-tela-boot.sh` mantido). Para reativar:
   mover de volta (root:wheel 644) e reiniciar.
 - **Pendrive atualizado** (autorizado): EFI igual à interna (config, Lilu/AppleALC DEBUG; backup em `EFI-backup-20261215/` no pendrive), `install/config-internal.plist` igual à interna, pasta do projeto em 572f8ba.
+- **Diagnóstico do brilho, boot A** (autorizado; ESP backup `config.plist.antes-pnlf-diag`; PNLF ligado + `-glkfbdiag`,
+  sem `-igfxblr`): tela preta voltou (confirma o PNLF) e a imagem apareceu sozinha ~1 min depois, com pisca-pisca.
+  Arquivos em `logs/brilho/diag-pnlf-A/` (`bootA.txt` = log do boot; `boot1210.txt` = boot sem PNLF com imagem).
+  - Brilho: antes do FB, FREQ1 0x07ED3400 / DUTY1 0x75A5 (= `AppleBacklightAtBoot` 30117, sobra do boot anterior);
+    depois do FB, FREQ1 0x056C02E0 (formato KBL: 1388<<16|736 → período ~4,7 s) e DUTY1 0x02E00186 → pisca-pisca.
+  - Log do kernel, WindowServer e loginwindow **iguais** no boot preto e no bom (mesmas mensagens de gama, flips,
+    `fence_timeout`, "Surface testing disallowed updates"; corebrightnessd falha nos dois). O que difere não aparece
+    no log nem nos registradores despejados hoje.
+  - Hipóteses abertas: (1) painel em PSR (auto-refresh) congelado num quadro preto — registradores PSR
+    (EDP_PSR_CTL 0x6F800, EDP_PSR_STATUS 0x6F840) não estão no despejo; `-nopsr` nos boot-args veio do Y13 e não se
+    sabe quem o lê; (2) tabela de gama (LUT) preta — conteúdo da LUT não está no despejo.
