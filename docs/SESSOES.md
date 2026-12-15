@@ -362,3 +362,9 @@ Resumo cronológico das conversas, decisões do usuário e trabalho feito. Compl
   - Hipóteses abertas: (1) painel em PSR (auto-refresh) congelado num quadro preto — registradores PSR
     (EDP_PSR_CTL 0x6F800, EDP_PSR_STATUS 0x6F840) não estão no despejo; `-nopsr` nos boot-args veio do Y13 e não se
     sabe quem o lê; (2) tabela de gama (LUT) preta — conteúdo da LUT não está no despejo.
+- **Notebook dormiu (tampa) e o Wi-Fi não voltou**; reiniciado pelo usuário (13:50, ainda com PNLF + `-glkfbdiag`).
+  Voltou com outro IP: **192.168.0.12** (chaves SSH conferidas: as mesmas do .46). Config estável reaplicada na ESP
+  sem reiniciar (sem PNLF, sem `-glkfbdiag`, com som; backup do diag em `config.plist.com-pnlf-diag`). Repouso:
+  usuário prefere deixar como está (não fechar a tampa; `disablesleep` não aplicado).
+- Ficha 001 despachada ao MiniMax M3 (OpenCode, ramo `ficha-001` em `upstream/GLKFBPatch-ficha-001`). 1ª tentativa
+  parou sem código (permissão de leitura fora da pasta); headers copiados para `.ref/` e redespachada.
