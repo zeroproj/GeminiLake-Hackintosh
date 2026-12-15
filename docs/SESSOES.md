@@ -393,3 +393,7 @@ Resumo cronológico das conversas, decisões do usuário e trabalho feito. Compl
     (e DP_AUX_CH_CTL_A, tamanho da última mensagem AUX). Valores em formato KBL (1388<<16|736 e 736<<16|390) gravados
     em registradores BXT. Hipótese nova: a luz de fundo fica num estado inválido do PWM até o ciclo reprogramá-lo.
   - Falta a referência: os mesmos registradores num boot **sem** PNLF (imagem normal) com `-glkfbdiag`.
+- **Publicado no GitHub** (autorizado; públicos, conta `zeroproj`), depois de varredura sem senha/serial/SMBIOS/MAC/
+  e-mail no histórico: projeto em https://github.com/zeroproj/GeminiLake-Hackintosh (ramo `master`) e fork do
+  GLKFBPatch em https://github.com/zeroproj/macOS-Mojave-Gemini-Lake-Kext (ramo `ficha-001`, créditos e BSD-3 do
+  3CatSpam preservados). Projeto ainda sem licença própria (decisão pendente do usuário).
