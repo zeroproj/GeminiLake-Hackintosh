@@ -136,7 +136,7 @@ GLKFBPatch: ramos `ficha-001` (diagnóstico) e `ficha-002` (brilho) em `upstream
 6. **Desligamento lento** (trava no "System going down"; precisa forçar no botão).
 7. Logo da Apple no boot (tirar `-v`). Bateria (tirar/colocar carregador), fuso horário, teclas Fn de volume.
 8. Usuário testar no uso: Bluetooth, gestos, câmera, leitor SD, USB.
-9. Suspensão completa (adiada). Até lá: **não fechar a tampa**. Perfil release quando estiver tudo estável.
+9. Suspensão completa (adiada; nem o Y13 tem: "a tela não reacende" — provavelmente a mesma causa da tela preta). Hoje: `disablesleep 1`, `displaysleep 0`. Perfil release quando estiver tudo estável.
 10. Licença própria do projeto no GitHub (decisão do usuário; sugestão BSD-3).
 
 ## Histórico das próximas ações (sessões 1-3)

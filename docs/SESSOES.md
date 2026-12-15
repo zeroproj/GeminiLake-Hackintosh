@@ -435,3 +435,8 @@ Resumo cronológico das conversas, decisões do usuário e trabalho feito. Compl
   `org.geminilake.telaboot.plist` de volta em `/Library/LaunchDaemons/` (root:wheel 644). **Não testado em boot**
   (vale a partir do próximo). Relatórios de entrega do MiniMax copiados para `docs/tarefas/entregas/`.
 - Fim do dia: trabalho continua na semana que vem. Pendrive não estava conectado (não sincronizado hoje).
+- **Notebook "hibernou" e parou** (fim do dia): o `pmset -g log` não tem nenhum Sleep/Wake, então provavelmente foi
+  a tela apagando sozinha (displaysleep 10 min) e não voltando, como a tela preta do boot. A pedido do usuário:
+  `pmset -a sleep 0 displaysleep 0 disksleep 0 hibernatemode 0 standby 0 autopoweroff 0 powernap 0` e
+  **`pmset -a disablesleep 1`** (nem a tampa faz dormir); `sleepimage` removido. Para reverter:
+  `sudo pmset -a disablesleep 0 displaysleep 10`.
