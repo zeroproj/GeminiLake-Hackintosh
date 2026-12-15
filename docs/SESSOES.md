@@ -440,3 +440,8 @@ Resumo cronológico das conversas, decisões do usuário e trabalho feito. Compl
   `pmset -a sleep 0 displaysleep 0 disksleep 0 hibernatemode 0 standby 0 autopoweroff 0 powernap 0` e
   **`pmset -a disablesleep 1`** (nem a tampa faz dormir); `sleepimage` removido. Para reverter:
   `sudo pmset -a disablesleep 0 displaysleep 10`.
+- **Brilho desligado até resolver a tela preta** (pedido do usuário): PNLF `Enabled=false` na ESP (versão com PNLF
+  salva em `config.plist.com-pnlf-ficha002`); GLKFBPatch da ficha 002 **mantido** (sem PNLF o FB grava 0x056C056C →
+  a rota grava FREQ1 = DUTY1 = 96000, 100%, igual ao comportamento anterior). Contorno `org.geminilake.telaboot`
+  desativado de novo (plist em `/usr/local/libexec/desativados/`). Vale a partir do próximo boot.
+  Para voltar ao brilho: PNLF `Enabled=true` (ou copiar `config.plist.com-pnlf-ficha002`) + reativar o contorno.

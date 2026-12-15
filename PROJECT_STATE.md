@@ -117,15 +117,16 @@ SMBIOS fica em `backups/smbios.local.plist` (fora do git; não publicar).
   byte a byte igual ao do pendrive. `install.sh` não instala mais o daemon de áudio (só com GLK_AUDIO_DAEMON=1).
 
 ## Próximas ações (atualizado 2026-12-15 noite — retomar na semana seguinte)
-Estado da ESP do eMMC: som ligado (`-liludbg -alcdbg`), SIP desativado (FF030000), **SSDT-PNLF ligado**,
+Estado da ESP do eMMC: som ligado (`-liludbg -alcdbg`), SIP desativado (FF030000),
+**SSDT-PNLF DESLIGADO de novo (pedido do usuário, até resolver a tela preta; com PNLF: `config.plist.com-pnlf-ficha002`)**,
 GLKFBPatch do ramo `ficha-002` (tradução do PWM; anterior em `EFI/backup-kexts/`), **sem** `-glkfbdiag`,
 **sem** `-igfxblr`/`max-backlight-freq`, **sem** `-glkfbpreempt`. Backups na ESP: `config.plist.antes-*` e
 `config.plist.com-*` (ver `docs/SESSOES.md`; a config estável sem PNLF é `config.plist.antes-teste-002`).
-Contorno `org.geminilake.telaboot` **reativado** (ciclo de tela depois de 240 s de boot) — **não testado em boot**.
+Contorno `org.geminilake.telaboot` desativado de novo (versão com espera de 240 s pronta, não testada em boot).
 Pendrive: EFI ainda a antiga (sem PNLF, sem ficha 002); pasta do projeto desatualizada → sincronizar quando conectado.
 GLKFBPatch: ramos `ficha-001` (diagnóstico) e `ficha-002` (brilho) em `upstream/GLKFBPatch-ficha-00N/`.
-1. **Primeiro passo da semana**: reiniciar e conferir se o contorno traz a imagem sozinho (`/var/log/glk-tela-boot.log`)
-   e se o brilho volta no nível salvo. Se não trouxer, voltar para `config.plist.antes-teste-002` (sem PNLF).
+1. **Primeiro passo da semana**: testes baratos da tela preta com PNLF (config `config.plist.com-pnlf-ficha002`):
+   boot sem `-v` (o Y13, com config quase idêntica e o mesmo SSDT-PNLF, não relata tela preta) e com kexts RELEASE.
 2. **Tela preta no boot — causa**: não é PWM, gama nem PSR. Suspeita: estado do painel via AUX/DPCD (o ciclo muda o
    último comando AUX). Próxima ficha de diagnóstico: registrar as transações AUX (DPCD 0x600 SET_POWER, backlight
    DPCD) no boot e no ciclo.
